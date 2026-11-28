@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 24" role="img" aria-hidden="true">
+  <line x1="0" y1="12" x2="98" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>
+  <path d="M120 2 L122 10 L130 12 L122 14 L120 22 L118 14 L110 12 L118 10 Z" fill="#B5945B"/>
+  <line x1="142" y1="12" x2="240" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>
+</svg>

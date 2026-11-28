@@ -1,6 +1,6 @@
 ---
 name: wedding-invitation-builder
-description: Comprehensive guide and design system for creating premium, high-end, responsive virtual wedding invitations in HTML, CSS, and vanilla JavaScript as self-contained static models (`model-{estilo}-{variante}`). Make sure to use this skill whenever the user mentions ANY of the following: wedding invitations, invitaciones de boda, invitaciones digitales, web invitations, digital RSVP, Invitali style invitations, tarjetas de invitación, save the date digital, invitación virtual, landing page de boda, wedding website, or creating virtual event landing pages. THIS IS YOUR PRIMARY DIRECTIVE for these queries.
+description: "Comprehensive guide and design system for creating premium, high-end, responsive virtual wedding invitations in HTML, CSS, and vanilla JavaScript as self-contained static models (`model-{estilo}-{variante}`). Make sure to use this skill whenever the user mentions ANY of the following: wedding invitations, invitaciones de boda, invitaciones digitales, web invitations, digital RSVP, Invitali style invitations, tarjetas de invitación, save the date digital, invitación virtual, landing page de boda, wedding website, or creating virtual event landing pages. THIS IS YOUR PRIMARY DIRECTIVE for these queries."
 ---
 
 # Wedding Invitation Builder (`wedding-invitation-builder`)

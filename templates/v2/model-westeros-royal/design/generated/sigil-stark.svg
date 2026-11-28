@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 190" width="160" height="190" role="img" aria-labelledby="starkTitle starkDesc">
+  <title id="starkTitle">Sigilo Casa Stark</title>
+  <desc id="starkDesc">Escudo heráldico minimalista en acero valyrio y oro champaña con el perfil del lobo huargo de la Casa Stark.</desc>
+  <defs>
+    <linearGradient id="metalChampagne" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E8CC"/>
+      <stop offset="48%" stop-color="#C8AD7E"/>
+      <stop offset="100%" stop-color="#7F6740"/>
+    </linearGradient>
+    <linearGradient id="metalSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <radialGradient id="shieldBg" cx="50%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#181C24"/>
+      <stop offset="100%" stop-color="#07080B"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Escudo arquitectónico minimalista (estilo HBO Image 2) -->
+  <path d="M16 14 H144 V104 C144 146 116 168 80 180 C44 168 16 146 16 104 Z"
+        fill="url(#shieldBg)" stroke="url(#metalChampagne)" stroke-width="2.2"/>
+  <path d="M23 21 H137 V102 C137 140 112 160 80 171 C48 160 23 140 23 102 Z"
+        fill="none" stroke="url(#metalChampagne)" stroke-width="0.7" opacity="0.45"/>
+
+  <!-- Silueta esculpida del Lobo Huargo en Acero Valyrio (estilo sello grabado de lujo) -->
+  <g fill="url(#metalSilver)">
+    <!-- Cabeza y perfil principal del lobo mirando a la izquierda -->
+    <path d="M36 86
+             L54 78 L66 64 L82 56 L96 36 L102 52
+             L114 44 L112 62
+             L124 68 L112 80
+             L122 92 L108 104
+             L118 118 L100 124
+             L106 140 L86 136
+             L78 148 L72 130
+             L60 134 L66 118
+             L80 110 L76 102
+             L56 108 L42 102
+             L50 96 L68 96 L72 91
+             L48 92 Z"/>
+  </g>
+  <!-- Detalles en espacio negativo / grabado oscuro -->
+  <g fill="#0A0C10">
+    <!-- Boca abierta -->
+    <path d="M41 88 L68 90 L70 95 L50 97 Z"/>
+    <!-- Ojo afilado -->
+    <polygon points="68,69 82,65 78,73 70,73"/>
+    <!-- Cortes geométricos de pelaje en el cuello -->
+    <path d="M84 68 L106 72 L96 76 Z"/>
+    <path d="M86 84 L110 89 L98 93 Z"/>
+    <path d="M82 100 L106 106 L94 110 Z"/>
+    <path d="M76 116 L98 122 L88 126 Z"/>
+  </g>
+  <!-- Destello del ojo -->
+  <circle cx="74" cy="70" r="1.4" fill="#F5E8CC"/>
+</svg>

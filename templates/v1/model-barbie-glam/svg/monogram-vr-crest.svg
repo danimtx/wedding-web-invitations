@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-labelledby="vr-crest-title vr-crest-desc">
+  <title id="vr-crest-title">Monograma Nupcial Valentina y Rodrigo</title>
+  <desc id="vr-crest-desc">Escudo de arco romano en oro rosa y porcelana blush con las iniciales V y R y la fecha XII XII MMXXVI.</desc>
+  <defs>
+    <linearGradient id="vrRoseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7CDB7"/>
+      <stop offset="50%" stop-color="#C89F7B"/>
+      <stop offset="100%" stop-color="#9A7252"/>
+    </linearGradient>
+    <radialGradient id="vrPorcelainCore" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#FCF7F5"/>
+      <stop offset="72%" stop-color="#F6E5E0"/>
+      <stop offset="100%" stop-color="#EBD1CA"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Calibrated Orbit Ring -->
+  <circle cx="140" cy="140" r="130" fill="none" stroke="url(#vrRoseGold)" stroke-width="0.9" stroke-dasharray="18 12 3 12" opacity="0.72"/>
+  <circle cx="140" cy="140" r="118" fill="none" stroke="#C86B80" stroke-width="0.75" stroke-dasharray="2 9" opacity="0.45"/>
+
+  <!-- Cardinal Precision Ticks -->
+  <g stroke="url(#vrRoseGold)" stroke-width="1" stroke-linecap="round">
+    <line x1="140" y1="6" x2="140" y2="17"/>
+    <line x1="140" y1="263" x2="140" y2="274"/>
+    <line x1="6" y1="140" x2="17" y2="140"/>
+    <line x1="263" y1="140" x2="274" y2="140"/>
+  </g>
+
+  <!-- Inner Porcelain Medallion -->
+  <circle cx="140" cy="140" r="102" fill="url(#vrPorcelainCore)" stroke="#36121A" stroke-width="1.15"/>
+  <circle cx="140" cy="140" r="95" fill="none" stroke="url(#vrRoseGold)" stroke-width="0.8"/>
+
+  <!-- Fine Roman Arch Inside Crest -->
+  <path d="M90 198 L90 122 A50 50 0 0 1 190 122 L190 198" fill="none" stroke="rgba(54,18,26,0.22)" stroke-width="0.9"/>
+
+  <!-- Zenith Four-Point Star -->
+  <path d="M140 28 L142.3 35.2 L149.5 37.5 L142.3 39.8 L140 47 L137.7 39.8 L130.5 37.5 L137.7 35.2 Z" fill="url(#vrRoseGold)"/>
+
+  <!-- Nadir Blush Jewel Diamond -->
+  <polygon points="140,235 144.5,241 140,247 135.5,241" fill="#C86B80" stroke="#36121A" stroke-width="0.65"/>
+
+  <!-- Monogram Letters -->
+  <g text-anchor="middle" fill="#36121A">
+    <text x="103" y="158" font-family="'Bodoni Moda', Georgia, serif" font-size="56" font-weight="500">V</text>
+    <text x="140" y="150" font-family="'Bodoni Moda', Georgia, serif" font-size="24" font-style="italic" fill="#B5596F">&amp;</text>
+    <text x="177" y="158" font-family="'Bodoni Moda', Georgia, serif" font-size="56" font-weight="500">R</text>
+  </g>
+
+  <!-- Engraved Date Stamp -->
+  <text x="140" y="186" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="8.5" letter-spacing="0.28em" fill="#5D3740">XII · XII · MMXXVI</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96" width="160" height="96" role="img" aria-label="Alianzas Entrelazadas">
+  <defs>
+    <linearGradient id="bandGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DDC5"/>
+      <stop offset="50%" stop-color="#C89F7B"/>
+      <stop offset="100%" stop-color="#8B684B"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#bandGold)">
+    <circle cx="62" cy="52" r="28" stroke-width="1.4"/>
+    <circle cx="62" cy="52" r="24" stroke-width="0.6" opacity="0.5"/>
+    <circle cx="98" cy="52" r="28" stroke-width="1.4"/>
+    <circle cx="98" cy="52" r="24" stroke-width="0.6" opacity="0.5"/>
+    <line x1="12" y1="52" x2="26" y2="52" stroke-width="0.8" opacity="0.55"/>
+    <line x1="134" y1="52" x2="148" y2="52" stroke-width="0.8" opacity="0.55"/>
+    <path d="M80 12 L82 18 L88 20 L82 22 L80 28 L78 22 L72 20 L78 18 Z" fill="url(#bandGold)" stroke="none"/>
+  </g>
+</svg>

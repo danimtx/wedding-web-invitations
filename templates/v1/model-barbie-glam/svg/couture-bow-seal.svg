@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120" width="220" height="120" role="img" aria-labelledby="bow-seal-title">
+  <title id="bow-seal-title">Lazo de Satén Alta Costura</title>
+  <defs>
+    <linearGradient id="satinBlushL" x1="0%" y1="20%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#F7DADF"/>
+      <stop offset="55%" stop-color="#E7A3B2"/>
+      <stop offset="100%" stop-color="#C86B80"/>
+    </linearGradient>
+    <linearGradient id="satinBlushR" x1="100%" y1="20%" x2="0%" y2="80%">
+      <stop offset="0%" stop-color="#F7DADF"/>
+      <stop offset="55%" stop-color="#E7A3B2"/>
+      <stop offset="100%" stop-color="#C86B80"/>
+    </linearGradient>
+    <linearGradient id="satinKnot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBE9EC"/>
+      <stop offset="50%" stop-color="#DF95A6"/>
+      <stop offset="100%" stop-color="#B5596F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Flowing Ribbon Tails -->
+  <path d="M104 62 C90 82, 68 96, 44 109 C62 103, 78 96, 94 78 L108 64 Z" fill="url(#satinBlushL)" stroke="#36121A" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M116 62 C130 82, 152 96, 176 109 C158 103, 142 96, 126 78 L112 64 Z" fill="url(#satinBlushR)" stroke="#36121A" stroke-width="0.9" stroke-linejoin="round"/>
+
+  <!-- Left Architectural Loop -->
+  <path d="M102 52 C74 22, 22 18, 22 50 C22 76, 72 72, 102 60 Z" fill="url(#satinBlushL)" stroke="#36121A" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M96 54 C76 38, 42 36, 40 52 C42 62, 74 60, 96 58 Z" fill="none" stroke="rgba(251,243,240,0.65)" stroke-width="0.8"/>
+
+  <!-- Right Architectural Loop -->
+  <path d="M118 52 C146 22, 198 18, 198 50 C198 76, 148 72, 118 60 Z" fill="url(#satinBlushR)" stroke="#36121A" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M124 54 C144 38, 178 36, 180 52 C178 62, 146 60, 124 58 Z" fill="none" stroke="rgba(251,243,240,0.65)" stroke-width="0.8"/>
+
+  <!-- Sculpted Satin Knot -->
+  <rect x="98" y="42" width="24" height="28" rx="9" fill="url(#satinKnot)" stroke="#36121A" stroke-width="1"/>
+  <path d="M110 47 L111.5 52 L116.5 53.5 L111.5 55 L110 60 L108.5 55 L103.5 53.5 L108.5 52 Z" fill="#FCF7F5" opacity="0.9"/>
+</svg>

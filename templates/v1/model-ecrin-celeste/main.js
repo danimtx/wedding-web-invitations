@@ -1,729 +1,746 @@
 /**
- * L'Écrin Céleste - Main Interactive Engine
- * Haute Horlogerie & Astronomical Three.js Astrolabe Experience
- * Features:
- * - Three.js 3D Astrolabe Entrance Simulation with Winding Crown
- * - Three.js Live 3D Interactive Constellation Sky Dome
- * - Precision Horological Countdown Chronometer
- * - 3D Golden Bullion Card with 1-Click CLABE Copy
- * - Real-Time Constellation RSVP with Live Calligraphy Preview
- * - Astronomical Audio Frequency Visualizer
- * 
- * Strict Constraint: Zero em-dashes used anywhere in this file.
+ * L'Écrin Céleste · Fluid Editorial Wedding Engine
+ * Zero clunky WebGL 3D. Pure Apple-fluid motion, 2D Parisian star engraving,
+ * instant tactile controls, accessible lightbox, live letterpress RSVP & WhatsApp.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // =========================================================================
-  // 1. THREE.JS 3D MECHANICAL ASTROLABE SIMULATION
-  // =========================================================================
-  const canvasAstrolabe = document.getElementById('canvas-astrolabe-3d');
-  const entranceOverlay = document.getElementById('astrolabe-entrance');
-  const btnWind = document.getElementById('btn-wind-astrolabe');
-  const centerPiece = document.getElementById('astrolabe-center-piece');
-  const audioElement = document.getElementById('wedding-audio');
-  const audioToggleBtn = document.getElementById('btn-toggle-audio');
-  const audioIcon = document.getElementById('audio-icon');
-  const audioWaveform = document.getElementById('audio-waveform');
+  /* =========================================================================
+     1. COUTURE OPENING FOLIO (DOUBLE ARCHITECTURAL DOOR REVEAL)
+     ========================================================================= */
+  const cover = document.getElementById('invitation-cover');
+  const btnOpen = document.getElementById('btn-open-invitation');
+  const audioEl = document.getElementById('wedding-audio');
+  const btnAudio = document.getElementById('btn-audio');
+  const audioLabel = document.getElementById('audio-label');
 
-  let astrolabeScene, astrolabeCamera, astrolabeRenderer;
-  let gearOuter, gearMiddle, gearInner, orbitalSpheresGroup;
-  let isUnlocking = false;
-  let unlockProgress = 0;
-  let isAstrolabeOpened = false;
+  let coverOpened = false;
 
-  function initThreeAstrolabe() {
-    if (!canvasAstrolabe || typeof THREE === 'undefined') return;
+  function openCover(withAudio = true) {
+    if (coverOpened || !cover) return;
+    coverOpened = true;
 
-    const width = canvasAstrolabe.parentElement.clientWidth || 500;
-    const height = canvasAstrolabe.parentElement.clientHeight || 500;
+    cover.classList.add('is-opening');
+    document.body.classList.remove('cover-locked');
 
-    astrolabeScene = new THREE.Scene();
-    astrolabeCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    astrolabeCamera.position.z = 70;
-
-    astrolabeRenderer = new THREE.WebGLRenderer({
-      canvas: canvasAstrolabe,
-      alpha: true,
-      antialias: true
-    });
-    astrolabeRenderer.setSize(width, height);
-    astrolabeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    // Warm Horological Lighting
-    const ambientLight = new THREE.AmbientLight(0xfff3d6, 1.2);
-    astrolabeScene.add(ambientLight);
-
-    const goldPoint1 = new THREE.PointLight(0xf5dc92, 2.5, 120);
-    goldPoint1.position.set(30, 30, 40);
-    astrolabeScene.add(goldPoint1);
-
-    const bluePoint = new THREE.PointLight(0x4d7cfe, 1.2, 100);
-    bluePoint.position.set(-30, -30, 30);
-    astrolabeScene.add(bluePoint);
-
-    // Haute Horlogerie Gold Material
-    const goldMaterial = new THREE.MeshStandardMaterial({
-      color: 0xE5C158,
-      metalness: 0.75,
-      roughness: 0.25
-    });
-
-    const darkGoldMaterial = new THREE.MeshStandardMaterial({
-      color: 0x9A7532,
-      metalness: 0.85,
-      roughness: 0.3
-    });
-
-    // 1. Outer Escapement Gear Ring
-    const outerGeom = new THREE.TorusGeometry(26, 0.8, 16, 100);
-    gearOuter = new THREE.Mesh(outerGeom, goldMaterial);
-    astrolabeScene.add(gearOuter);
-
-    // 2. Middle Astrological Sector Ring
-    const middleGeom = new THREE.TorusGeometry(20, 0.6, 16, 80);
-    gearMiddle = new THREE.Mesh(middleGeom, darkGoldMaterial);
-    astrolabeScene.add(gearMiddle);
-
-    // 3. Inner Horological Ring
-    const innerGeom = new THREE.TorusGeometry(14, 0.5, 16, 60);
-    gearInner = new THREE.Mesh(innerGeom, goldMaterial);
-    astrolabeScene.add(gearInner);
-
-    // 4. Orbital Planetary Spheres
-    orbitalSpheresGroup = new THREE.Group();
-    const sphereGeom = new THREE.SphereGeometry(1.2, 16, 16);
-    
-    for (let i = 0; i < 6; i++) {
-      const angle = (i / 6) * Math.PI * 2;
-      const sphereMat = new THREE.MeshStandardMaterial({
-        color: i % 2 === 0 ? 0xF5DC92 : 0xC8D1DC,
-        metalness: 0.8,
-        roughness: 0.2
-      });
-      const planet = new THREE.Mesh(sphereGeom, sphereMat);
-      planet.position.set(Math.cos(angle) * 20, Math.sin(angle) * 20, 0);
-      orbitalSpheresGroup.add(planet);
+    if (withAudio) {
+      startAudio();
     }
-    astrolabeScene.add(orbitalSpheresGroup);
 
-    // Clock
-    const clock = new THREE.Clock();
+    const revealDelay = prefersReducedMotion ? 160 : 980;
+    window.setTimeout(() => {
+      cover.classList.add('is-hidden');
+      cover.setAttribute('aria-hidden', 'true');
+      triggerVisibleReveals();
+    }, revealDelay);
+  }
 
-    function renderAstrolabe() {
-      requestAnimationFrame(renderAstrolabe);
-      const delta = clock.getDelta();
+  if (btnOpen) {
+    btnOpen.addEventListener('click', () => openCover(true));
+  }
 
-      if (!isUnlocking) {
-        // Continuous Horological Motion
-        gearOuter.rotation.z += 0.008;
-        gearMiddle.rotation.z -= 0.012;
-        gearInner.rotation.z += 0.018;
-        orbitalSpheresGroup.rotation.z -= 0.012;
+  /* =========================================================================
+     2. AUDIO CONTROLLER
+     ========================================================================= */
+  let isPlaying = false;
 
-        // Subtle 3D perspective rocking
-        const time = clock.getElapsedTime();
-        astrolabeScene.rotation.x = Math.sin(time * 0.8) * 0.12;
-        astrolabeScene.rotation.y = Math.cos(time * 0.8) * 0.12;
-      } else if (unlockProgress < 1) {
-        // High-Speed Mechanical Unlocking Spin
-        unlockProgress += 0.03;
-        const speedMultiplier = 1 + unlockProgress * 15;
+  function syncAudioUI() {
+    if (!btnAudio || !audioLabel) return;
+    btnAudio.classList.toggle('is-playing', isPlaying);
+    btnAudio.setAttribute('aria-pressed', String(isPlaying));
+    audioLabel.textContent = isPlaying ? 'Pausar' : 'Música';
+  }
 
-        gearOuter.rotation.z += 0.03 * speedMultiplier;
-        gearMiddle.rotation.z -= 0.04 * speedMultiplier;
-        gearInner.rotation.z += 0.05 * speedMultiplier;
-        orbitalSpheresGroup.rotation.z -= 0.04 * speedMultiplier;
+  function startAudio() {
+    if (!audioEl) return;
+    audioEl.volume = 0.45;
+    const playPromise = audioEl.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          isPlaying = true;
+          syncAudioUI();
+        })
+        .catch(() => {
+          isPlaying = false;
+          syncAudioUI();
+        });
+    }
+  }
 
-        astrolabeCamera.position.z += 0.8;
+  if (btnAudio && audioEl) {
+    btnAudio.addEventListener('click', () => {
+      if (audioEl.paused) {
+        startAudio();
+      } else {
+        audioEl.pause();
+        isPlaying = false;
+        syncAudioUI();
+      }
+    });
+  }
+
+  /* =========================================================================
+     3. MOBILE NAVIGATION DRAWER & SCROLLSPY
+     ========================================================================= */
+  const btnMobileMenu = document.getElementById('btn-mobile-menu');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  function setDrawerOpen(open) {
+    if (!btnMobileMenu || !mobileDrawer) return;
+    btnMobileMenu.setAttribute('aria-expanded', String(open));
+    mobileDrawer.hidden = !open;
+    mobileDrawer.classList.toggle('is-open', open);
+  }
+
+  if (btnMobileMenu && mobileDrawer) {
+    btnMobileMenu.addEventListener('click', () => {
+      const next = btnMobileMenu.getAttribute('aria-expanded') !== 'true';
+      setDrawerOpen(next);
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawerOpen(false));
+    });
+  }
+
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const inicioSection = document.getElementById('inicio');
+  const observedSections = [
+    ...(inicioSection ? [inicioSection] : []),
+    ...navLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean)
+  ];
+
+  if (observedSections.length > 0) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = '#' + entry.target.id;
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === id);
+          });
+        });
+      },
+      { rootMargin: '-30% 0px -55% 0px' }
+    );
+    observedSections.forEach((sec) => spyObserver.observe(sec));
+  }
+
+  /* =========================================================================
+     4. HOROLOGICAL COUNTDOWN (NOV 21, 2026 · 16:30 CST)
+     ========================================================================= */
+  const targetTime = new Date('2026-11-21T16:30:00-06:00').getTime();
+  const cdDays = document.getElementById('cd-days');
+  const cdHours = document.getElementById('cd-hours');
+  const cdMinutes = document.getElementById('cd-minutes');
+  const cdSeconds = document.getElementById('cd-seconds');
+
+  function updateCountdown() {
+    const diff = Math.max(0, targetTime - Date.now());
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+    if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+    if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
+    if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+
+  /* =========================================================================
+     5. SCROLL REVEAL CHOREOGRAPHY
+     ========================================================================= */
+  const revealEls = Array.from(document.querySelectorAll('.reveal-fade, .reveal-curtain'));
+
+  function triggerVisibleReveals() {
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
+
+  if (prefersReducedMotion) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+    triggerVisibleReveals();
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* =========================================================================
+     6. INTERACTIVE 2D PARISIAN ENGRAVED STAR CHART (HIGH-DPI CANVAS)
+     ========================================================================= */
+  const starCanvas = document.getElementById('celestial-chart');
+  const constellationBtns = document.querySelectorAll('.constellation-btn');
+  const constellationLabel = document.getElementById('constellation-active-label');
+  const starCountReadout = document.getElementById('star-count-readout');
+
+  const constellations = {
+    cygnus: {
+      label: 'CYGNUS · EL CISNE',
+      stars: [
+        [0.29, 0.25], [0.35, 0.34], [0.41, 0.43], [0.22, 0.38], [0.46, 0.28]
+      ],
+      links: [[0, 1], [1, 2], [3, 1], [1, 4]]
+    },
+    lyra: {
+      label: 'LYRA · ALPHA LYRAE (VEGA)',
+      stars: [
+        [0.62, 0.23], [0.68, 0.30], [0.65, 0.38], [0.58, 0.36], [0.60, 0.29]
+      ],
+      links: [[0, 4], [4, 1], [1, 2], [2, 3], [3, 4]]
+    },
+    cassiopeia: {
+      label: 'CASSIOPEIA · TRONO BOREAL',
+      stars: [
+        [0.24, 0.67], [0.31, 0.72], [0.38, 0.65], [0.44, 0.73], [0.50, 0.67]
+      ],
+      links: [[0, 1], [1, 2], [2, 3], [3, 4]]
+    },
+    orion: {
+      label: 'ORION · CINTURÓN DE INVIERNO',
+      stars: [
+        [0.64, 0.56], [0.76, 0.58], [0.68, 0.67], [0.71, 0.68], [0.74, 0.69], [0.63, 0.79], [0.77, 0.78]
+      ],
+      links: [[0, 1], [0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6], [5, 6]]
+    }
+  };
+
+  let activeConstellation = 'all';
+  const guestStars = [];
+
+  function initStarChart() {
+    if (!starCanvas) return;
+    const ctx = starCanvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 500;
+    let height = 500;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Deterministic subtle background field (no chaotic flickering)
+    const fieldStars = [];
+    for (let i = 0; i < 210; i++) {
+      const angle = (i * 137.508) * (Math.PI / 180);
+      const radius = Math.sqrt(i / 210) * 0.46;
+      fieldStars.push({
+        x: 0.5 + Math.cos(angle) * radius,
+        y: 0.5 + Math.sin(angle) * radius,
+        r: (i % 7 === 0) ? 1.55 : (i % 3 === 0 ? 1.05 : 0.65),
+        phase: i * 0.7,
+        warm: i % 5 === 0
+      });
+    }
+
+    let targetOffsetX = 0;
+    let targetOffsetY = 0;
+    let currentOffsetX = 0;
+    let currentOffsetY = 0;
+
+    function resizeChart() {
+      const rect = starCanvas.parentElement.getBoundingClientRect();
+      width = Math.max(280, rect.width);
+      height = Math.max(280, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      starCanvas.width = Math.round(width * dpr);
+      starCanvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeChart();
+    window.addEventListener('resize', resizeChart);
+
+    starCanvas.addEventListener('pointermove', (e) => {
+      if (prefersReducedMotion) return;
+      const rect = starCanvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      targetOffsetX = nx * -16;
+      targetOffsetY = ny * -16;
+    });
+
+    starCanvas.addEventListener('pointerleave', () => {
+      targetOffsetX = 0;
+      targetOffsetY = 0;
+    });
+
+    let rafId = null;
+
+    function drawFrame(now) {
+      const t = prefersReducedMotion ? 0 : now * 0.001;
+      currentOffsetX += (targetOffsetX - currentOffsetX) * 0.075;
+      currentOffsetY += (targetOffsetY - currentOffsetY) * 0.075;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle circular clipping mask inside the engraved meridian
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, width * 0.455, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Background star field
+      for (const s of fieldStars) {
+        const twinkle = prefersReducedMotion ? 0.72 : 0.52 + 0.38 * Math.sin(t * 0.9 + s.phase);
+        const px = s.x * width + currentOffsetX * 0.45;
+        const py = s.y * height + currentOffsetY * 0.45;
+        ctx.fillStyle = s.warm
+          ? `rgba(212, 186, 138, ${twinkle.toFixed(2)})`
+          : `rgba(246, 244, 239, ${(twinkle * 0.85).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, s.r, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      astrolabeRenderer.render(astrolabeScene, astrolabeCamera);
-    }
+      // Constellations
+      Object.entries(constellations).forEach(([key, data]) => {
+        const isHighlighted = activeConstellation === 'all' || activeConstellation === key;
+        const lineAlpha = isHighlighted ? (activeConstellation === key ? 0.72 : 0.34) : 0.09;
+        const starAlpha = isHighlighted ? 0.96 : 0.22;
 
-    renderAstrolabe();
+        ctx.strokeStyle = activeConstellation === key
+          ? `rgba(212, 186, 138, ${lineAlpha})`
+          : `rgba(200, 212, 226, ${lineAlpha})`;
+        ctx.lineWidth = activeConstellation === key ? 1.2 : 0.85;
 
-    window.addEventListener('resize', () => {
-      const newW = canvasAstrolabe.parentElement.clientWidth || 500;
-      const newH = canvasAstrolabe.parentElement.clientHeight || 500;
-      astrolabeCamera.aspect = newW / newH;
-      astrolabeCamera.updateProjectionMatrix();
-      astrolabeRenderer.setSize(newW, newH);
-    });
-  }
+        data.links.forEach(([a, b]) => {
+          const sa = data.stars[a];
+          const sb = data.stars[b];
+          ctx.beginPath();
+          ctx.moveTo(sa[0] * width + currentOffsetX, sa[1] * height + currentOffsetY);
+          ctx.lineTo(sb[0] * width + currentOffsetX, sb[1] * height + currentOffsetY);
+          ctx.stroke();
+        });
 
-  function unlockAstrolabe() {
-    if (isAstrolabeOpened) return;
-    isAstrolabeOpened = true;
-    isUnlocking = true;
+        data.stars.forEach(([sx, sy], idx) => {
+          const px = sx * width + currentOffsetX;
+          const py = sy * height + currentOffsetY;
+          ctx.fillStyle = `rgba(246, 244, 239, ${starAlpha})`;
+          ctx.beginPath();
+          ctx.arc(px, py, idx === 0 ? 2.6 : 1.9, 0, Math.PI * 2);
+          ctx.fill();
+        });
 
-    // Trigger Golden Cosmic Stardust Confetti
-    if (typeof confetti === 'function') {
-      confetti({
-        particleCount: 90,
-        spread: 100,
-        origin: { y: 0.5 },
-        colors: ['#E5C158', '#F5DC92', '#0E172A', '#C8D1DC', '#FFF5D6']
-      });
-    }
-
-    // Expand Center Medallion
-    if (centerPiece) {
-      centerPiece.style.transition = 'transform 0.7s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.6s ease';
-      centerPiece.style.transform = 'translate(-50%, -50%) scale(1.6)';
-      centerPiece.style.opacity = '0';
-    }
-
-    // Unlock and Fade Overlay
-    setTimeout(() => {
-      if (entranceOverlay) {
-        entranceOverlay.classList.add('is-unlocked');
-      }
-      startAudioPlayback();
-    }, 550);
-  }
-
-  if (btnWind) {
-    btnWind.addEventListener('click', unlockAstrolabe);
-  }
-  if (centerPiece) {
-    centerPiece.addEventListener('click', unlockAstrolabe);
-  }
-  if (canvasAstrolabe) {
-    canvasAstrolabe.addEventListener('click', unlockAstrolabe);
-  }
-
-  initThreeAstrolabe();
-
-
-  // =========================================================================
-  // 2. THREE.JS LIVE 3D CONSTELLATION DOME (#canvas-sky-dome)
-  // =========================================================================
-  const canvasSky = document.getElementById('canvas-sky-dome');
-  let skyScene, skyCamera, skyRenderer, starsGroup;
-  let isDraggingSky = false;
-  let prevMouseX = 0, prevMouseY = 0;
-
-  function initThreeSkyDome() {
-    if (!canvasSky || typeof THREE === 'undefined') return;
-
-    const width = canvasSky.parentElement.clientWidth || 800;
-    const height = canvasSky.parentElement.clientHeight || 500;
-
-    skyScene = new THREE.Scene();
-    skyCamera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
-    skyCamera.position.set(0, 0, 1);
-
-    skyRenderer = new THREE.WebGLRenderer({
-      canvas: canvasSky,
-      alpha: true,
-      antialias: true
-    });
-    skyRenderer.setSize(width, height);
-    skyRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    starsGroup = new THREE.Group();
-    skyScene.add(starsGroup);
-
-    // Generate 1200 Background Stars
-    const starCount = 1200;
-    const starGeometry = new THREE.BufferGeometry();
-    const starPositions = new Float32Array(starCount * 3);
-    const starColors = new Float32Array(starCount * 3);
-
-    const colorGold = new THREE.Color(0xE5C158);
-    const colorWhite = new THREE.Color(0xFFFFFF);
-    const colorBlue = new THREE.Color(0xC8D1DC);
-
-    for (let i = 0; i < starCount; i++) {
-      // Uniform Sphere Distribution
-      const u = Math.random();
-      const v = Math.random();
-      const theta = u * 2.0 * Math.PI;
-      const phi = Math.acos(2.0 * v - 1.0);
-      const r = 250;
-
-      const x = r * Math.sin(phi) * Math.cos(theta);
-      const y = r * Math.sin(phi) * Math.sin(theta);
-      const z = r * Math.cos(phi);
-
-      starPositions[i * 3] = x;
-      starPositions[i * 3 + 1] = y;
-      starPositions[i * 3 + 2] = z;
-
-      // Color Variety
-      const rand = Math.random();
-      const chosenColor = rand > 0.7 ? colorGold : (rand > 0.4 ? colorWhite : colorBlue);
-      starColors[i * 3] = chosenColor.r;
-      starColors[i * 3 + 1] = chosenColor.g;
-      starColors[i * 3 + 2] = chosenColor.b;
-    }
-
-    starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-    starGeometry.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
-
-    const starMaterial = new THREE.PointsMaterial({
-      size: 2.2,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.85
-    });
-
-    const starField = new THREE.Points(starGeometry, starMaterial);
-    starsGroup.add(starField);
-
-    // Couple Binary Stars: Valentina & Maximiliano
-    const binaryMat = new THREE.MeshBasicMaterial({ color: 0xFFF5D6 });
-    const binaryGeom = new THREE.SphereGeometry(4, 16, 16);
-
-    const starValentina = new THREE.Mesh(binaryGeom, binaryMat);
-    starValentina.position.set(-30, 20, -180);
-    starsGroup.add(starValentina);
-
-    const starMaximiliano = new THREE.Mesh(binaryGeom, binaryMat);
-    starMaximiliano.position.set(30, 20, -180);
-    starsGroup.add(starMaximiliano);
-
-    // Constellation Line between them
-    const lineMat = new THREE.LineBasicMaterial({ color: 0xE5C158, transparent: true, opacity: 0.7 });
-    const lineGeom = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(-30, 20, -180),
-      new THREE.Vector3(30, 20, -180)
-    ]);
-    const binaryLine = new THREE.Line(lineGeom, lineMat);
-    starsGroup.add(binaryLine);
-
-    // Animate Sky
-    function renderSky() {
-      requestAnimationFrame(renderSky);
-      if (!isDraggingSky) {
-        starsGroup.rotation.y += 0.0008;
-      }
-      skyRenderer.render(skyScene, skyCamera);
-    }
-
-    renderSky();
-
-    // Mouse & Touch Drag Rotation
-    canvasSky.addEventListener('mousedown', (e) => {
-      isDraggingSky = true;
-      prevMouseX = e.clientX;
-      prevMouseY = e.clientY;
-    });
-
-    window.addEventListener('mouseup', () => {
-      isDraggingSky = false;
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isDraggingSky) return;
-      const deltaX = e.clientX - prevMouseX;
-      const deltaY = e.clientY - prevMouseY;
-      starsGroup.rotation.y += deltaX * 0.004;
-      starsGroup.rotation.x += deltaY * 0.004;
-      prevMouseX = e.clientX;
-      prevMouseY = e.clientY;
-    });
-
-    // Touch Support
-    canvasSky.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) {
-        isDraggingSky = true;
-        prevMouseX = e.touches[0].clientX;
-        prevMouseY = e.touches[0].clientY;
-      }
-    }, { passive: true });
-
-    window.addEventListener('touchend', () => {
-      isDraggingSky = false;
-    });
-
-    window.addEventListener('touchmove', (e) => {
-      if (!isDraggingSky || e.touches.length !== 1) return;
-      const deltaX = e.touches[0].clientX - prevMouseX;
-      const deltaY = e.touches[0].clientY - prevMouseY;
-      starsGroup.rotation.y += deltaX * 0.004;
-      starsGroup.rotation.x += deltaY * 0.004;
-      prevMouseX = e.touches[0].clientX;
-      prevMouseY = e.touches[0].clientY;
-    }, { passive: true });
-
-    window.addEventListener('resize', () => {
-      const newW = canvasSky.parentElement.clientWidth || 800;
-      const newH = canvasSky.parentElement.clientHeight || 500;
-      skyCamera.aspect = newW / newH;
-      skyCamera.updateProjectionMatrix;
-      skyRenderer.setSize(newW, newH);
-    });
-  }
-
-  initThreeSkyDome();
-
-
-  // =========================================================================
-  // 3. AUDIO CONTROLLER & OSCILLATION FREQUENCY
-  // =========================================================================
-  let isAudioPlaying = false;
-
-  function startAudioPlayback() {
-    if (!audioElement) return;
-    audioElement.play().then(() => {
-      isAudioPlaying = true;
-      updateAudioUI();
-    }).catch(() => {
-      isAudioPlaying = false;
-      updateAudioUI();
-    });
-  }
-
-  function toggleAudio() {
-    if (!audioElement) return;
-    if (audioElement.paused) {
-      audioElement.play().then(() => {
-        isAudioPlaying = true;
-        updateAudioUI();
-      }).catch(err => {
-        console.warn('Audio play error:', err);
-      });
-    } else {
-      audioElement.pause();
-      isAudioPlaying = false;
-      updateAudioUI();
-    }
-  }
-
-  function updateAudioUI() {
-    if (!audioIcon || !audioWaveform) return;
-    if (isAudioPlaying) {
-      audioIcon.className = 'fa-solid fa-pause';
-      audioWaveform.parentElement.classList.add('is-playing');
-    } else {
-      audioIcon.className = 'fa-solid fa-play';
-      audioWaveform.parentElement.classList.remove('is-playing');
-    }
-  }
-
-  if (audioToggleBtn) {
-    audioToggleBtn.addEventListener('click', toggleAudio);
-  }
-  if (audioWaveform) {
-    audioWaveform.addEventListener('click', toggleAudio);
-  }
-
-
-  // =========================================================================
-  // 4. PRECISION HOROLOGY CHRONOMETER (COUNTDOWN - NOV 21, 2026, 16:30)
-  // =========================================================================
-  const targetWeddingDate = new Date('2026-11-21T16:30:00-06:00').getTime();
-  const elDays = document.getElementById('chrono-days');
-  const elHours = document.getElementById('chrono-hours');
-  const elMinutes = document.getElementById('chrono-minutes');
-  const elSeconds = document.getElementById('chrono-seconds');
-
-  function updateChronometer() {
-    const now = new Date().getTime();
-    const distance = targetWeddingDate - now;
-
-    if (distance <= 0) {
-      if (elDays) elDays.textContent = '00';
-      if (elHours) elHours.textContent = '00';
-      if (elMinutes) elMinutes.textContent = '00';
-      if (elSeconds) elSeconds.textContent = '00';
-      return;
-    }
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    if (elDays) elDays.textContent = String(days).padStart(2, '0');
-    if (elHours) elHours.textContent = String(hours).padStart(2, '0');
-    if (elMinutes) elMinutes.textContent = String(minutes).padStart(2, '0');
-    if (elSeconds) elSeconds.textContent = String(seconds).padStart(2, '0');
-  }
-
-  updateChronometer();
-  setInterval(updateChronometer, 1000);
-
-
-  // =========================================================================
-  // 5. 3D GOLD BULLION CARD & CLABE COPY (#card-bullion-flipper)
-  // =========================================================================
-  const cardBullion = document.getElementById('card-bullion-flipper');
-  const btnCopyClabe = document.getElementById('btn-copy-clabe');
-  const clabeElement = document.getElementById('clabe-number');
-
-  if (cardBullion) {
-    cardBullion.addEventListener('click', (e) => {
-      if (e.target.closest('#btn-copy-clabe')) return;
-      cardBullion.classList.toggle('is-flipped');
-    });
-  }
-
-  if (btnCopyClabe && clabeElement) {
-    btnCopyClabe.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const clabeText = clabeElement.textContent.replace(/\s+/g, '');
-      navigator.clipboard.writeText(clabeText).then(() => {
-        showToast('CLABE interbancaria copiada con honor');
-        btnCopyClabe.innerHTML = '<i class="fa-solid fa-check"></i> ¡CLABE COPIADA!';
-        setTimeout(() => {
-          btnCopyClabe.innerHTML = '<i class="fa-regular fa-copy"></i> COPIAR CLABE INTERBANCARIA';
-        }, 3000);
-      }).catch(() => {
-        showToast('Por favor copie manualmente: ' + clabeText);
-      });
-    });
-  }
-
-
-  // =========================================================================
-  // 6. REAL-TIME CONSTELLATION RSVP & PASS GENERATOR
-  // =========================================================================
-  const inputRsvpName = document.getElementById('rsvp-name');
-  const calligraphyName = document.getElementById('calligraphy-guest-name');
-  const calligraphyPassCount = document.getElementById('calligraphy-pass-count');
-  const calligraphyStatus = document.getElementById('calligraphy-guest-status');
-  const calligraphyBadge = document.getElementById('calligraphy-status-badge');
-  const selectPasses = document.getElementById('rsvp-passes');
-  const radioAttendance = document.querySelectorAll('input[name="attendance"]');
-  const rsvpForm = document.getElementById('celestial-rsvp-form');
-
-  // Real-time Guest Name update
-  if (inputRsvpName && calligraphyName) {
-    inputRsvpName.addEventListener('input', (e) => {
-      const val = e.target.value.trim();
-      calligraphyName.textContent = val.length > 0 ? val : 'Distinguido Invitado';
-    });
-  }
-
-  // Real-time Passes count
-  if (selectPasses && calligraphyPassCount) {
-    selectPasses.addEventListener('change', (e) => {
-      const count = e.target.value;
-      calligraphyPassCount.textContent = count === '1' ? '1 Pase' : count + ' Pases';
-    });
-  }
-
-  // Attendance Radio Toggle
-  if (radioAttendance.length > 0) {
-    radioAttendance.forEach(radio => {
-      radio.addEventListener('change', (e) => {
-        if (e.target.value === 'accepted') {
-          if (calligraphyBadge) {
-            calligraphyBadge.textContent = 'CONFIRMADO';
-            calligraphyBadge.className = 'font-sans text-[10px] tracking-widest text-celestial-gold uppercase font-bold';
-          }
-          if (calligraphyStatus) {
-            calligraphyStatus.textContent = 'Tu estrella brillará con intensidad en el firmamento de nuestra noche más especial.';
-          }
-        } else {
-          if (calligraphyBadge) {
-            calligraphyBadge.textContent = 'DECLINADO';
-            calligraphyBadge.className = 'font-sans text-[10px] tracking-widest text-celestial-muted uppercase font-bold';
-          }
-          if (calligraphyStatus) {
-            calligraphyStatus.textContent = 'Sentiremos tu ausencia; tu afecto ilumina nuestro camino con gratitud.';
-          }
+        if (isHighlighted) {
+          const anchor = data.stars[0];
+          ctx.font = '500 9.5px "DM Sans", sans-serif';
+          ctx.fillStyle = activeConstellation === key
+            ? 'rgba(212, 186, 138, 0.95)'
+            : 'rgba(182, 188, 198, 0.72)';
+          ctx.fillText(
+            key.toUpperCase(),
+            anchor[0] * width + currentOffsetX + 8,
+            anchor[1] * height + currentOffsetY - 6
+          );
         }
       });
+
+      // Binary Couple Stars at Zenith (Valentina & Maximiliano)
+      const vx = 0.47 * width + currentOffsetX * 1.15;
+      const vy = 0.49 * height + currentOffsetY * 1.15;
+      const mx = 0.53 * width + currentOffsetX * 1.15;
+      const my = 0.51 * height + currentOffsetY * 1.15;
+
+      ctx.strokeStyle = 'rgba(212, 186, 138, 0.75)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(vx, vy);
+      ctx.lineTo(mx, my);
+      ctx.stroke();
+
+      [
+        { x: vx, y: vy, label: 'V' },
+        { x: mx, y: my, label: 'M' }
+      ].forEach((pt) => {
+        ctx.fillStyle = 'rgba(212, 186, 138, 0.22)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#F6F4EF';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '500 9px "DM Sans", sans-serif';
+        ctx.fillStyle = '#D4BA8A';
+        ctx.fillText(pt.label, pt.x - 3, pt.y - 11);
+      });
+
+      // Guest RSVP Ignited Stars
+      guestStars.forEach((gs) => {
+        const gx = gs.x * width + currentOffsetX * 1.1;
+        const gy = gs.y * height + currentOffsetY * 1.1;
+        const pulse = prefersReducedMotion ? 1 : 0.85 + 0.25 * Math.sin(t * 2.2);
+
+        ctx.fillStyle = `rgba(212, 186, 138, ${(0.28 * pulse).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(gx, gy, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#D4BA8A';
+        ctx.beginPath();
+        ctx.arc(gx, gy, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '500 9.5px "DM Sans", sans-serif';
+        ctx.fillStyle = '#F6F4EF';
+        ctx.fillText(gs.name.slice(0, 18), gx + 8, gy + 3);
+      });
+
+      ctx.restore();
+
+      if (!prefersReducedMotion) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    }
+
+    drawFrame(0);
+
+    constellationBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeConstellation = btn.dataset.constellation || 'all';
+        constellationBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (constellationLabel) {
+          constellationLabel.textContent =
+            activeConstellation === 'all'
+              ? 'CYGNUS · LYRA · CASSIOPEIA · ORION'
+              : constellations[activeConstellation].label;
+        }
+        if (prefersReducedMotion) drawFrame(0);
+      });
+    });
+
+    return {
+      addGuestStar(name) {
+        const angle = (guestStars.length * 1.9 + 0.8) % (Math.PI * 2);
+        const dist = 0.16 + ((guestStars.length * 0.07) % 0.22);
+        guestStars.push({
+          x: 0.5 + Math.cos(angle) * dist,
+          y: 0.5 + Math.sin(angle) * dist,
+          name
+        });
+        if (starCountReadout) {
+          starCountReadout.textContent = `Valentina & Maximiliano + ${guestStars.length} ${guestStars.length === 1 ? 'invitado' : 'invitados'}`;
+        }
+        if (prefersReducedMotion) drawFrame(0);
+      }
+    };
+  }
+
+  const starChartApi = initStarChart();
+
+  /* =========================================================================
+     7. BANK DETAILS DRAWER & 1-CLICK CLABE COPY
+     ========================================================================= */
+  const btnToggleBank = document.getElementById('btn-toggle-bank');
+  const bankDrawer = document.getElementById('bank-drawer');
+  const btnCopyClabe = document.getElementById('btn-copy-clabe');
+  const clabeValue = document.getElementById('clabe-value');
+
+  if (btnToggleBank && bankDrawer) {
+    btnToggleBank.addEventListener('click', () => {
+      const open = !bankDrawer.classList.contains('is-open');
+      bankDrawer.classList.toggle('is-open', open);
+      bankDrawer.setAttribute('aria-hidden', String(!open));
+      btnToggleBank.setAttribute('aria-expanded', String(open));
+      btnToggleBank.querySelector('span').textContent = open ? 'Ocultar datos bancarios' : 'Ver datos bancarios';
     });
   }
 
-  // RSVP Form Submission
+  if (btnCopyClabe && clabeValue) {
+    btnCopyClabe.addEventListener('click', () => {
+      const cleanClabe = clabeValue.textContent.replace(/\s+/g, '');
+      navigator.clipboard
+        .writeText(cleanClabe)
+        .then(() => {
+          showToast('CLABE interbancaria copiada al portapapeles');
+          btnCopyClabe.textContent = 'CLABE copiada';
+          window.setTimeout(() => {
+            btnCopyClabe.textContent = 'Copiar CLABE interbancaria';
+          }, 2600);
+        })
+        .catch(() => {
+          showToast('CLABE: ' + cleanClabe);
+        });
+    });
+  }
+
+  /* =========================================================================
+     8. LIVE LETTERPRESS PASS & RSVP SUBMISSION (LOCAL + WHATSAPP)
+     ========================================================================= */
+  const rsvpForm = document.getElementById('rsvp-form');
+  const inputName = document.getElementById('rsvp-name');
+  const inputNameError = document.getElementById('rsvp-name-error');
+  const selectPasses = document.getElementById('rsvp-passes');
+  const inputDiet = document.getElementById('rsvp-diet');
+  const inputSong = document.getElementById('rsvp-song');
+  const inputMessage = document.getElementById('rsvp-message');
+  const radioAttendance = document.querySelectorAll('input[name="attendance"]');
+  const btnSubmitRsvp = document.getElementById('btn-submit-rsvp');
+  const btnWhatsappRsvp = document.getElementById('btn-whatsapp-rsvp');
+
+  const previewName = document.getElementById('preview-name');
+  const previewPasses = document.getElementById('preview-passes');
+  const previewStatus = document.getElementById('preview-status');
+  const previewNote = document.getElementById('preview-note');
+
+  function syncPassPreview() {
+    const nameVal = inputName ? inputName.value.trim() : '';
+    const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'accepted';
+    const passesVal = selectPasses ? selectPasses.value : '2';
+
+    if (previewName) {
+      previewName.textContent = nameVal || 'Distinguido invitado';
+    }
+    if (previewPasses) {
+      previewPasses.textContent = attendance === 'declined'
+        ? 'Sin asistencia'
+        : `${passesVal} ${passesVal === '1' ? 'pase' : 'pases'}`;
+    }
+    if (previewNote) {
+      previewNote.textContent = attendance === 'accepted'
+        ? 'Será un honor compartir con ustedes esta noche irrepetible en San Miguel de Allende.'
+        : 'Agradecemos profundamente su aviso y el cariño que nos acompaña a la distancia.';
+    }
+  }
+
+  if (inputName) {
+    inputName.addEventListener('input', () => {
+      if (inputNameError) inputNameError.textContent = '';
+      syncPassPreview();
+    });
+  }
+
+  if (selectPasses) {
+    selectPasses.addEventListener('change', syncPassPreview);
+  }
+
+  radioAttendance.forEach((radio) => {
+    radio.addEventListener('change', syncPassPreview);
+  });
+
+  function validateGuestName() {
+    const nameVal = inputName ? inputName.value.trim() : '';
+    if (!nameVal) {
+      if (inputNameError) {
+        inputNameError.textContent = 'Por favor escribe tu nombre completo para registrar el pase.';
+      }
+      if (inputName) inputName.focus();
+      return null;
+    }
+    return nameVal;
+  }
+
   if (rsvpForm) {
     rsvpForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const guestName = inputRsvpName ? inputRsvpName.value.trim() : '';
+      const guestName = validateGuestName();
+      if (!guestName) return;
+
       const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'accepted';
 
-      if (!guestName) {
-        showToast('Por favor ingrese su nombre para el registro astronómico');
-        return;
+      if (previewStatus) {
+        previewStatus.textContent = attendance === 'accepted' ? 'Confirmado' : 'Declinado';
+        previewStatus.classList.toggle('pass-status-confirmed', attendance === 'accepted');
       }
 
-      // Add a new star to the 3D Star Dome in real time!
-      if (starsGroup && attendance === 'accepted') {
-        const newStarMat = new THREE.MeshBasicMaterial({ color: 0xF5DC92 });
-        const newStarGeom = new THREE.SphereGeometry(3.5, 12, 12);
-        const newGuestStar = new THREE.Mesh(newStarGeom, newStarMat);
-        newGuestStar.position.set((Math.random() - 0.5) * 120, (Math.random() - 0.5) * 80, -150);
-        starsGroup.add(newGuestStar);
+      if (attendance === 'accepted' && starChartApi) {
+        starChartApi.addGuestStar(guestName);
       }
 
-      // Cosmic Stardust Confetti
-      if (attendance === 'accepted' && typeof confetti === 'function') {
-        confetti({
-          particleCount: 120,
-          spread: 100,
-          origin: { y: 0.6 },
-          colors: ['#E5C158', '#F5DC92', '#0E172A', '#C8D1DC', '#FFF5D6']
-        });
+      if (btnSubmitRsvp) {
+        btnSubmitRsvp.disabled = true;
+        btnSubmitRsvp.textContent = attendance === 'accepted' ? 'Asistencia confirmada' : 'Respuesta registrada';
       }
 
-      showToast('Estrella encendida con éxito. Gracias por confirmar, ' + guestName);
-
-      const submitBtn = rsvpForm.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
-        submitBtn.innerHTML = '<i class="fa-solid fa-star text-celestial-void mr-2"></i> ESTRELLA REGISTRADA EN EL FIRMAMENTO';
-      }
+      showToast(
+        attendance === 'accepted'
+          ? `Gracias, ${guestName}. Tu estrella ya brilla en la carta celeste.`
+          : `Gracias por avisarnos, ${guestName}.`
+      );
     });
   }
 
+  if (btnWhatsappRsvp) {
+    btnWhatsappRsvp.addEventListener('click', () => {
+      const guestName = validateGuestName();
+      if (!guestName) return;
 
-  // =========================================================================
-  // 7. BOTTOM ASTROLABE DOCK (SCROLLSPY)
-  // =========================================================================
-  const sections = document.querySelectorAll('.celestial-section');
-  const dockLinks = document.querySelectorAll('.dock-link');
-  const dockNav = document.getElementById('celestial-dock');
+      const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'accepted';
+      const passes = selectPasses ? selectPasses.value : '2';
+      const diet = inputDiet ? inputDiet.value.trim() : '';
+      const song = inputSong ? inputSong.value.trim() : '';
+      const msg = inputMessage ? inputMessage.value.trim() : '';
 
-  function updateActiveDock() {
-    let currentId = '';
-    const scrollPos = window.scrollY + 220;
+      const lines = [
+        'Hola Valentina y Maximiliano,',
+        `Soy ${guestName}.`,
+        attendance === 'accepted'
+          ? `Confirmo con alegría mi asistencia a su boda (${passes} ${passes === '1' ? 'lugar' : 'lugares'}).`
+          : 'Lamentablemente no podré acompañarlos en esta ocasión, les envío mis mejores deseos.'
+      ];
+      if (diet) lines.push(`Restricción alimentaria: ${diet}`);
+      if (song) lines.push(`Canción sugerida: ${song}`);
+      if (msg) lines.push(`Mensaje: ${msg}`);
 
-    sections.forEach(sec => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        currentId = sec.getAttribute('id');
-      }
+      const url = `https://wa.me/524151002026?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
-
-    if (currentId) {
-      dockLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + currentId) {
-          link.classList.add('active');
-
-          if (dockNav) {
-            const leftPos = link.offsetLeft - dockNav.offsetWidth / 2 + link.offsetWidth / 2;
-            dockNav.scrollTo({ left: leftPos, behavior: 'smooth' });
-          }
-        }
-      });
-    }
   }
 
-  window.addEventListener('scroll', updateActiveDock, { passive: true });
+  /* =========================================================================
+     9. FLUID GALLERY LIGHTBOX (MOUSE + KEYBOARD NAVIGATION)
+     ========================================================================= */
+  const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCaption = document.getElementById('lb-caption');
+  const lbClose = document.getElementById('lb-close');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
 
+  let activeGalleryIdx = 0;
 
-  // =========================================================================
-  // 8. GALERIE LIGHTBOX
-  // =========================================================================
-  const galleryItems = document.querySelectorAll('.gallery-item');
-  const lightbox = document.getElementById('gallery-lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  const btnCloseLightbox = document.getElementById('btn-close-lightbox');
+  function renderLightboxItem(index) {
+    const total = galleryCards.length;
+    if (!total || !lbImg || !lbCaption) return;
+    activeGalleryIdx = (index + total) % total;
+    const card = galleryCards[activeGalleryIdx];
+    lbImg.src = card.dataset.src || '';
+    lbImg.alt = card.querySelector('img')?.alt || '';
+    lbCaption.textContent = card.dataset.caption || '';
+  }
 
-  function openLightbox(src, caption) {
-    if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = src;
-    if (lightboxCaption) lightboxCaption.textContent = caption || '';
-    lightbox.classList.remove('hidden');
-    lightbox.classList.add('flex');
+  function openLightbox(index) {
+    if (!lightbox) return;
+    renderLightboxItem(index);
+    lightbox.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    if (lbClose) lbClose.focus();
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.classList.remove('flex');
-    lightbox.classList.add('hidden');
+    if (!lightbox || !lightbox.classList.contains('is-open')) return;
+    lightbox.classList.remove('is-open');
     document.body.style.overflow = '';
   }
 
-  galleryItems.forEach(item => {
-    item.addEventListener('click', () => {
-      const src = item.getAttribute('data-src');
-      const caption = item.getAttribute('data-caption');
-      openLightbox(src, caption);
+  galleryCards.forEach((card, idx) => {
+    card.addEventListener('click', () => openLightbox(idx));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(idx);
+      }
     });
   });
 
-  if (btnCloseLightbox) {
-    btnCloseLightbox.addEventListener('click', closeLightbox);
-  }
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', () => renderLightboxItem(activeGalleryIdx - 1));
+  if (lbNext) lbNext.addEventListener('click', () => renderLightboxItem(activeGalleryIdx + 1));
+
   if (lightbox) {
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
   }
+
   window.addEventListener('keydown', (e) => {
+    if (!lightbox || !lightbox.classList.contains('is-open')) return;
     if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') renderLightboxItem(activeGalleryIdx - 1);
+    if (e.key === 'ArrowRight') renderLightboxItem(activeGalleryIdx + 1);
   });
 
+  /* =========================================================================
+     10. CALENDAR (.ICS) DOWNLOAD
+     ========================================================================= */
+  document.querySelectorAll('[data-calendar]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const type = btn.getAttribute('data-calendar');
+      const isCeremony = type === 'ceremony';
 
-  // =========================================================================
-  // 9. CELESTIAL CALENDAR (.ICS) GENERATOR
-  // =========================================================================
-  window.downloadCelestialCalendar = function(type) {
-    let title, description, location, startDate, endDate;
+      const title = isCeremony
+        ? 'Boda Valentina & Maximiliano · Ceremonia Religiosa'
+        : 'Boda Valentina & Maximiliano · Recepción y Banquete';
+      const description = isCeremony
+        ? 'Ceremonia nupcial de Valentina de la Garza y Maximiliano Silva.'
+        : 'Cóctel al crepúsculo y banquete de gala bajo las estrellas.';
+      const location = isCeremony
+        ? 'Parroquia de San Miguel Arcángel, Plaza Principal S/N, San Miguel de Allende'
+        : 'Rancho Las Sabinas, Camino a la Cieneguita Km 4.2, San Miguel de Allende';
+      const dtStart = isCeremony ? '20261121T223000Z' : '20261122T003000Z';
+      const dtEnd = isCeremony ? '20261121T233000Z' : '20261122T083000Z';
 
-    if (type === 'ceremony') {
-      title = "Boda Valentina & Maximiliano - Ceremonia Religiosa";
-      description = "Ceremonia Nupcial de Valentina de la Garza y Maximiliano Silva en la Parroquia de San Miguel.";
-      location = "Parroquia de San Miguel Arcángel, Plaza Principal S/N, Centro Histórico, San Miguel de Allende";
-      startDate = "20261121T223000Z"; // 16:30 UTC-6 = 22:30 UTC
-      endDate = "20261121T233000Z";
-    } else {
-      title = "Boda Valentina & Maximiliano - Gran Gala Nocturna";
-      description = "Recepción de gala bajo las estrellas, banquete imperial y fiesta nupcial.";
-      location = "Rancho Las Sabinas, Camino a la Cieneguita Km 4.2, San Miguel de Allende";
-      startDate = "20261122T003000Z"; // 18:30 UTC-6 = 00:30 UTC (Nov 22)
-      endDate = "20261122T083000Z";
-    }
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//L Ecrin Celeste//Valentina y Maximiliano//ES',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${description}`,
+        `LOCATION:${location}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
 
-    const icsData = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Ecrin Celeste//Valentina y Maximiliano//ES",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      `SUMMARY:${title}`,
-      `DESCRIPTION:${description}`,
-      `LOCATION:${location}`,
-      `DTSTART:${startDate}`,
-      `DTEND:${endDate}`,
-      "STATUS:CONFIRMED",
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `boda-valentina-maximiliano-${type}.ics`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
 
-    const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
-    const link = document.createElement('a');
-    link.href = window.URL.createObjectURL(blob);
-    link.setAttribute('download', `boda-valentina-maximiliano-${type}.ics`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+      showToast('Evento guardado para tu calendario');
+    });
+  });
 
-    showToast('Evento añadido a tu calendario');
-  };
+  /* =========================================================================
+     11. TOAST UTILITY
+     ========================================================================= */
+  const toastStack = document.getElementById('toast-stack');
 
-
-  // =========================================================================
-  // 10. CELESTIAL TOAST UTILITY
-  // =========================================================================
   function showToast(message) {
-    const container = document.getElementById('toast-container');
-    if (!container) return;
+    if (!toastStack) return;
+    const item = document.createElement('div');
+    item.className = 'toast-item';
+    item.textContent = message;
+    toastStack.appendChild(item);
 
-    const toast = document.createElement('div');
-    toast.className = 'toast-msg';
-    toast.innerHTML = `<i class="fa-solid fa-star text-celestial-gold mr-2"></i> ${message}`;
-    container.appendChild(toast);
+    window.requestAnimationFrame(() => {
+      item.classList.add('is-visible');
+    });
 
-    setTimeout(() => toast.classList.add('show'), 50);
-
-    setTimeout(() => {
-      toast.classList.remove('show');
-      setTimeout(() => toast.remove(), 400);
-    }, 4000);
+    window.setTimeout(() => {
+      item.classList.remove('is-visible');
+      window.setTimeout(() => item.remove(), 350);
+    }, 3600);
   }
-
 });

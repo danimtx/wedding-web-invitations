@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 165" width="260" height="165" role="img" aria-label="Patrón geométrico y broche oro I y M">
+  <defs>
+    <pattern id="bnbDiamondLattice" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M14 0 L28 14 L14 28 L0 14 Z" fill="none" stroke="rgba(212,177,106,0.2)" stroke-width="0.7"/>
+      <circle cx="14" cy="0" r="0.9" fill="rgba(212,177,106,0.28)"/>
+      <circle cx="0" cy="14" r="0.9" fill="rgba(212,177,106,0.28)"/>
+    </pattern>
+    <linearGradient id="bnbClaspGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DFAF"/>
+      <stop offset="50%" stop-color="#C8A252"/>
+      <stop offset="100%" stop-color="#8A6824"/>
+    </linearGradient>
+  </defs>
+  <rect width="260" height="165" fill="url(#bnbDiamondLattice)"/>
+  <g transform="translate(130, 82)">
+    <rect x="-34" y="-22" width="68" height="44" rx="8" fill="#18080C" stroke="url(#bnbClaspGold)" stroke-width="1.5"/>
+    <rect x="-28" y="-16" width="56" height="32" rx="5" fill="none" stroke="rgba(242,223,175,0.3)" stroke-width="0.7"/>
+    <text x="0" y="6" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" font-weight="600" letter-spacing="0.16em" fill="#F2DFAF">I·M</text>
+  </g>
+</svg>

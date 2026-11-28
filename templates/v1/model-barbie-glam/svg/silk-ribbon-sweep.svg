@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" preserveAspectRatio="none" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="silkSweepBody" x1="0%" y1="0%" x2="100%" y2="12%">
+      <stop offset="0%" stop-color="#F6D4DB" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#EEBDC8" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#FCF0F2" stop-opacity="0.9"/>
+      <stop offset="76%" stop-color="#E399AA" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#C86B80" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silkSweepEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D9B694" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#D9B694" stop-opacity="0.7"/>
+      <stop offset="65%" stop-color="#B5596F" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#D9B694" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M-20 96 C220 158, 470 28, 740 88 C950 135, 1080 56, 1220 104 L1220 132 C1080 86, 940 162, 730 116 C460 56, 220 182, -20 122 Z" fill="url(#silkSweepBody)"/>
+  <path d="M-20 96 C220 158, 470 28, 740 88 C950 135, 1080 56, 1220 104" fill="none" stroke="url(#silkSweepEdge)" stroke-width="1.2"/>
+  <path d="M-20 110 C220 172, 465 44, 735 103 C945 149, 1080 71, 1220 118" fill="none" stroke="rgba(252,247,245,0.72)" stroke-width="0.8" stroke-dasharray="10 6"/>
+</svg>

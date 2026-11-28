@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" width="220" height="260" role="img" aria-labelledby="crestTitle crestDesc">
+  <title id="crestTitle">Monograma Real Elara y Damián</title>
+  <desc id="crestDesc">Escudo minimalista de boda real en oro champaña con corona fina, espadas entrelazadas y monograma E y D.</desc>
+  <defs>
+    <linearGradient id="foilGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF0D7"/>
+      <stop offset="45%" stop-color="#C8AD7E"/>
+      <stop offset="100%" stop-color="#7B6239"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Corona fina superior (estilo HBO) -->
+  <g fill="none" stroke="url(#foilGold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 42 L84 24 L98 34 L110 18 L122 34 L136 24 L132 42 Z"/>
+    <line x1="86" y1="47" x2="134" y2="47"/>
+    <circle cx="110" cy="14" r="2" fill="url(#foilGold)"/>
+    <circle cx="84" cy="20" r="1.5" fill="url(#foilGold)"/>
+    <circle cx="136" cy="20" r="1.5" fill="url(#foilGold)"/>
+  </g>
+
+  <!-- Doble marco arquitectónico de boda real -->
+  <path d="M110 58 L184 84 V162 C184 204 152 232 110 246 C68 232 36 204 36 162 V84 Z"
+        fill="#08090C" fill-opacity="0.82" stroke="url(#foilGold)" stroke-width="1.8"/>
+  <path d="M110 66 L176 89 V160 C176 198 147 224 110 237 C73 224 44 198 44 160 V89 Z"
+        fill="none" stroke="url(#foilGold)" stroke-width="0.7" opacity="0.5"/>
+
+  <!-- Círculo interior de Astrolabio -->
+  <circle cx="110" cy="146" r="46" fill="none" stroke="url(#foilGold)" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55"/>
+
+  <!-- Espada vertical fina de fondo -->
+  <g stroke="url(#foilGold)" stroke-width="1" opacity="0.45">
+    <line x1="110" y1="78" x2="110" y2="218"/>
+    <line x1="94" y1="96" x2="126" y2="96"/>
+  </g>
+
+  <!-- Monograma Tipográfico de Lujo E & D -->
+  <text x="84" y="160" font-family="Cinzel, Georgia, serif" font-size="44" font-weight="400" fill="url(#foilGold)" text-anchor="middle">E</text>
+  <text x="110" y="156" font-family="Cormorant Garamond, Georgia, serif" font-size="24" font-style="italic" fill="#F5E8CC" text-anchor="middle">&amp;</text>
+  <text x="136" y="160" font-family="Cinzel, Georgia, serif" font-size="44" font-weight="400" fill="url(#foilGold)" text-anchor="middle">D</text>
+
+  <!-- Año de la unión -->
+  <text x="110" y="212" font-family="Cinzel, Georgia, serif" font-size="9" font-weight="600" letter-spacing="0.34em" fill="#C8AD7E" text-anchor="middle">MMXXVII</text>
+</svg>

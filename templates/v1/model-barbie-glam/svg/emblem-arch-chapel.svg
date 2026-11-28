@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Emblema Capilla de Cristal Las Palmas">
+  <defs>
+    <linearGradient id="chapelGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9B694"/>
+      <stop offset="100%" stop-color="#B68C67"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="60" cy="60" r="54" stroke="url(#chapelGold)" stroke-width="0.9" stroke-dasharray="8 8" opacity="0.65"/>
+    <!-- Crystal Roman Arch -->
+    <path d="M30 96 L30 52 A30 30 0 0 1 90 52 L90 96" stroke="#36121A" stroke-width="1.3"/>
+    <path d="M39 96 L39 54 A21 21 0 0 1 81 54 L81 96" stroke="#C86B80" stroke-width="0.9"/>
+    <!-- Horizon Waves -->
+    <path d="M22 96 L98 96" stroke="#36121A" stroke-width="1.2"/>
+    <path d="M36 86 Q48 82, 60 86 T84 86" stroke="#C86B80" stroke-width="0.9"/>
+    <!-- Architectural Cross / Sun -->
+    <line x1="60" y1="28" x2="60" y2="68" stroke="#36121A" stroke-width="1.2"/>
+    <line x1="48" y1="44" x2="72" y2="44" stroke="#36121A" stroke-width="1.2"/>
+    <circle cx="60" cy="75" r="3" stroke="url(#chapelGold)" stroke-width="1"/>
+  </g>
+</svg>

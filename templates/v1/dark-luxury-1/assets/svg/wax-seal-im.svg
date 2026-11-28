@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-labelledby="wax-seal-title wax-seal-desc">
+  <title id="wax-seal-title">Sello de Cera Imperial Isabella y Mateo</title>
+  <desc id="wax-seal-desc">Sello lacrado en borgoña imperial y oro bruñido con las iniciales I y M y fecha 15 XI 2027.</desc>
+  <defs>
+    <radialGradient id="waxBody" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#8A2438"/>
+      <stop offset="52%" stop-color="#58101E"/>
+      <stop offset="86%" stop-color="#350811"/>
+      <stop offset="100%" stop-color="#22040A"/>
+    </radialGradient>
+    <linearGradient id="waxRimGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E5B8"/>
+      <stop offset="45%" stop-color="#C9A252"/>
+      <stop offset="100%" stop-color="#7D5B1C"/>
+    </linearGradient>
+    <linearGradient id="waxGoldEmboss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF0D2"/>
+      <stop offset="55%" stop-color="#D4AF5A"/>
+      <stop offset="100%" stop-color="#8C6720"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sculpted Organic Wax Perimeter -->
+  <path d="M110 8 C134 7, 152 16, 170 28 C189 41, 206 60, 210 84 C215 110, 211 138, 198 162 C185 186, 162 204, 134 210 C106 216, 76 211, 52 195 C29 180, 12 154, 10 125 C8 96, 17 65, 35 42 C53 20, 82 9, 110 8 Z" fill="url(#waxBody)" stroke="#160306" stroke-width="2"/>
+
+  <!-- Molten Outer Rim Highlight -->
+  <circle cx="110" cy="110" r="87" fill="none" stroke="url(#waxRimGold)" stroke-width="5.5" opacity="0.9"/>
+  <circle cx="110" cy="110" r="82" fill="none" stroke="#24050B" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="110" cy="110" r="75" fill="none" stroke="url(#waxGoldEmboss)" stroke-width="1" stroke-dasharray="3 5" opacity="0.75"/>
+
+  <!-- Recessed Core Medallion -->
+  <circle cx="110" cy="110" r="69" fill="#460B17" stroke="rgba(246,229,184,0.45)" stroke-width="1"/>
+
+  <!-- Crown Apex Above Letters -->
+  <g transform="translate(110, 58)" fill="url(#waxGoldEmboss)">
+    <path d="M-16 6 L-12 -5 L-4 2 L0 -8 L4 2 L12 -5 L16 6 Z"/>
+    <circle cx="0" cy="-10" r="1.8"/>
+    <circle cx="-12" cy="-7" r="1.4"/>
+    <circle cx="12" cy="-7" r="1.4"/>
+  </g>
+
+  <!-- Monogram I & M Embossed -->
+  <g text-anchor="middle" fill="url(#waxGoldEmboss)">
+    <text x="80" y="122" font-family="'Cormorant Garamond', Georgia, serif" font-size="48" font-weight="600">I</text>
+    <text x="106" y="116" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" font-style="italic" fill="#F6E5B8">&amp;</text>
+    <text x="137" y="122" font-family="'Cormorant Garamond', Georgia, serif" font-size="48" font-weight="600">M</text>
+  </g>
+
+  <!-- Engraved Date Stamp & Minimal Laurel Arc -->
+  <text x="110" y="148" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="8" letter-spacing="0.24em" fill="#F2DFAF">15 · XI · 2027</text>
+
+  <g fill="none" stroke="url(#waxGoldEmboss)" stroke-width="1.2" stroke-linecap="round">
+    <path d="M74 159 Q92 169 110 169"/>
+    <path d="M146 159 Q128 169 110 169"/>
+  </g>
+  <polygon points="110,165 113.5,169 110,173 106.5,169" fill="url(#waxGoldEmboss)"/>
+</svg>

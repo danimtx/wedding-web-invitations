@@ -15,3 +15,5 @@ skills-lock.json
 !.agents/skills/wedding-invitation-builder/
 !.agents/skills/wedding-invitation-builder/**
 
+# Playwright CLI output (may contain credentials)
+.playwright-cli/

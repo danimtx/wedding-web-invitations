@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-labelledby="im-crest-title im-crest-desc">
+  <title id="im-crest-title">Monograma Real Isabella y Mateo</title>
+  <desc id="im-crest-desc">Emblema nupcial arquitectónico en oro bruñido con arco ojival, corona estilizada, iniciales I y M y fecha XV XI MMXXVII.</desc>
+  <defs>
+    <linearGradient id="imGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DFAF"/>
+      <stop offset="48%" stop-color="#C8A252"/>
+      <stop offset="100%" stop-color="#8A6824"/>
+    </linearGradient>
+    <radialGradient id="imMedallionBg" cx="42%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#2D0C14"/>
+      <stop offset="100%" stop-color="#140508"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Calibrated Outer Orbit -->
+  <circle cx="140" cy="140" r="131" fill="none" stroke="url(#imGold)" stroke-width="0.9" stroke-dasharray="18 10 3 10" opacity="0.78"/>
+  <circle cx="140" cy="140" r="119" fill="none" stroke="url(#imGold)" stroke-width="0.7" opacity="0.45"/>
+
+  <!-- Cardinal Precision Ticks -->
+  <g stroke="url(#imGold)" stroke-width="1.1" stroke-linecap="round">
+    <line x1="140" y1="6" x2="140" y2="16"/>
+    <line x1="140" y1="264" x2="140" y2="274"/>
+    <line x1="6" y1="140" x2="16" y2="140"/>
+    <line x1="264" y1="140" x2="274" y2="140"/>
+  </g>
+
+  <!-- Inner Imperial Seal -->
+  <circle cx="140" cy="140" r="106" fill="url(#imMedallionBg)" stroke="url(#imGold)" stroke-width="1.4"/>
+  <circle cx="140" cy="140" r="99" fill="none" stroke="url(#imGold)" stroke-width="0.75" opacity="0.65"/>
+
+  <!-- Gothic Pointed Cathedral Arch Inside Crest -->
+  <path d="M90 198 L90 132 Q90 92 140 68 Q190 92 190 132 L190 198" fill="none" stroke="rgba(242,223,175,0.28)" stroke-width="1"/>
+
+  <!-- Minimal Geometric Crown Apex -->
+  <g transform="translate(140, 44)" fill="url(#imGold)">
+    <path d="M-20 8 L-16 -6 L-6 2 L0 -10 L6 2 L16 -6 L20 8 Z"/>
+    <circle cx="0" cy="-12" r="2"/>
+    <circle cx="-16" cy="-8" r="1.6"/>
+    <circle cx="16" cy="-8" r="1.6"/>
+  </g>
+
+  <!-- Monogram Typography -->
+  <g text-anchor="middle" fill="url(#imGold)">
+    <text x="103" y="160" font-family="'Cormorant Garamond', Georgia, serif" font-size="60" font-weight="600">I</text>
+    <text x="135" y="152" font-family="'Cormorant Garamond', Georgia, serif" font-size="23" font-style="italic" fill="#F2DFAF">&amp;</text>
+    <text x="173" y="160" font-family="'Cormorant Garamond', Georgia, serif" font-size="60" font-weight="600">M</text>
+  </g>
+
+  <!-- Engraved Date Stamp -->
+  <text x="140" y="190" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="8.5" letter-spacing="0.26em" fill="#EBD7A7">XV · XI · MMXXVII</text>
+
+  <!-- Bottom Diamond Jewel -->
+  <polygon points="140,224 145,230 140,236 135,230" fill="url(#imGold)"/>
+</svg>

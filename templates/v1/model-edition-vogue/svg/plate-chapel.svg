@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130" role="img" aria-labelledby="chapel-title chapel-desc">
+  <title id="chapel-title">Capilla Colonial de San Antonio</title>
+  <desc id="chapel-desc">Grabado arquitectónico lineal de una fachada de capilla colonial con campanario y arco central.</desc>
+
+  <!-- Ground Line -->
+  <line x1="22" y1="114" x2="198" y2="114" stroke="#141413" stroke-width="1.2" />
+  <line x1="36" y1="118" x2="184" y2="118" stroke="#141413" stroke-width="0.6" opacity="0.6" />
+
+  <!-- Main Colonial Facade -->
+  <g stroke="#141413" fill="none" stroke-linejoin="miter">
+    <!-- Left & Right Buttresses -->
+    <rect x="44" y="54" width="16" height="60" fill="#CECFCA" stroke-width="1.15" />
+    <rect x="160" y="54" width="16" height="60" fill="#CECFCA" stroke-width="1.15" />
+    <!-- Center Nave Wall -->
+    <rect x="60" y="46" width="100" height="68" fill="#DBDCD6" stroke-width="1.25" />
+
+    <!-- Cornice Moldings -->
+    <line x1="40" y1="54" x2="180" y2="54" stroke-width="1.4" />
+    <line x1="56" y1="46" x2="164" y2="46" stroke-width="1.4" />
+
+    <!-- Bell-Gable / Espadaña Crown -->
+    <path d="M 78 46 L 78 30 C 78 24, 92 24, 92 16 L 128 16 C 128 24, 142 24, 142 30 L 142 46 Z" fill="#CECFCA" stroke-width="1.2" />
+    <!-- Bell Arch -->
+    <path d="M 101 44 L 101 30 A 9 9 0 0 1 119 30 L 119 44 Z" fill="#141413" opacity="0.88" />
+    <!-- Bell Silhouette inside arch -->
+    <path d="M 106 39 C 106 34, 108 31, 110 31 C 112 31, 114 34, 114 39 Z" fill="#DBDCD6" stroke="none" />
+    <!-- Finial Cross -->
+    <line x1="110" y1="5" x2="110" y2="16" stroke-width="1.4" />
+    <line x1="105" y1="9" x2="115" y2="9" stroke-width="1.4" />
+
+    <!-- Rose Window -->
+    <circle cx="110" cy="65" r="8.5" fill="#141413" opacity="0.16" stroke="#141413" stroke-width="1.1" />
+    <circle cx="110" cy="65" r="4" stroke-width="0.7" />
+    <line x1="110" y1="56.5" x2="110" y2="73.5" stroke-width="0.6" />
+    <line x1="101.5" y1="65" x2="118.5" y2="65" stroke-width="0.6" />
+
+    <!-- Grand Portal Archway -->
+    <path d="M 92 114 L 92 92 A 18 18 0 0 1 128 92 L 128 114 Z" fill="#141413" stroke-width="1.2" />
+    <path d="M 87 114 L 87 92 A 23 23 0 0 1 133 92 L 133 114" stroke-width="0.8" />
+    <!-- Double Wood Doors Line -->
+    <line x1="110" y1="75" x2="110" y2="114" stroke="#C2C3BE" stroke-width="0.9" />
+
+    <!-- Flanking Cypress Trees (Architectural Silhouettes) -->
+    <path d="M 32 114 C 28 94, 30 74, 34 62 C 38 74, 40 94, 36 114 Z" fill="#2E2F2A" stroke="none" />
+    <path d="M 184 114 C 180 94, 182 74, 186 62 C 190 74, 192 94, 188 114 Z" fill="#2E2F2A" stroke="none" />
+  </g>
+</svg>

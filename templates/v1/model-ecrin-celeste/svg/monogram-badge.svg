@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="monogram-title monogram-desc">
+  <title id="monogram-title">Monograma Valentina y Maximiliano</title>
+  <desc id="monogram-desc">Emblema arquitectónico cuadrado con iniciales V y M y estrella polar</desc>
+  <!-- Solid Obsidian Ground -->
+  <rect x="0" y="0" width="120" height="120" fill="#0E1117"/>
+  <!-- Fine Hairline Inset Border -->
+  <rect x="7" y="7" width="106" height="106" fill="none" stroke="#D4BA8A" stroke-width="0.9" opacity="0.65"/>
+  <!-- Minimalist 4-Point Polaris Star at Top Center -->
+  <path d="M60 15 L61.6 20.4 L67 22 L61.6 23.6 L60 29 L58.4 23.6 L53 22 L58.4 20.4 Z" fill="#D4BA8A"/>
+  <!-- Architectural V & M Ligature -->
+  <g fill="#F6F4EF">
+    <!-- Crisp Geometric Serif V -->
+    <path d="M21 40 H31 L43.5 76 L56 40 H62 L46.2 84 H40.2 L24.8 40 Z"/>
+    <rect x="19" y="39" width="14" height="1.5"/>
+    <rect x="52" y="39" width="11" height="1.5"/>
+    <!-- Delicate Diagonal Meridian Divider -->
+    <line x1="60.5" y1="38" x2="53.5" y2="85" stroke="#D4BA8A" stroke-width="0.9" opacity="0.7"/>
+    <!-- Crisp Geometric Serif M -->
+    <path d="M63 84 V40 H70.2 L81 68.5 L91.8 40 H99 V84 H92.5 V50.8 L82.6 76.5 H79.2 L69.3 50.8 V84 Z"/>
+    <rect x="60.5" y="39" width="10" height="1.5"/>
+    <rect x="91" y="39" width="10.5" height="1.5"/>
+    <rect x="60.5" y="83" width="11" height="1.5"/>
+    <rect x="90" y="83" width="11.5" height="1.5"/>
+  </g>
+  <!-- Subtle Date Baseline -->
+  <text x="60" y="102" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', sans-serif" font-size="7.5" letter-spacing="3.2" fill="#D4BA8A" opacity="0.9">XXI · XI · XXVI</text>
+</svg>

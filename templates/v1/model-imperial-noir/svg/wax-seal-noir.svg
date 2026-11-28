@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="seal-title seal-desc">
+  <title id="seal-title">Sello Editorial V y F</title>
+  <desc id="seal-desc">Medallón geométrico de alta costura en negro obsidiana y oro champán con iniciales V y F</desc>
+  <defs>
+    <linearGradient id="foilStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE0BE" />
+      <stop offset="35%" stop-color="#C8A96B" />
+      <stop offset="70%" stop-color="#9B7B3D" />
+      <stop offset="100%" stop-color="#E5CE9A" />
+    </linearGradient>
+    <radialGradient id="obsidianDisc" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#232328" />
+      <stop offset="55%" stop-color="#111114" />
+      <stop offset="100%" stop-color="#070709" />
+    </radialGradient>
+    <path id="sealRingTop" d="M 38,120 A 82,82 0 1,1 202,120" />
+    <path id="sealRingBottom" d="M 32,120 A 88,88 0 0,0 208,120" />
+  </defs>
+
+  <!-- Outer Precision Halo -->
+  <circle cx="120" cy="120" r="114" fill="none" stroke="url(#foilStroke)" stroke-width="0.9" opacity="0.55" />
+  <circle cx="120" cy="120" r="106" fill="url(#obsidianDisc)" stroke="url(#foilStroke)" stroke-width="1.5" />
+
+  <!-- Architectural Inner Double Ring -->
+  <circle cx="120" cy="120" r="97" fill="none" stroke="url(#foilStroke)" stroke-width="0.6" opacity="0.5" stroke-dasharray="2 4" />
+  <circle cx="120" cy="120" r="68" fill="none" stroke="url(#foilStroke)" stroke-width="1.1" opacity="0.85" />
+
+  <!-- Cardinal Diamond Marks -->
+  <g fill="url(#foilStroke)">
+    <polygon points="120,20 123,23 120,26 117,23" />
+    <polygon points="120,214 123,217 120,220 117,217" />
+    <polygon points="20,120 23,117 26,120 23,123" />
+    <polygon points="214,120 217,117 220,120 217,123" />
+  </g>
+
+  <!-- Circular Micro Typography (Both Right-Side-Up) -->
+  <text font-family="'Jost', 'Montserrat', sans-serif" font-size="8.5" font-weight="500" letter-spacing="4.2" fill="#DFC99B" opacity="0.94">
+    <textPath href="#sealRingTop" startOffset="50%" text-anchor="middle">VALERIA · FERNANDO</textPath>
+  </text>
+  <text font-family="'Jost', 'Montserrat', sans-serif" font-size="8.2" font-weight="400" letter-spacing="4.4" fill="#C8A96B" opacity="0.88">
+    <textPath href="#sealRingBottom" startOffset="50%" text-anchor="middle">06 · XI · MMXXVII</textPath>
+  </text>
+
+  <!-- Intertwined Couture Monogram V & F -->
+  <g id="seal-monogram">
+    <polyline points="78,94 99,148 120,94" fill="none" stroke="url(#foilStroke)" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" />
+    <line x1="120" y1="84" x2="120" y2="156" stroke="url(#foilStroke)" stroke-width="0.7" opacity="0.45" />
+    <path d="M 134,148 L 134,94 L 164,94 M 134,120 L 157,120" fill="none" stroke="url(#foilStroke)" stroke-width="2.2" stroke-linecap="square" />
+    <line x1="73" y1="94" x2="83" y2="94" stroke="url(#foilStroke)" stroke-width="1.2" />
+    <line x1="115" y1="94" x2="125" y2="94" stroke="url(#foilStroke)" stroke-width="1.2" />
+    <line x1="129" y1="148" x2="140" y2="148" stroke="url(#foilStroke)" stroke-width="1.2" />
+  </g>
+</svg>

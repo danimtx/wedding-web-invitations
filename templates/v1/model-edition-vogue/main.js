@@ -1,16 +1,18 @@
 /**
- * L'Édition Nupciale - Main Interactive Engine
- * High-Fashion Editorial Magazine Lookbook
- * Includes Three.js 3D Silk Ribbon Untie, 3D Flip Card, Real-Time Calligraphy RSVP,
- * Audio Frequency Visualizer, and Chapter Scrubber Navigation.
- * 
+ * L'Édition Nupciale · Interactive Engine
+ * Archival Monochrome Editorial Broadsheet
+ * Features: Three.js 3D Silk Ribbon with Pointer Drag + Untie, Audio Visualizer,
+ * Tabular Countdown, 3D Flip Gift Card, Live Calligraphy RSVP + WhatsApp,
+ * Keyboard-Accessible Gallery Lightbox, and ScrollSpy Chapter Dock.
+ *
  * Strict Constraint: Zero em-dashes used anywhere in this file.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // =========================================================================
-  // 1. THREE.JS 3D SILK RIBBON UNTIE SIMULATION
+  // 1. THREE.JS 3D SILK RIBBON UNTIE (CLICK + POINTER DRAG PHYSICS)
   // =========================================================================
   const canvasRibbon = document.getElementById('canvas-ribbon-3d');
   const coverContainer = document.getElementById('magazine-cover-container');
@@ -20,20 +22,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const medallion = document.getElementById('ribbon-medallion');
   const audioElement = document.getElementById('wedding-audio');
   const audioToggleBtn = document.getElementById('btn-toggle-audio');
-  const audioIcon = document.getElementById('audio-icon');
+  const audioIconPlay = document.getElementById('audio-icon-play');
+  const audioIconPause = document.getElementById('audio-icon-pause');
   const audioWaveform = document.getElementById('audio-waveform');
 
   let ribbonScene, ribbonCamera, ribbonRenderer;
   let ribbonLeftMesh, ribbonRightMesh;
+  let ribbonAnimFrame = null;
   let isUntying = false;
   let untieProgress = 0;
   let isCoverOpened = false;
+  let dragOffsetPx = 0;
+  let isDraggingRibbon = false;
+  let dragStartX = 0;
 
   function initThreeRibbon() {
     if (!canvasRibbon || typeof THREE === 'undefined') return;
 
-    const width = canvasRibbon.parentElement.clientWidth || window.innerWidth;
-    const height = canvasRibbon.parentElement.clientHeight || window.innerHeight;
+    const parent = canvasRibbon.parentElement;
+    const width = parent.clientWidth || window.innerWidth;
+    const height = parent.clientHeight || window.innerHeight;
 
     ribbonScene = new THREE.Scene();
     ribbonCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
@@ -45,82 +53,86 @@ document.addEventListener('DOMContentLoaded', () => {
       antialias: true
     });
     ribbonRenderer.setSize(width, height);
-    ribbonRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    ribbonRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-    // Warm Editorial Lighting
-    const ambientLight = new THREE.AmbientLight(0xfff6e6, 1.2);
+    // Archival Silver-Charcoal Studio Lighting
+    const ambientLight = new THREE.AmbientLight(0xF4F4EF, 1.15);
     ribbonScene.add(ambientLight);
 
-    const dirLight1 = new THREE.DirectionalLight(0xfff0d0, 1.8);
-    dirLight1.position.set(20, 30, 40);
-    ribbonScene.add(dirLight1);
+    const keyLight = new THREE.DirectionalLight(0xFFFFFF, 1.65);
+    keyLight.position.set(18, 28, 42);
+    ribbonScene.add(keyLight);
 
-    const dirLight2 = new THREE.DirectionalLight(0xc59b51, 1.0);
-    dirLight2.position.set(-20, -20, 20);
-    ribbonScene.add(dirLight2);
+    const rimLight = new THREE.DirectionalLight(0x70726B, 1.1);
+    rimLight.position.set(-22, -16, 20);
+    ribbonScene.add(rimLight);
 
-    // Silk Material (Champagne Gold with High Specular Sheen)
-    const silkMaterial = new THREE.MeshStandardMaterial({
-      color: 0xC59B51,
-      roughness: 0.3,
-      metalness: 0.35,
-      side: THREE.DoubleSide
+    // Liquid Obsidian-Pewter Silk Material
+    const silkMaterialLeft = new THREE.MeshStandardMaterial({
+      color: 0x222320,
+      roughness: 0.28,
+      metalness: 0.42,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.96
     });
+    const silkMaterialRight = silkMaterialLeft.clone();
 
-    // Create Left Ribbon Half
-    const ribbonGeomLeft = new THREE.PlaneGeometry(35, 4, 32, 4);
-    ribbonLeftMesh = new THREE.Mesh(ribbonGeomLeft, silkMaterial);
-    ribbonLeftMesh.position.set(-17.5, 0, 0);
+    const ribbonGeomLeft = new THREE.PlaneGeometry(36, 4.2, 32, 4);
+    ribbonLeftMesh = new THREE.Mesh(ribbonGeomLeft, silkMaterialLeft);
+    ribbonLeftMesh.position.set(-18, 0, 0);
     ribbonScene.add(ribbonLeftMesh);
 
-    // Create Right Ribbon Half
-    const ribbonGeomRight = new THREE.PlaneGeometry(35, 4, 32, 4);
-    ribbonRightMesh = new THREE.Mesh(ribbonGeomRight, silkMaterial.clone());
-    ribbonRightMesh.position.set(17.5, 0, 0);
+    const ribbonGeomRight = new THREE.PlaneGeometry(36, 4.2, 32, 4);
+    ribbonRightMesh = new THREE.Mesh(ribbonGeomRight, silkMaterialRight);
+    ribbonRightMesh.position.set(18, 0, 0);
     ribbonScene.add(ribbonRightMesh);
 
-    // Animate Ribbon
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
 
     function renderRibbon() {
-      requestAnimationFrame(renderRibbon);
+      if (isCoverOpened && untieProgress >= 1) {
+        ribbonAnimFrame = null;
+        return;
+      }
+      ribbonAnimFrame = requestAnimationFrame(renderRibbon);
       const elapsedTime = clock.getElapsedTime();
 
       if (!isUntying) {
-        // Gentle breathing wave motion on the silk ribbon
-        const posLeft = ribbonGeomLeft.attributes.position;
-        for (let i = 0; i < posLeft.count; i++) {
-          const x = posLeft.getX(i);
-          const wave = Math.sin(x * 0.15 + elapsedTime * 2) * 0.8;
-          posLeft.setZ(i, wave);
-        }
-        ribbonGeomLeft.attributes.position.needsUpdate = true;
+        const pullWorld = Math.min(Math.abs(dragOffsetPx) * 0.045, 7);
+        ribbonLeftMesh.position.x = -18 - pullWorld;
+        ribbonRightMesh.position.x = 18 + pullWorld;
 
-        const posRight = ribbonGeomRight.attributes.position;
-        for (let i = 0; i < posRight.count; i++) {
-          const x = posRight.getX(i);
-          const wave = Math.sin(x * 0.15 + elapsedTime * 2) * 0.8;
-          posRight.setZ(i, wave);
-        }
-        ribbonGeomRight.attributes.position.needsUpdate = true;
+        if (!prefersReducedMotion) {
+          const posLeft = ribbonGeomLeft.attributes.position;
+          for (let i = 0; i < posLeft.count; i++) {
+            const x = posLeft.getX(i);
+            posLeft.setZ(i, Math.sin(x * 0.14 + elapsedTime * 1.7) * 0.7);
+          }
+          posLeft.needsUpdate = true;
 
+          const posRight = ribbonGeomRight.attributes.position;
+          for (let i = 0; i < posRight.count; i++) {
+            const x = posRight.getX(i);
+            posRight.setZ(i, Math.sin(x * 0.14 + elapsedTime * 1.7) * 0.7);
+          }
+          posRight.needsUpdate = true;
+        }
       } else if (untieProgress < 1) {
-        // Ribbon unraveling physics
-        untieProgress += 0.025;
-        const ease = Math.pow(untieProgress, 2);
+        untieProgress = Math.min(1, untieProgress + 0.032);
+        const ease = 1 - Math.pow(1 - untieProgress, 3);
 
-        ribbonLeftMesh.position.x = -17.5 - ease * 40;
-        ribbonLeftMesh.position.y -= ease * 1.5;
-        ribbonLeftMesh.rotation.z -= 0.03;
-        ribbonLeftMesh.rotation.y += 0.02;
+        ribbonLeftMesh.position.x = -18 - ease * 44;
+        ribbonLeftMesh.position.y = -ease * 3.5;
+        ribbonLeftMesh.rotation.z = -ease * 0.45;
 
-        ribbonRightMesh.position.x = 17.5 + ease * 40;
-        ribbonRightMesh.position.y -= ease * 1.5;
-        ribbonRightMesh.rotation.z += 0.03;
-        ribbonRightMesh.rotation.y -= 0.02;
+        ribbonRightMesh.position.x = 18 + ease * 44;
+        ribbonRightMesh.position.y = -ease * 3.5;
+        ribbonRightMesh.rotation.z = ease * 0.45;
 
-        silkMaterial.opacity = Math.max(0, 1 - untieProgress);
-        silkMaterial.transparent = true;
+        const alpha = Math.max(0, 1 - untieProgress * 1.15);
+        silkMaterialLeft.opacity = alpha;
+        silkMaterialRight.opacity = alpha;
       }
 
       ribbonRenderer.render(ribbonScene, ribbonCamera);
@@ -128,9 +140,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderRibbon();
 
+    // Pointer Drag Support on Ribbon Canvas (Apple Direct Manipulation Feel)
+    canvasRibbon.addEventListener('pointerdown', (e) => {
+      if (isCoverOpened) return;
+      isDraggingRibbon = true;
+      dragStartX = e.clientX;
+      dragOffsetPx = 0;
+      canvasRibbon.setPointerCapture(e.pointerId);
+    });
+
+    canvasRibbon.addEventListener('pointermove', (e) => {
+      if (!isDraggingRibbon || isCoverOpened) return;
+      dragOffsetPx = e.clientX - dragStartX;
+      if (Math.abs(dragOffsetPx) > 70) {
+        isDraggingRibbon = false;
+        untieAndOpenMagazine();
+      }
+    });
+
+    canvasRibbon.addEventListener('pointerup', () => {
+      if (!isDraggingRibbon) return;
+      isDraggingRibbon = false;
+      if (Math.abs(dragOffsetPx) < 12) {
+        untieAndOpenMagazine();
+      } else {
+        dragOffsetPx = 0;
+      }
+    });
+
     window.addEventListener('resize', () => {
-      const newW = canvasRibbon.parentElement.clientWidth || window.innerWidth;
-      const newH = canvasRibbon.parentElement.clientHeight || window.innerHeight;
+      if (isCoverOpened || !ribbonRenderer) return;
+      const newW = parent.clientWidth || window.innerWidth;
+      const newH = parent.clientHeight || window.innerHeight;
       ribbonCamera.aspect = newW / newH;
       ribbonCamera.updateProjectionMatrix();
       ribbonRenderer.setSize(newW, newH);
@@ -142,49 +183,44 @@ document.addEventListener('DOMContentLoaded', () => {
     isCoverOpened = true;
     isUntying = true;
 
-    // Trigger Gold Confetti
-    if (typeof confetti === 'function') {
+    if (!prefersReducedMotion && typeof confetti === 'function') {
       confetti({
-        particleCount: 75,
-        spread: 80,
+        particleCount: 55,
+        spread: 72,
         origin: { y: 0.5 },
-        colors: ['#C59B51', '#DFBA73', '#FAF7F2', '#8C672A']
+        colors: ['#ECECE6', '#C2C3BE', '#42433E', '#141413']
       });
     }
 
-    // Hide Medallion
     if (medallion) {
-      medallion.style.transition = 'transform 0.6s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.5s ease';
-      medallion.style.transform = 'translate(-50%, -50%) scale(1.4)';
+      medallion.style.transition = 'transform 480ms cubic-bezier(0.16, 1, 0.3, 1), opacity 380ms ease';
+      medallion.style.transform = 'translate(-50%, -50%) scale(1.25)';
       medallion.style.opacity = '0';
     }
 
-    // Gate-fold Split Open
+    const delayMs = prefersReducedMotion ? 50 : 380;
     setTimeout(() => {
       if (gateLeft) gateLeft.style.transform = 'translateX(-100%)';
       if (gateRight) gateRight.style.transform = 'translateX(100%)';
-      if (coverContainer) coverContainer.classList.add('is-opened');
-
-      // Start Audio Safely
+      if (coverContainer) {
+        coverContainer.classList.add('is-opened');
+        setTimeout(() => {
+          coverContainer.style.display = 'none';
+          if (ribbonAnimFrame) cancelAnimationFrame(ribbonAnimFrame);
+        }, 900);
+      }
       startAudioPlayback();
-    }, 450);
+    }, delayMs);
   }
 
-  if (btnUntie) {
-    btnUntie.addEventListener('click', untieAndOpenMagazine);
-  }
-  if (medallion) {
-    medallion.addEventListener('click', untieAndOpenMagazine);
-  }
-  if (canvasRibbon) {
-    canvasRibbon.addEventListener('click', untieAndOpenMagazine);
-  }
+  if (btnUntie) btnUntie.addEventListener('click', untieAndOpenMagazine);
+  if (medallion) medallion.addEventListener('click', untieAndOpenMagazine);
 
   initThreeRibbon();
 
 
   // =========================================================================
-  // 2. AUDIO CONTROLLER & FREQUENCY VISUALIZER
+  // 2. AUDIO CONTROLLER & LIVE WAVEFORM VISUALIZER
   // =========================================================================
   let isAudioPlaying = false;
 
@@ -194,7 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
       isAudioPlaying = true;
       updateAudioUI();
     }).catch(() => {
-      // Autoplay blocked by browser policy until direct button click
       isAudioPlaying = false;
       updateAudioUI();
     });
@@ -206,8 +241,8 @@ document.addEventListener('DOMContentLoaded', () => {
       audioElement.play().then(() => {
         isAudioPlaying = true;
         updateAudioUI();
-      }).catch(err => {
-        console.warn('Audio play error:', err);
+      }).catch(() => {
+        showToast('Toca de nuevo para activar la música');
       });
     } else {
       audioElement.pause();
@@ -217,35 +252,33 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateAudioUI() {
-    if (!audioIcon || !audioWaveform) return;
+    if (!audioIconPlay || !audioIconPause || !audioWaveform) return;
     if (isAudioPlaying) {
-      audioIcon.className = 'fa-solid fa-pause';
+      audioIconPlay.classList.add('hidden');
+      audioIconPause.classList.remove('hidden');
       audioWaveform.parentElement.classList.add('is-playing');
     } else {
-      audioIcon.className = 'fa-solid fa-play';
+      audioIconPlay.classList.remove('hidden');
+      audioIconPause.classList.add('hidden');
       audioWaveform.parentElement.classList.remove('is-playing');
     }
   }
 
-  if (audioToggleBtn) {
-    audioToggleBtn.addEventListener('click', toggleAudio);
-  }
-  if (audioWaveform) {
-    audioWaveform.addEventListener('click', toggleAudio);
-  }
+  if (audioToggleBtn) audioToggleBtn.addEventListener('click', toggleAudio);
+  if (audioWaveform) audioWaveform.addEventListener('click', toggleAudio);
 
 
   // =========================================================================
-  // 3. EDITORIAL CHRONOMETER / COUNTDOWN (NOV 14, 2026, 16:30)
+  // 3. TABULAR EDITORIAL COUNTDOWN (MAY 15, 2027 · 16:30 CST)
   // =========================================================================
-  const targetWeddingDate = new Date('2026-11-14T16:30:00-06:00').getTime();
+  const targetWeddingDate = new Date('2027-05-15T16:30:00-06:00').getTime();
   const elDays = document.getElementById('countdown-days');
   const elHours = document.getElementById('countdown-hours');
   const elMinutes = document.getElementById('countdown-minutes');
   const elSeconds = document.getElementById('countdown-seconds');
 
   function updateCountdown() {
-    const now = new Date().getTime();
+    const now = Date.now();
     const distance = targetWeddingDate - now;
 
     if (distance <= 0) {
@@ -272,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // =========================================================================
-  // 4. INTERACTIVE 3D FLIP CARD (GIFTS & HONEYMOON FUND)
+  // 4. INTERACTIVE 3D FLIP CARD & 1-CLICK COPY UTILITIES
   // =========================================================================
   const cardFlipper = document.getElementById('card-3d-flipper');
   const btnCopyClabe = document.getElementById('btn-copy-clabe');
@@ -280,9 +313,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (cardFlipper) {
     cardFlipper.addEventListener('click', (e) => {
-      // Prevent flipping if clicked directly on the copy button
       if (e.target.closest('#btn-copy-clabe')) return;
       cardFlipper.classList.toggle('is-flipped');
+    });
+
+    cardFlipper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cardFlipper.classList.toggle('is-flipped');
+      }
     });
   }
 
@@ -290,23 +329,45 @@ document.addEventListener('DOMContentLoaded', () => {
     btnCopyClabe.addEventListener('click', (e) => {
       e.stopPropagation();
       const clabeText = clabeElement.textContent.replace(/\s+/g, '');
-      navigator.clipboard.writeText(clabeText).then(() => {
-        showToast('CLABE copiada al portapapeles con éxito');
-        btnCopyClabe.innerHTML = '<i class="fa-solid fa-check"></i> ¡CLABE COPIADA!';
+      copyText(clabeText, 'CLABE copiada al portapapeles', () => {
+        const labelSpan = btnCopyClabe.querySelector('span');
+        if (!labelSpan) return;
+        const original = labelSpan.textContent;
+        labelSpan.textContent = 'CLABE Copiada';
         setTimeout(() => {
-          btnCopyClabe.innerHTML = '<i class="fa-regular fa-copy"></i> COPIAR CLABE INTERBANCARIA';
-        }, 3000);
-      }).catch(() => {
-        showToast('Error al copiar. Por favor copie manualmente: ' + clabeText);
+          labelSpan.textContent = original;
+        }, 2600);
       });
     });
   }
 
+  // Hotel Discount Code Copy Buttons
+  document.querySelectorAll('[data-copy-code]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const code = btn.getAttribute('data-copy-code');
+      if (code) copyText(code, 'Código ' + code + ' copiado');
+    });
+  });
+
+  function copyText(text, successMsg, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(successMsg);
+        if (onDone) onDone();
+      }).catch(() => {
+        showToast('Copia manual: ' + text);
+      });
+    } else {
+      showToast('Copia manual: ' + text);
+    }
+  }
+
 
   // =========================================================================
-  // 5. REAL-TIME CALLIGRAPHY RSVP & PASS GENERATOR
+  // 5. LIVE CALLIGRAPHY RSVP PASS, INLINE VALIDATION & WHATSAPP
   // =========================================================================
   const inputRsvpName = document.getElementById('rsvp-name');
+  const nameError = document.getElementById('rsvp-name-error');
   const calligraphyName = document.getElementById('calligraphy-guest-name');
   const calligraphyPassCount = document.getElementById('calligraphy-pass-count');
   const calligraphyStatus = document.getElementById('calligraphy-guest-status');
@@ -314,20 +375,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const selectPasses = document.getElementById('rsvp-passes');
   const radioAttendance = document.querySelectorAll('input[name="attendance"]');
   const rsvpForm = document.getElementById('rsvp-form');
+  const btnWhatsappRsvp = document.getElementById('btn-whatsapp-rsvp');
+  const btnSubmitRsvp = document.getElementById('btn-submit-rsvp');
 
-  // Real-time Guest Name update
   if (inputRsvpName && calligraphyName) {
     inputRsvpName.addEventListener('input', (e) => {
       const val = e.target.value.trim();
-      if (val.length > 0) {
-        calligraphyName.textContent = val;
-      } else {
-        calligraphyName.textContent = 'Distinguido Invitado';
+      calligraphyName.textContent = val.length > 0 ? val : 'Distinguido Invitado';
+      if (val.length > 0 && nameError) {
+        nameError.classList.add('hidden');
+        inputRsvpName.removeAttribute('aria-invalid');
       }
     });
   }
 
-  // Real-time Passes count
   if (selectPasses && calligraphyPassCount) {
     selectPasses.addEventListener('change', (e) => {
       const count = e.target.value;
@@ -335,196 +396,250 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Real-time Attendance Choice
-  if (radioAttendance.length > 0) {
-    radioAttendance.forEach(radio => {
-      radio.addEventListener('change', (e) => {
-        if (e.target.value === 'accepted') {
-          if (calligraphyBadge) {
-            calligraphyBadge.textContent = 'CONFIRMADO';
-            calligraphyBadge.className = 'font-sans text-[10px] tracking-widest text-vogue-gold uppercase font-bold';
-          }
-          if (calligraphyStatus) {
-            calligraphyStatus.textContent = 'Aguardamos con ilusión el honor de celebrar juntos en San Miguel de Allende.';
-          }
-        } else {
-          if (calligraphyBadge) {
-            calligraphyBadge.textContent = 'DECLINADO';
-            calligraphyBadge.className = 'font-sans text-[10px] tracking-widest text-vogue-muted uppercase font-bold';
-          }
-          if (calligraphyStatus) {
-            calligraphyStatus.textContent = 'Lamentamos su ausencia; su aprecio nos acompaña con cariño en esta celebración.';
-          }
+  radioAttendance.forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      if (e.target.value === 'accepted') {
+        if (calligraphyBadge) calligraphyBadge.textContent = 'Confirmado';
+        if (calligraphyStatus) {
+          calligraphyStatus.textContent = 'Aguardamos con ilusión el honor de celebrar juntos en San Miguel de Allende.';
         }
-      });
+      } else {
+        if (calligraphyBadge) calligraphyBadge.textContent = 'Declinado';
+        if (calligraphyStatus) {
+          calligraphyStatus.textContent = 'Lamentamos tu ausencia; tu cariño nos acompaña en este día especial.';
+        }
+      }
     });
+  });
+
+  function validateRsvpName() {
+    const guestName = inputRsvpName ? inputRsvpName.value.trim() : '';
+    if (!guestName) {
+      if (nameError) nameError.classList.remove('hidden');
+      if (inputRsvpName) {
+        inputRsvpName.setAttribute('aria-invalid', 'true');
+        inputRsvpName.focus();
+      }
+      return null;
+    }
+    return guestName;
   }
 
-  // RSVP Form Submission
   if (rsvpForm) {
     rsvpForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const guestName = inputRsvpName ? inputRsvpName.value.trim() : '';
-      const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'accepted';
+      const guestName = validateRsvpName();
+      if (!guestName) return;
 
-      if (!guestName) {
-        showToast('Por favor ingrese su nombre para el registro');
-        return;
+      const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'accepted';
+      if (calligraphyBadge) {
+        calligraphyBadge.textContent = attendance === 'accepted' ? 'Confirmado' : 'Declinado';
       }
 
-      // Celebratory Confetti
-      if (attendance === 'accepted' && typeof confetti === 'function') {
+      if (attendance === 'accepted' && !prefersReducedMotion && typeof confetti === 'function') {
         confetti({
-          particleCount: 100,
-          spread: 90,
-          origin: { y: 0.6 },
-          colors: ['#C59B51', '#DFBA73', '#1A1817', '#E2C485']
+          particleCount: 70,
+          spread: 80,
+          origin: { y: 0.65 },
+          colors: ['#ECECE6', '#C2C3BE', '#42433E', '#141413']
         });
       }
 
-      showToast('Confirmación recibida. Gracias por responder, ' + guestName);
+      showToast('Confirmación registrada para ' + guestName);
 
-      // Disable inputs to show completed state
-      const submitBtn = rsvpForm.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
-        submitBtn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> CONFIRMACIÓN REGISTRADA CON HONOR';
+      if (btnSubmitRsvp) {
+        btnSubmitRsvp.disabled = true;
+        btnSubmitRsvp.classList.add('opacity-70', 'cursor-not-allowed');
+        btnSubmitRsvp.textContent = 'Asistencia Registrada';
       }
+    });
+  }
+
+  if (btnWhatsappRsvp) {
+    btnWhatsappRsvp.addEventListener('click', () => {
+      const guestName = validateRsvpName();
+      if (!guestName) return;
+
+      const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'accepted';
+      const passes = selectPasses ? selectPasses.value : '2';
+      const diet = (document.getElementById('rsvp-diet')?.value || '').trim();
+      const song = (document.getElementById('rsvp-song')?.value || '').trim();
+      const message = (document.getElementById('rsvp-message')?.value || '').trim();
+
+      const lines = [
+        'Hola Sofía y Leonardo, envío mi confirmación para su boda (15 de mayo de 2027):',
+        'Invitado: ' + guestName,
+        'Respuesta: ' + (attendance === 'accepted' ? 'Confirmo mi asistencia (' + passes + ' lugares)' : 'Lamentablemente no podré asistir')
+      ];
+      if (diet) lines.push('Restricciones: ' + diet);
+      if (song) lines.push('Canción sugerida: ' + song);
+      if (message) lines.push('Mensaje: ' + message);
+
+      const url = 'https://wa.me/5214151234567?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
   }
 
 
   // =========================================================================
-  // 6. EDITORIAL CHAPTER SCRUBBER BAR (SCROLLSPY)
+  // 6. SCROLLSPY (TOP BAR + FLOATING CHAPTER DOCK) & SUBTLE REVEALS
   // =========================================================================
   const sections = document.querySelectorAll('.lookbook-section');
   const chapterLinks = document.querySelectorAll('.chapter-link');
+  const topNavLinks = document.querySelectorAll('.editorial-nav-link');
   const scrubberBar = document.getElementById('chapter-scrubber-bar');
 
   function updateActiveChapter() {
-    let currentId = '';
-    const scrollPos = window.scrollY + 200;
+    let currentId = 'inicio';
+    const scrollPos = window.scrollY + 220;
 
-    sections.forEach(sec => {
+    if (scrubberBar) {
+      scrubberBar.classList.toggle('is-dock-visible', window.scrollY > 260);
+    }
+
+    sections.forEach((sec) => {
       const top = sec.offsetTop;
       const height = sec.offsetHeight;
       if (scrollPos >= top && scrollPos < top + height) {
-        currentId = sec.getAttribute('id');
+        currentId = sec.getAttribute('id') || currentId;
       }
     });
 
-    if (currentId) {
-      chapterLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + currentId) {
-          link.classList.add('active');
+    chapterLinks.forEach((link) => {
+      const isMatch = link.getAttribute('href') === '#' + currentId;
+      link.classList.toggle('active', isMatch);
+      if (isMatch && scrubberBar) {
+        const leftPos = link.offsetLeft - scrubberBar.offsetWidth / 2 + link.offsetWidth / 2;
+        scrubberBar.scrollTo({ left: leftPos, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    });
 
-          // Ensure active pill is scrolled into view smoothly on mobile
-          if (scrubberBar) {
-            const leftPos = link.offsetLeft - scrubberBar.offsetWidth / 2 + link.offsetWidth / 2;
-            scrubberBar.scrollTo({ left: leftPos, behavior: 'smooth' });
-          }
-        }
-      });
-    }
+    topNavLinks.forEach((link) => {
+      const isMatch = link.getAttribute('href') === '#' + currentId;
+      link.classList.toggle('is-active', isMatch);
+    });
   }
 
   window.addEventListener('scroll', updateActiveChapter, { passive: true });
+  updateActiveChapter();
+
+  // Gentle Progressive Reveal (never traps content hidden)
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal-ready');
+    const revealEls = document.querySelectorAll('.reveal-plate');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach((el) => io.observe(el));
+  }
 
 
   // =========================================================================
-  // 7. EDITORIAL GALLERY LIGHTBOX
+  // 7. ARCHIVAL GALLERY LIGHTBOX WITH KEYBOARD & PREV/NEXT NAVIGATION
   // =========================================================================
-  const galleryItems = document.querySelectorAll('.gallery-item');
+  const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
   const lightbox = document.getElementById('gallery-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const btnCloseLightbox = document.getElementById('btn-close-lightbox');
+  const btnPrevLightbox = document.getElementById('btn-prev-lightbox');
+  const btnNextLightbox = document.getElementById('btn-next-lightbox');
+  let activeGalleryIndex = 0;
 
-  function openLightbox(src, caption) {
-    if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = src;
-    if (lightboxCaption) lightboxCaption.textContent = caption || '';
+  function showGalleryIndex(idx) {
+    if (!galleryItems.length || !lightbox || !lightboxImg) return;
+    activeGalleryIndex = (idx + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[activeGalleryIndex];
+    lightboxImg.src = item.getAttribute('data-src') || '';
+    if (lightboxCaption) lightboxCaption.textContent = item.getAttribute('data-caption') || '';
+  }
+
+  function openLightbox(idx) {
+    showGalleryIndex(idx);
+    if (!lightbox) return;
     lightbox.classList.remove('hidden');
     lightbox.classList.add('flex');
     document.body.style.overflow = 'hidden';
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
+    if (!lightbox || lightbox.classList.contains('hidden')) return;
     lightbox.classList.remove('flex');
     lightbox.classList.add('hidden');
     document.body.style.overflow = '';
   }
 
-  galleryItems.forEach(item => {
-    item.addEventListener('click', () => {
-      const src = item.getAttribute('data-src');
-      const caption = item.getAttribute('data-caption');
-      openLightbox(src, caption);
-    });
+  galleryItems.forEach((item, index) => {
+    item.addEventListener('click', () => openLightbox(index));
   });
 
-  if (btnCloseLightbox) {
-    btnCloseLightbox.addEventListener('click', closeLightbox);
-  }
+  if (btnCloseLightbox) btnCloseLightbox.addEventListener('click', closeLightbox);
+  if (btnPrevLightbox) btnPrevLightbox.addEventListener('click', () => showGalleryIndex(activeGalleryIndex - 1));
+  if (btnNextLightbox) btnNextLightbox.addEventListener('click', () => showGalleryIndex(activeGalleryIndex + 1));
+
   if (lightbox) {
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
   }
+
   window.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.classList.contains('hidden')) return;
     if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showGalleryIndex(activeGalleryIndex - 1);
+    if (e.key === 'ArrowRight') showGalleryIndex(activeGalleryIndex + 1);
   });
 
 
   // =========================================================================
   // 8. CALENDAR EVENT (.ICS) GENERATOR
   // =========================================================================
-  window.downloadCalendarEvent = function(type) {
-    let title, description, location, startDate, endDate;
-
-    if (type === 'ceremony') {
-      title = "Boda Sofía & Leonardo - Ceremonia Religiosa";
-      description = "Ceremonia Nupcial de Sofía de la Torre y Leonardo Alba en San Miguel de Allende.";
-      location = "Capilla de San Antonio, Calle del Campanario N° 14, Centro Histórico, San Miguel de Allende";
-      startDate = "20261114T223000Z"; // 16:30 UTC-6 = 22:30 UTC
-      endDate = "20261114T233000Z";
-    } else {
-      title = "Boda Sofía & Leonardo - Gran Gala & Recepción";
-      description = "Recepción de gala, banquete en 4 tiempos y celebración nupcial.";
-      location = "Hacienda Las Trinitarias, Valle de Alcocer, San Miguel de Allende";
-      startDate = "20261115T003000Z"; // 18:30 UTC-6 = 00:30 UTC (Nov 15)
-      endDate = "20261115T080000Z";
-    }
+  window.downloadCalendarEvent = function (type) {
+    const isCeremony = type === 'ceremony';
+    const title = isCeremony
+      ? 'Boda Sofía y Leonardo · Ceremonia Religiosa'
+      : 'Boda Sofía y Leonardo · Gran Gala y Recepción';
+    const description = isCeremony
+      ? 'Ceremonia nupcial de Sofía de la Torre y Leonardo Alba en San Miguel de Allende.'
+      : 'Cóctel de bienvenida, banquete de gala y celebración en Hacienda Las Trinitarias.';
+    const location = isCeremony
+      ? 'Capilla de San Antonio, Calle del Campanario 14, Centro Histórico, San Miguel de Allende'
+      : 'Hacienda Las Trinitarias, Camino a la Alborada Km 3.5, Valle de Alcocer, San Miguel de Allende';
+    const startDate = isCeremony ? '20270515T223000Z' : '20270516T003000Z';
+    const endDate = isCeremony ? '20270515T233000Z' : '20270516T080000Z';
 
     const icsData = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Edition Nupciale//Sofía y Leonardo//ES",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      `SUMMARY:${title}`,
-      `DESCRIPTION:${description}`,
-      `LOCATION:${location}`,
-      `DTSTART:${startDate}`,
-      `DTEND:${endDate}`,
-      "STATUS:CONFIRMED",
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Edition Nupciale//Sofia y Leonardo//ES',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'SUMMARY:' + title,
+      'DESCRIPTION:' + description,
+      'LOCATION:' + location,
+      'DTSTART:' + startDate,
+      'DTEND:' + endDate,
+      'STATUS:CONFIRMED',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
 
     const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
     const link = document.createElement('a');
     link.href = window.URL.createObjectURL(blob);
-    link.setAttribute('download', `boda-sofia-leonardo-${type}.ics`);
+    link.setAttribute('download', 'boda-sofia-leonardo-' + type + '.ics');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
 
-    showToast('Evento añadido a tu calendario');
+    showToast('Evento guardado en tu calendario');
   };
 
 
@@ -537,17 +652,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const toast = document.createElement('div');
     toast.className = 'toast-msg';
-    toast.innerHTML = `<i class="fa-solid fa-circle-check text-vogue-gold mr-2"></i> ${message}`;
+    toast.textContent = message;
     container.appendChild(toast);
 
-    // Trigger reveal
-    setTimeout(() => toast.classList.add('show'), 50);
+    requestAnimationFrame(() => toast.classList.add('show'));
 
-    // Fade out and remove
     setTimeout(() => {
       toast.classList.remove('show');
-      setTimeout(() => toast.remove(), 400);
-    }, 4000);
+      setTimeout(() => toast.remove(), 360);
+    }, 3600);
   }
-
 });

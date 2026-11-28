@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Emblema Recepción de Gala">
+  <defs>
+    <linearGradient id="coupeGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0DAC2"/>
+      <stop offset="50%" stop-color="#C89F7B"/>
+      <stop offset="100%" stop-color="#8B684B"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#coupeGold)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="60" cy="60" r="54" stroke-width="0.75" stroke-dasharray="12 10" opacity="0.5"/>
+    <!-- Left Coupe -->
+    <path d="M29 46 L55 46 C55 58 49 65 42 65 C35 65 29 58 29 46 Z" stroke-width="1.25"/>
+    <line x1="42" y1="65" x2="42" y2="90" stroke-width="1.2"/>
+    <line x1="33" y1="90" x2="51" y2="90" stroke-width="1.2"/>
+    <!-- Right Coupe -->
+    <path d="M65 46 L91 46 C91 58 85 65 78 65 C71 65 65 58 65 46 Z" stroke-width="1.25"/>
+    <line x1="78" y1="65" x2="78" y2="90" stroke-width="1.2"/>
+    <line x1="69" y1="90" x2="87" y2="90" stroke-width="1.2"/>
+    <!-- Zenith Spark Star -->
+    <path d="M60 22 L61.8 27.2 L67 29 L61.8 30.8 L60 36 L58.2 30.8 L53 29 L58.2 27.2 Z" fill="url(#coupeGold)" stroke="none"/>
+    <circle cx="52" cy="36" r="1.2" fill="url(#coupeGold)" stroke="none"/>
+    <circle cx="68" cy="36" r="1.2" fill="url(#coupeGold)" stroke="none"/>
+  </g>
+</svg>

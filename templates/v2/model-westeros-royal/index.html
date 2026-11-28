@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es" data-allegiance="union">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#060709">
+  <meta name="description" content="Elara y Damián unen la Casa Stark y la Casa Targaryen. Sábado 12 de junio de 2027, Sucre, Bolivia.">
+
+  <title>Elara &amp; Damián · Crónica de Hielo y Fuego</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Elara &amp; Damián · Crónica de Hielo y Fuego">
+  <meta property="og:description" content="La unión de la Casa Stark y la Casa Targaryen. 12 de junio de 2027, Sucre, Bolivia.">
+  <meta property="og:image" content="./assets/couple-cinematic.jpg">
+
+  <link rel="icon" href="design/generated/crest-union.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-locked">
+
+  <a class="skip-link" href="#hero">Saltar a la invitación</a>
+
+  <noscript>
+    <style>
+      .entry { display: none !important; }
+      body.is-locked { overflow: auto !important; }
+      .nav { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+    </style>
+  </noscript>
+
+  <!-- Escena Atmosférica 3D (Canvas de Brasas de Dragón y Escarcha del Norte) -->
+  <canvas class="realm-canvas" id="realm-canvas" aria-hidden="true"></canvas>
+
+  <!-- Marco Cinemático Sutil (Referencia Imagen 2) -->
+  <div class="cinema-frame" aria-hidden="true"></div>
+
+  <!-- 0. Entrada Cinematográfica · Sello de Lacre Real sobre Algodón Negro -->
+  <div class="entry" id="entry" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+    <div class="entry__inner">
+      <img class="entry__crown" src="design/generated/crown-mini.svg" alt="" width="44" height="28">
+      <p class="entry__kicker">12 · 06 · 2027 · Sucre, Bolivia</p>
+      <h1 class="entry__title" id="entry-title">Elara <span>&amp;</span> Damián</h1>
+      <p class="entry__greeting" id="entry-greeting">Tienes una convocatoria real de las Casas Stark y Targaryen</p>
+
+      <button class="wax-trigger" id="open-invitation" type="button" aria-label="Quebrar el sello real y abrir la invitación" onclick="openWeddingInvitation()">
+        <span class="wax-trigger__ring" aria-hidden="true"></span>
+        <span class="wax-trigger__photo">
+          <img src="./assets/wax-seal-obsidian.jpg" alt="" width="240" height="240">
+        </span>
+        <span class="wax-trigger__cta">Abrir invitación</span>
+      </button>
+
+      <p class="entry__hint">Toca el sello de lacre · Activa el sonido cinematográfico</p>
+    </div>
+  </div>
+
+  <!-- Navegación Translúcida estilo Apple + HBO Hairline -->
+  <header class="nav" id="topbar" aria-label="Navegación principal">
+    <a class="nav__brand" href="#hero" aria-label="Inicio · Elara y Damián">
+      <img src="design/generated/crest-union.svg" alt="" width="28" height="32">
+      <span>ELARA <em>&amp;</em> DAMIÁN</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#casas">Las Casas</a>
+      <a href="#cronica">Historia</a>
+      <a href="#dia">El Día</a>
+      <a href="#itinerario">Orden</a>
+      <a href="#galeria">Galería</a>
+      <a href="#rsvp">Confirmar</a>
+    </nav>
+
+    <div class="nav__controls">
+      <button class="audio-btn" id="audio-toggle" type="button" aria-pressed="false" aria-label="Activar o pausar música">
+        <span class="audio-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+      <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cajón Móvil Translúcido estilo Apple Sheet -->
+  <div class="drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer__scrim" data-close-drawer></div>
+    <div class="drawer__sheet" role="dialog" aria-label="Capítulos de la invitación">
+      <div class="drawer__handle" aria-hidden="true"></div>
+      <p class="drawer__title">Capítulos</p>
+      <ul class="drawer__list">
+        <li><a href="#casas">Las Casas y tu Juramento</a></li>
+        <li><a href="#cronica">Nuestra Historia</a></li>
+        <li><a href="#dia">Ceremonia y Banquete</a></li>
+        <li><a href="#itinerario">Orden del Día</a></li>
+        <li><a href="#detalles">Etiqueta, Posadas y Tesoro</a></li>
+        <li><a href="#galeria">Galería de la Corte</a></li>
+        <li><a href="#rsvp">Confirmar Asistencia</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- 1. HERO CINEMÁTICO ASIMÉTRICO (Inspirado en Imagen 2: Dragón Realista + Tipografía HBO + Barra de Escudos) -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__bg" src="./assets/hero-dragon-fortress.jpg" alt="" width="1408" height="768" fetchpriority="high">
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="hero__container">
+        <div class="hero__content">
+          <div class="hero__crown-row">
+            <img src="design/generated/crown-mini.svg" alt="" width="34" height="22">
+            <span>Winter is Coming · Fire &amp; Blood</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__title-top">ELARA</span>
+            <span class="hero__title-bot"><em>&amp;</em> DAMIÁN</span>
+          </h1>
+
+          <!-- Barra de Escudos Forjados Interactivos (Referencia Imagen 2) -->
+          <div class="shield-bar" role="group" aria-label="Elige el estandarte que ilumina la invitación">
+            <button class="shield-btn" type="button" data-set-allegiance="stark" title="Casa Stark · Hielo y Honor">
+              <img class="sigil-forged" src="./assets/sigil-stark-forged.jpg" alt="Escudo forjado Casa Stark" width="56" height="56">
+              <span>Stark</span>
+            </button>
+            <button class="shield-btn is-active" type="button" data-set-allegiance="union" title="Alianza de Hielo y Fuego">
+              <img src="design/generated/crest-union.svg" alt="Monograma de la Unión" width="54" height="64">
+              <span>Unión</span>
+            </button>
+            <button class="shield-btn" type="button" data-set-allegiance="targaryen" title="Casa Targaryen · Fuego y Sangre">
+              <img class="sigil-forged" src="./assets/sigil-targaryen-forged.jpg" alt="Escudo forjado Casa Targaryen" width="56" height="56">
+              <span>Targaryen</span>
+            </button>
+          </div>
+
+          <p class="hero__lead">Dos linajes, una sola promesa. Acompáñanos a celebrar nuestra boda el 12 de junio de 2027 en Sucre, Bolivia.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--gold" href="#rsvp">Confirmar Asistencia</a>
+            <a class="btn btn--glass" href="#cronica">Explorar Crónica</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra inferior cinematográfica estilo Imagen 2 & 3 -->
+      <div class="hero__footer">
+        <span class="hero__meta">12 · 06 · 2027</span>
+        <span class="hero__line" aria-hidden="true"></span>
+        <span class="hero__meta">SUCRE, BOLIVIA</span>
+      </div>
+    </section>
+
+    <!-- 2. CAPÍTULO MONUMENTAL DEL DRAGÓN & CUENTA REGRESIVA (Inspirado en Imagen 1: Dragon Capital) -->
+    <section class="spire" id="cuenta" aria-labelledby="spire-title">
+      <div class="spire__media" aria-hidden="true">
+        <img class="spire__img" id="spire-parallax" src="./assets/dragon-spire-editorial.jpg" alt="" width="1408" height="768">
+        <div class="spire__scrim"></div>
+      </div>
+
+      <div class="spire__grid">
+        <div class="spire__right" data-reveal>
+          <p class="spire__note">Cuando el norte y el fuego sellan un pacto eterno, el reino cuenta cada latido hasta la ceremonia.</p>
+          <div class="countdown" id="countdown" aria-label="Cuenta regresiva para la boda">
+            <div class="countdown__unit">
+              <span class="countdown__num" data-days>00</span>
+              <span class="countdown__lbl">Días</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__num" data-hours>00</span>
+              <span class="countdown__lbl">Horas</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__num" data-minutes>00</span>
+              <span class="countdown__lbl">Min</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__num" data-seconds>00</span>
+              <span class="countdown__lbl">Seg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spire__left" data-reveal>
+          <h2 class="spire__title" id="spire-title">HIELO<br>Y FUEGO</h2>
+          <p class="spire__date">Sábado 12 de Junio, 2027 · 17:00 HRS</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LAS GRANDES CASAS + JURAMENTO INTERACTIVO -->
+    <section class="section houses" id="casas" aria-labelledby="houses-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="houses-title">Con la bendición de nuestras casas</h2>
+          <img class="filigree" src="design/generated/ornament-filigree.svg" alt="" width="340" height="36">
+        </header>
+
+        <div class="houses__grid" data-reveal>
+          <article class="house-panel house-panel--stark" data-tilt>
+            <img class="house-panel__sigil sigil-forged" src="./assets/sigil-stark-forged.jpg" alt="Medallón metálico forjado de la Casa Stark: lobo huargo en relieve" width="152" height="152">
+            <h3>Casa Stark</h3>
+            <p class="house-panel__motto">Invernalia · Padres de la novia</p>
+            <div class="house-panel__names">
+              <span>Lord Eddard Stark</span>
+              <span>Lady Catelyn Stark</span>
+            </div>
+            <button class="btn btn--subtle" type="button" data-set-allegiance="stark">Elegir estandarte Stark</button>
+          </article>
+
+          <div class="houses__center">
+            <img src="design/generated/crest-union.svg" alt="Escudo de la unión Elara y Damián" width="150" height="178">
+            <p class="houses__status" id="allegiance-status" aria-live="polite">Atmósfera activa: <strong>Alianza de Hielo y Fuego</strong></p>
+          </div>
+
+          <article class="house-panel house-panel--targ" data-tilt>
+            <img class="house-panel__sigil sigil-forged" src="./assets/sigil-targaryen-forged.jpg" alt="Medallón metálico forjado de la Casa Targaryen: dragón tricéfalo en relieve" width="152" height="152">
+            <h3>Casa Targaryen</h3>
+            <p class="house-panel__motto">Rocadragón · Padres del novio</p>
+            <div class="house-panel__names">
+              <span>Príncipe Rhaegar Targaryen</span>
+              <span>Lady Lyanna Stark</span>
+            </div>
+            <button class="btn btn--subtle" type="button" data-set-allegiance="targaryen">Elegir estandarte Targaryen</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NUESTRA HISTORIA · EDITORIAL VOGUE MEETS WESTEROS -->
+    <section class="section story" id="cronica" aria-labelledby="story-title">
+      <div class="wrap story__layout">
+        <div class="story__copy" data-reveal>
+          <h2 class="section-title section-title--left" id="story-title">Toda gran historia comienza con una chispa en la penumbra</h2>
+          <p class="story__body">Se conocieron una tarde de marzo en una librería antigua de Sucre, cuando un apagón dejó los estantes en silencio. Ella buscaba un mapa de rutas imposibles; él sostenía una crónica que había leído tres veces. Bastó una vela compartida para que el tiempo se detuviera.</p>
+          <blockquote class="story__quote">
+            «Hay historias que no se buscan; simplemente despiertan como fuego en la nieve.»
+          </blockquote>
+          <p class="story__body">Seis años después, en el mirador de la Recoleta con la ciudad iluminada a sus pies, Damián pidió su mano. Hoy te invitamos a escribir junto a nosotros el primer capítulo de nuestra nueva casa.</p>
+          <p class="story__sign">Elara &amp; Damián</p>
+        </div>
+
+        <figure class="story__portrait" data-reveal data-tilt>
+          <img src="./assets/couple-cinematic.jpg" alt="Elara y Damián en el salón ceremonial iluminado por velas." width="896" height="1152">
+          <figcaption>Retrato oficial · Sucre, Bolivia</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. EL DÍA · CEREMONIA Y BANQUETE REAL -->
+    <section class="section venues" id="dia" aria-labelledby="venues-title">
+      <div class="venues__banner" aria-hidden="true">
+        <img src="./assets/banquet-candles.jpg" alt="" width="1408" height="768">
+        <div class="venues__scrim"></div>
+      </div>
+
+      <div class="wrap venues__content">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="venues-title">El llamado a la corte</h2>
+          <img class="filigree" src="design/generated/ornament-filigree.svg" alt="" width="340" height="36">
+        </header>
+
+        <div class="venues__grid" data-reveal>
+          <article class="venue-card" data-tilt>
+            <div class="venue-card__top">
+              <span class="venue-card__tag">Ceremonia</span>
+              <span class="venue-card__time">17:00</span>
+            </div>
+            <h3>Capilla de Santa Aurelia</h3>
+            <p class="venue-card__addr">Calle de los Arcos 124, Centro Histórico, Sucre</p>
+            <div class="venue-card__actions">
+              <a class="btn btn--glass" href="https://www.google.com/maps/search/?api=1&amp;query=Capilla+de+Santa+Aurelia+Sucre+Bolivia" target="_blank" rel="noopener">Ver mapa</a>
+              <button class="btn btn--subtle" type="button" data-calendar="ceremony">Al calendario</button>
+            </div>
+          </article>
+
+          <article class="venue-card" data-tilt>
+            <div class="venue-card__top">
+              <span class="venue-card__tag">Recepción y Banquete</span>
+              <span class="venue-card__time">19:30</span>
+            </div>
+            <h3>Hacienda Los Almendros</h3>
+            <p class="venue-card__addr">Camino a Yotala km 4, Sucre</p>
+            <div class="venue-card__actions">
+              <a class="btn btn--glass" href="https://www.google.com/maps/search/?api=1&amp;query=Hacienda+Los+Almendros+Yotala+Sucre+Bolivia" target="_blank" rel="noopener">Ver mapa</a>
+              <button class="btn btn--subtle" type="button" data-calendar="reception">Al calendario</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LA ORDEN DEL DÍA (Cadencia Minimalista HBO Poster — Referencia Imagen 3) -->
+    <section class="section schedule" id="itinerario" aria-labelledby="schedule-title">
+      <div class="wrap wrap--narrow">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="schedule-title">La orden del día</h2>
+          <img class="filigree" src="design/generated/ornament-filigree.svg" alt="" width="340" height="36">
+        </header>
+
+        <ol class="schedule__list" id="timeline" data-reveal></ol>
+      </div>
+    </section>
+
+    <!-- 7. BENTO DE CORTESÍA REAL (3 Celdas Exactas: Atuendo · Posadas · Cámara del Tesoro) -->
+    <section class="section details" id="detalles" aria-labelledby="details-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="details-title">Detalles para nuestra corte</h2>
+          <img class="filigree" src="design/generated/ornament-filigree.svg" alt="" width="340" height="36">
+        </header>
+
+        <div class="bento" data-reveal>
+          <!-- Celda 1: Etiqueta Nocturna -->
+          <article class="bento__cell bento__cell--dress">
+            <h3>Etiqueta Nocturna</h3>
+            <p class="bento__text">Traje oscuro o vestido largo en telas nobles. El blanco y marfil quedan reservados para la novia.</p>
+            <div class="swatches" id="dress-swatches" aria-label="Paleta de colores sugerida"></div>
+            <p class="bento__note">Celebración pensada exclusivamente para adultos.</p>
+          </article>
+
+          <!-- Celda 2: Posadas del Reino -->
+          <article class="bento__cell bento__cell--lodging">
+            <h3>Posadas del Reino</h3>
+            <p class="bento__text">Tarifas preferenciales para invitados que nos visitan de otras ciudades.</p>
+            <ul class="lodging-list" id="lodging"></ul>
+          </article>
+
+          <!-- Celda 3: Cámara del Tesoro -->
+          <article class="bento__cell bento__cell--gifts">
+            <h3>Cámara del Tesoro</h3>
+            <p class="bento__text">Tu presencia es nuestro mejor regalo. Si deseas acompañarnos con un detalle, puedes usar los datos del cofre real.</p>
+            <dl class="gift-dl">
+              <div><dt>Banco</dt><dd>Banco Unión S.A.</dd></div>
+              <div><dt>Titular</dt><dd>Elara Stark Salvatierra</dd></div>
+              <div><dt>Cuenta</dt><dd class="tabular">1000-4827-3391</dd></div>
+              <div><dt>Alias</dt><dd class="tabular">STARK.TARGARYEN.27</dd></div>
+            </dl>
+            <div class="bento__actions">
+              <button class="btn btn--gold" type="button" data-copy-target data-copy-text="1000-4827-3391">Copiar cuenta</button>
+              <button class="btn btn--subtle" type="button" data-copy-target data-copy-text="STARK.TARGARYEN.27">Copiar alias</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. GALERÍA CINEMATOGRÁFICA -->
+    <section class="section gallery-sec" id="galeria" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="gallery-title">Archivo visual de la corte</h2>
+          <img class="filigree" src="design/generated/ornament-filigree.svg" alt="" width="340" height="36">
+        </header>
+
+        <div class="gallery" id="gallery" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- 9. ENVÍA UN CUERVO · CONFIRMACIÓN RSVP -->
+    <section class="section rsvp" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="wrap wrap--narrow">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="rsvp-title">Envía un cuervo</h2>
+          <p class="section-lead">Confirma tu asistencia antes del <strong>15 de mayo de 2027</strong>.</p>
+        </header>
+
+        <form class="rsvp-card" id="rsvp-form" novalidate data-reveal>
+          <div class="field-grid">
+            <div class="field field--full">
+              <label for="guestName">Nombre completo</label>
+              <input id="guestName" name="guestName" type="text" autocomplete="name" placeholder="Tu nombre y apellido" required>
+              <p class="field__error" id="guestName-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="attendance">Asistencia</label>
+              <select id="attendance" name="attendance">
+                <option value="yes">Sí, asistiré con honor</option>
+                <option value="no">No podré asistir</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="guestsCount">Pases confirmados</label>
+              <select id="guestsCount" name="guestsCount">
+                <option value="1">1 persona</option>
+                <option value="2">2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+              </select>
+            </div>
+
+            <div class="field field--full">
+              <label for="houseAllegiance">Estandarte de tu juramento</label>
+              <select id="houseAllegiance" name="houseAllegiance">
+                <option value="union">Alianza de Hielo y Fuego (Ambas Casas)</option>
+                <option value="stark">Casa Stark · Invernalia</option>
+                <option value="targaryen">Casa Targaryen · Rocadragón</option>
+              </select>
+            </div>
+
+            <div class="field field--full">
+              <label for="dietary">Restricción alimentaria <span>(opcional)</span></label>
+              <input id="dietary" name="dietary" type="text" placeholder="Vegetariano, sin gluten, alergias...">
+            </div>
+
+            <div class="field field--full">
+              <label for="message">Mensaje para los novios <span>(opcional)</span></label>
+              <textarea id="message" name="message" rows="3" placeholder="Escribe unas palabras para nuestra crónica..."></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn--gold btn--full" type="submit">Confirmar por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. FOOTER PÓSTER HBO (Referencia Imagen 3) -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img class="footer__crest" src="design/generated/crest-union.svg" alt="Monograma Real Elara y Damián" width="110" height="130">
+      <p class="footer__names">ELARA &amp; DAMIÁN</p>
+      <img class="filigree" src="design/generated/ornament-filigree.svg" alt="" width="280" height="30">
+      <p class="footer__meta">12 · 06 · 2027 · SUCRE, BOLIVIA</p>
+      <a class="footer__top" href="#hero">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Translúcido estilo Apple -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <figure class="lightbox__figure">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="Cerrar imagen">&times;</button>
+      <img id="lightbox-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E" alt="">
+      <figcaption class="lightbox__bar">
+        <span id="lightbox-caption"></span>
+        <div class="lightbox__nav">
+          <button type="button" id="lightbox-prev" aria-label="Imagen anterior">←</button>
+          <span id="lightbox-count" class="tabular">1 / 5</span>
+          <button type="button" id="lightbox-next" aria-label="Imagen siguiente">→</button>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast de Confirmación -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="wedding.config.js"></script>
+  <script>
+    function openWeddingInvitation() {
+      var entry = document.getElementById('entry');
+      if (!entry || entry.dataset.opened === 'true') return;
+      entry.dataset.opened = 'true';
+      entry.classList.add('is-opening');
+      document.body.classList.remove('is-locked');
+      document.body.classList.add('site-open');
+      if (window.__weddingAudio && typeof window.__weddingAudio.play === 'function') {
+        try { window.__weddingAudio.play(); } catch (e) {}
+      }
+      if (typeof window.__spawnEmberBurst === 'function') {
+        try { window.__spawnEmberBurst(); } catch (e) {}
+      }
+      setTimeout(function () {
+        entry.classList.add('is-open');
+        entry.setAttribute('aria-hidden', 'true');
+      }, 620);
+      setTimeout(function () {
+        entry.hidden = true;
+      }, 1050);
+    }
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>

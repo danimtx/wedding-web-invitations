@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 108" role="img" aria-labelledby="masthead-title masthead-desc">
+  <title id="masthead-title">Valeria y Fernando · Edición Noir</title>
+  <desc id="masthead-desc">Logotipo tipográfico editorial de alto contraste con monograma V y F de trazos geométricos finos y anillo central</desc>
+  <defs>
+    <linearGradient id="champagneFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D2B57B" />
+      <stop offset="50%" stop-color="#A68545" />
+      <stop offset="100%" stop-color="#C6A667" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Precision Registration Rule -->
+  <g stroke="url(#champagneFoil)" stroke-width="1">
+    <polygon points="34,54 38,50 42,54 38,58" fill="url(#champagneFoil)" stroke="none" />
+    <line x1="46" y1="54" x2="78" y2="54" />
+  </g>
+
+  <!-- Architectural Hairline Geometric 'V' -->
+  <g id="glyph-v" fill="none" stroke="#0C0C0E" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">
+    <polyline points="96,17 126,91 156,17" />
+    <line x1="90" y1="17" x2="102" y2="17" />
+    <line x1="150" y1="17" x2="162" y2="17" />
+  </g>
+
+  <!-- Sculptural Bold Geometric Ring & Ampersand (NOIR Weight Contrast Anchor) -->
+  <g id="glyph-center">
+    <circle cx="210" cy="54" r="34" fill="none" stroke="#0C0C0E" stroke-width="7.2" />
+    <circle cx="210" cy="54" r="24" fill="none" stroke="url(#champagneFoil)" stroke-width="1" opacity="0.92" />
+    <text x="210" y="64" text-anchor="middle" font-family="'Cormorant Garamond', 'Bodoni Moda', Georgia, serif" font-size="31" font-style="italic" font-weight="400" fill="#0C0C0E">&amp;</text>
+  </g>
+
+  <!-- Architectural Hairline Geometric 'F' -->
+  <g id="glyph-f" fill="none" stroke="#0C0C0E" stroke-width="1.65" stroke-linecap="square">
+    <line x1="274" y1="17" x2="274" y2="91" />
+    <line x1="274" y1="17" x2="322" y2="17" />
+    <line x1="274" y1="53" x2="311" y2="53" />
+    <line x1="268" y1="91" x2="281" y2="91" />
+  </g>
+
+  <!-- Right Precision Registration Rule -->
+  <g stroke="url(#champagneFoil)" stroke-width="1">
+    <line x1="342" y1="54" x2="374" y2="54" />
+    <polygon points="378,54 382,50 386,54 382,58" fill="url(#champagneFoil)" stroke="none" />
+  </g>
+</svg>

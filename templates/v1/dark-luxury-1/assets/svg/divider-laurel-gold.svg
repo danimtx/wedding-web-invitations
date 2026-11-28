@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 40" width="420" height="40" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="divHairGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8A252" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#C8A252" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#F2DFAF"/>
+      <stop offset="78%" stop-color="#C8A252" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#C8A252" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="12" y1="20" x2="176" y2="20" stroke="url(#divHairGold)" stroke-width="1"/>
+  <line x1="244" y1="20" x2="408" y2="20" stroke="url(#divHairGold)" stroke-width="1"/>
+  <g transform="translate(210, 20)" fill="none" stroke="url(#divHairGold)" stroke-width="1.1">
+    <polygon points="0,-10 10,0 0,10 -10,0" fill="rgba(200,162,82,0.2)"/>
+    <circle cx="0" cy="0" r="2.5" fill="#F2DFAF" stroke="none"/>
+    <path d="M-16 0 Q-24 -7 -30 0 Q-24 7 -16 0 Z"/>
+    <path d="M16 0 Q24 -7 30 0 Q24 7 16 0 Z"/>
+  </g>
+</svg>

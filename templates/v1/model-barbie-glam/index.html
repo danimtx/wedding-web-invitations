@@ -1,1246 +1,927 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>The Pink Palace · Valentina & Rodrigo · The Barbiecore Dream Wedding</title>
-  <meta name="description" content="Invitación de boda de alta costura Barbiecore en Cabo San Lucas para el enlace de Valentina & Rodrigo.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentina &amp; Rodrigo · The Pink Palace Wedding</title>
+  <meta name="description" content="Acompaña a Valentina Ferraro y Rodrigo De La Tour en Cabo San Lucas este 12 de diciembre de 2026. Una celebración alta costura en porcelana blush y oro rosa.">
+  <meta name="theme-color" content="#FBF3F0">
 
-  <!-- Favicon Monogram -->
-  <link rel="icon" type="image/svg+xml" href="svg/barbie-crest.svg">
+  <link rel="icon" href="svg/monogram-vr-crest.svg" type="image/svg+xml">
 
-  <!-- Google Fonts: Syne, Italiana, Outfit, Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Cinzel:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- FontAwesome Icons for UI -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            barbie: {
-              hot: '#FF1493',
-              electric: '#FF007F',
-              magenta: '#E6007A',
-              bubblegum: '#FF69B4',
-              candy: '#FF85C1',
-              powder: '#FFE4F0',
-              cotton: '#FFF0F7',
-              noir: '#14050E',
-              darkcard: '#220817',
-              silver: '#F8FAFC'
-            }
-          },
-          fontFamily: {
-            syne: ['"Syne"', 'sans-serif'],
-            italiana: ['"Italiana"', 'serif'],
-            outfit: ['"Outfit"', 'sans-serif'],
-            playfair: ['"Playfair Display"', 'serif']
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Canvas Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-
-  <!-- Custom CSS -->
   <link rel="stylesheet" href="styles.css">
 </head>
+<body>
+  <!--
+    THESIS: Diseño editorial Dreamhouse Haute Couture en porcelana blush (#FBF3F0), tinta espresso-borgoña (#36121A), arcos romanos esculpidos, lazos de satén e hilo oro rosa.
+    OWN-WORLD: Portada de arco romano desbloqueable con sello V&R, reproductor musical curado, esfera horológica SVG en vivo, selector táctil de paleta couture y pase VIP dorado interactivo.
+    STORY: Portada Dreamhouse -> Hero Arco Nupcial -> Manifiesto, Cuenta Regresiva y Tríptico -> Padrinos y Padres -> Historia 3 Capítulos -> Eventos + .ics -> Itinerario -> Dress Code -> Hoteles -> Mesa + Tarjeta 3D -> Aviso -> Galería Bento -> Pase VIP y RSVP -> Cierre.
+    FIRST VIEWPORT: Composición asimétrica 100dvh: a la izquierda tipografía Bodoni Moda, botón píldora espresso y 3 hitos numerados; a la derecha arco romano esculpido con retrato luminoso sobre cielo rosado y cinta de satén.
+    FORM: Formulario conciso de confirmación RSVP con actualización simultánea en vivo de la credencial All-Access VIP y envío por WhatsApp sin fricción ni recargas.
+    FINISH: Contraste WCAG AA+ en superficies claras y terciopelo oscuro, zero overflow horizontal, transiciones GPU-aceleradas y detector impeccable limpio en escritorio y móvil.
+  -->
 
-<body class="bg-barbie-cotton text-barbie-noir selection:bg-barbie-hot selection:text-white antialiased overflow-x-hidden">
+  <a href="#main-content" class="skip-link">Ir al contenido principal</a>
 
-  <!-- ========================================================================= -->
-  <!-- 1. HAUTE COUTURE 2D GALA INVITATION CARD ENTRANCE (BARBIE UNBOXING)       -->
-  <!-- ========================================================================= -->
-  <div id="barbie-entrance" class="fixed inset-0 z-50 flex items-center justify-center px-4 transition-all duration-1000 ease-[cubic-bezier(0.85,0,0.15,1)]">
-    
-    <!-- Outer Haute Couture Screen Edge Border with Corner Stars -->
-    <div class="absolute inset-3 sm:inset-6 border-2 border-barbie-hot/30 pointer-events-none rounded-[2rem] z-20">
-      <div class="absolute -top-3 -left-3 w-6 h-6"><img src="svg/sparkle-star.svg" alt="" class="w-full h-full object-contain"></div>
-      <div class="absolute -top-3 -right-3 w-6 h-6"><img src="svg/sparkle-star.svg" alt="" class="w-full h-full object-contain"></div>
-      <div class="absolute -bottom-3 -left-3 w-6 h-6"><img src="svg/sparkle-star.svg" alt="" class="w-full h-full object-contain"></div>
-      <div class="absolute -bottom-3 -right-3 w-6 h-6"><img src="svg/sparkle-star.svg" alt="" class="w-full h-full object-contain"></div>
+  <!-- Audio Ambiental (carga diferida al abrir o activar sonido) -->
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Portada Interactiva: Arcos Romanos Dreamhouse -->
+  <div id="cover-overlay" class="cover-overlay" role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <div class="cover-arch-panel cover-arch-left" aria-hidden="true"></div>
+    <div class="cover-arch-panel cover-arch-right" aria-hidden="true"></div>
+
+    <div class="cover-ribbon-stage" aria-hidden="true">
+      <img src="svg/silk-ribbon-sweep.svg" alt="" class="cover-ribbon-svg">
     </div>
 
-    <!-- The 2D Haute Couture Presentation Card -->
-    <div id="couture-card" class="relative z-30 w-full max-w-lg rounded-[2.5rem] p-7 sm:p-10 text-center flex flex-col items-center justify-between select-none shadow-2xl">
-      
-      <!-- Corner Fillets -->
-      <div class="corner-bracket corner-tl"></div>
-      <div class="corner-bracket corner-tr"></div>
-      <div class="corner-bracket corner-bl"></div>
-      <div class="corner-bracket corner-br"></div>
-
-      <!-- Top Edition Badge & Serial Number -->
-      <div class="w-full flex justify-between items-center border-b border-barbie-hot/30 pb-3 mb-4">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-barbie-hot animate-ping"></span>
-          <span class="font-syne text-[10px] sm:text-xs tracking-[0.25em] text-barbie-candy uppercase font-extrabold">BARBIE SIGNATURE · HAUTE COUTURE</span>
-        </div>
-        <span class="font-outfit text-[9px] tracking-widest text-barbie-powder/80 font-bold uppercase">N° 12.12.2026</span>
-      </div>
-
-      <!-- Horizontal Silk Ribbon across the Card with Embossed Seal -->
-      <div class="w-full relative my-3 flex items-center justify-center">
-        <!-- Ribbon Strip -->
-        <div class="couture-ribbon absolute inset-x-0 h-10 -mx-7 sm:-mx-10 flex items-center justify-between px-6 pointer-events-none">
-          <span class="w-1.5 h-1.5 rounded-full bg-white opacity-60"></span>
-          <span class="w-1.5 h-1.5 rounded-full bg-white opacity-60"></span>
-        </div>
-
-        <!-- 2D Embossed Lacquer & Gold Monogram Seal with Haute Couture Silk Bow -->
-        <div class="relative z-10 flex flex-col items-center">
-          <div class="w-16 h-8 sm:w-20 sm:h-9 -mb-3 z-20 pointer-events-none drop-shadow-[0_4px_12px_rgba(255,20,147,0.7)] barbie-float-1">
-            <img src="svg/barbie-bow.svg" alt="Barbie Couture Bow" class="w-full h-full object-contain">
-          </div>
-          <div class="couture-seal w-24 h-24 sm:w-28 sm:h-28 rounded-full p-2 flex items-center justify-center border-2 border-white/80 cursor-pointer group">
-            <div class="w-full h-full rounded-full border border-dashed border-white/60 p-2 flex items-center justify-center bg-black/20">
-              <img src="svg/barbie-crest.svg" alt="Monograma Valentina & Rodrigo" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Center Editorial Typography -->
-      <div class="w-full space-y-1 mt-2">
-        <span class="font-outfit text-[9px] sm:text-[10px] tracking-[0.35em] text-barbie-candy uppercase font-bold block">
-          INVITATION DE GALA // CABO SAN LUCAS
-        </span>
-        <h1 class="font-playfair text-3xl sm:text-5xl font-extrabold italic text-white tracking-tight leading-tight drop-shadow-[0_2px_25px_rgba(255,20,147,0.8)]">
-          Valentina <span class="font-light text-barbie-candy">&</span> Rodrigo
-        </h1>
-        <p class="font-outfit text-xs tracking-[0.25em] text-barbie-powder/90 uppercase font-semibold">
-          THE BARBIE DREAMHOUSE WEDDING
-        </p>
-      </div>
-
-      <!-- Formal Wedding Decree -->
-      <div class="w-full my-4 py-3 px-4 border-y border-white/10 bg-white/5 rounded-xl">
-        <p class="font-outfit text-xs text-barbie-powder/90 max-w-sm mx-auto leading-relaxed font-light">
-          "Tenemos el gran honor de convocarle a la velada más glamorosa del año. Una celebración nupcial de moda, champaña y fiesta eterna frente al mar."
-        </p>
-        <span class="font-syne text-[10px] tracking-widest text-barbie-hot uppercase font-extrabold block mt-2">
-          SÁBADO · 12 DE DICIEMBRE DE 2026 · 16:30 H
-        </span>
-      </div>
-
-      <!-- Bottom Couture Action Button -->
-      <div class="w-full space-y-2">
-        <button id="btn-unbox" type="button" aria-label="Abrir invitación y comenzar celebración" class="btn-shimmer group w-full relative inline-flex items-center justify-center gap-3 px-8 py-3.5 sm:py-4 bg-gradient-to-r from-barbie-hot via-barbie-electric to-barbie-magenta text-white rounded-2xl font-syne text-xs sm:text-sm tracking-[0.25em] font-extrabold uppercase shadow-[0_10px_35px_rgba(255,20,147,0.6)] hover:shadow-[0_15px_50px_rgba(255,20,147,0.9)] transition-all duration-300 transform hover:scale-[1.02] cursor-pointer">
-          <i class="fa-solid fa-sparkles text-sm animate-spin"></i>
-          <span>ABRIR INVITACIÓN DE GALA</span>
-          <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1.5"></i>
-        </button>
-
-        <div class="flex items-center justify-center gap-2 text-[10px] font-outfit tracking-widest text-barbie-powder uppercase pt-1">
-          <i class="fa-solid fa-volume-high text-barbie-hot animate-pulse"></i>
-          <span>MÚSICA & PASARELA AL INGRESAR</span>
-        </div>
-      </div>
-
+    <div class="cover-card">
+      <p class="cover-edition">EDICIÓN HAUTE COUTURE · XII XII MMXXVI</p>
+      <button type="button" id="cover-seal-btn" class="cover-seal-btn" aria-label="Abrir invitación de Valentina y Rodrigo">
+        <img src="svg/monogram-vr-crest.svg" alt="Monograma Nupcial V y R" class="cover-seal-img" width="200" height="200">
+      </button>
+      <h2 id="cover-title" class="cover-names">Valentina <span>&amp;</span> Rodrigo</h2>
+      <p class="cover-place">The Pink Palace · Cabo San Lucas, México</p>
+      <button type="button" id="enter-btn" class="btn-pill btn-pill-primary">
+        <span>Abrir Invitación</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </button>
     </div>
-
   </div>
 
+  <!-- Navegación Translúcida de Una Línea -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a href="#section-hero" class="brand-mark" aria-label="Inicio Valentina y Rodrigo">
+        <span class="brand-monogram">V &amp; R</span>
+        <span class="brand-subtitle">THE PINK PALACE</span>
+      </a>
 
-  <!-- ========================================================================= -->
-  <!-- 2. STICKY NEON PINK AUDIO & NAVIGATION BAR                                -->
-  <!-- ========================================================================= -->
-  <header id="barbie-header" class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b-2 border-barbie-hot/30 px-4 sm:px-8 py-3 transition-all duration-300 shadow-sm">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      
-      <!-- Brand Logo -->
-      <div class="flex items-center gap-3">
-        <a href="#hero" class="flex items-center gap-2 group">
-          <div class="w-7 h-7 rounded-lg bg-barbie-hot flex items-center justify-center text-white text-xs font-syne font-extrabold shadow-sm group-hover:rotate-6 transition-transform">
-            V&R
-          </div>
-          <span class="font-syne text-xs sm:text-sm tracking-[0.2em] font-extrabold text-barbie-noir uppercase">THE PINK PALACE</span>
-        </a>
-        <span class="hidden md:inline-block text-barbie-hot/40">/</span>
-        <span class="hidden md:inline-block font-outfit text-[11px] tracking-widest text-barbie-magenta uppercase font-semibold">CABO 2026</span>
-      </div>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="#section-story" class="nav-link">Historia</a>
+        <a href="#section-events" class="nav-link">Eventos</a>
+        <a href="#section-dresscode" class="nav-link">Vestimenta</a>
+        <a href="#section-gallery" class="nav-link">Galería</a>
+      </nav>
 
-      <!-- Live Disco Equalizer & Audio Player -->
-      <div class="flex items-center gap-3 bg-barbie-powder/80 border border-barbie-hot/40 px-3 sm:px-4 py-1.5 rounded-full shadow-inner">
-        
-        <!-- Animated Pink Equalizer Bars -->
-        <div id="barbie-equalizer" class="flex items-end gap-1 h-3.5 w-6 cursor-pointer" title="Ritmo de la fiesta">
-          <span class="eq-bar w-[2.5px] bg-barbie-hot rounded-full h-2"></span>
-          <span class="eq-bar w-[2.5px] bg-barbie-hot rounded-full h-3.5"></span>
-          <span class="eq-bar w-[2.5px] bg-barbie-hot rounded-full h-1.5"></span>
-          <span class="eq-bar w-[2.5px] bg-barbie-hot rounded-full h-3"></span>
-        </div>
-
-        <div class="hidden sm:block text-[10px] font-outfit tracking-wider uppercase text-barbie-noir font-bold truncate max-w-[170px]">
-          <span id="track-name">Dua Lipa / Dance The Night</span>
-        </div>
-
-        <button id="btn-toggle-audio" type="button" aria-label="Reproducir o pausar música" class="w-7 h-7 rounded-full bg-barbie-hot text-white hover:bg-barbie-electric transition-colors flex items-center justify-center text-xs shadow-md">
-          <i id="audio-icon" class="fa-solid fa-play"></i>
+      <div class="header-actions">
+        <button type="button" id="audio-toggle-btn" class="audio-pill" aria-label="Reproducir música ambiental" aria-pressed="false">
+          <span class="eq-bars" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span id="audio-label" class="audio-label">Música</span>
         </button>
 
-        <audio id="wedding-audio" loop preload="auto">
-          <source src="assets/song.mp3" type="audio/mp3">
-        </audio>
-      </div>
+        <a href="#section-rsvp" class="btn-pill btn-pill-compact">Confirmar</a>
 
-      <!-- Fast Action: VIP RSVP -->
-      <div class="flex items-center gap-2">
-        <a href="#rsvp" class="px-4 py-1.5 text-[10px] sm:text-xs font-syne font-extrabold tracking-widest uppercase bg-barbie-hot text-white hover:bg-barbie-electric transition-all rounded-full shadow-sm">
-          VIP RSVP
-        </a>
+        <button type="button" id="menu-toggle-btn" class="mobile-menu-btn" aria-label="Abrir menú de secciones" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"/>
+            <line x1="4" y1="16" x2="20" y2="16"/>
+          </svg>
+        </button>
       </div>
+    </div>
 
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <a href="#section-countdown" class="mobile-drawer-link">Cuenta Regresiva</a>
+      <a href="#section-story" class="mobile-drawer-link">Nuestra Historia</a>
+      <a href="#section-events" class="mobile-drawer-link">Ceremonia y Fiesta</a>
+      <a href="#section-itinerary" class="mobile-drawer-link">Itinerario</a>
+      <a href="#section-dresscode" class="mobile-drawer-link">Código de Vestimenta</a>
+      <a href="#section-hotels" class="mobile-drawer-link">Hoteles</a>
+      <a href="#section-gifts" class="mobile-drawer-link">Mesa de Regalos</a>
+      <a href="#section-gallery" class="mobile-drawer-link">Galería</a>
+      <a href="#section-rsvp" class="mobile-drawer-link mobile-drawer-cta">Confirmar Asistencia</a>
     </div>
   </header>
 
-
-  <!-- ========================================================================= -->
-  <!-- 3. MAIN COUTURE WEDDING MAGAZINE CONTENT                                  -->
-  <!-- ========================================================================= -->
-  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 space-y-24 sm:space-y-36">
-
-    <!-- --------------------------------------------------------------------- -->
-    <!-- ACT I: THE COVER STORY & DIGITAL GLAMOUR FLIP COUNTDOWN               -->
-    <!-- --------------------------------------------------------------------- -->
-    <section id="hero" class="relative pt-2">
-      
-      <!-- Top Magazine Ticker -->
-      <div class="flex flex-col sm:flex-row justify-between items-center border-y-2 border-barbie-hot/30 py-2.5 mb-8 text-[10px] sm:text-xs font-outfit tracking-[0.25em] text-barbie-magenta uppercase font-bold">
-        <span>SÁBADO, 12 DE DICIEMBRE DE 2026</span>
-        <span class="px-3 py-0.5 bg-barbie-hot text-white rounded-full font-syne text-[9px] tracking-widest font-extrabold">HAUTE BARBIE EDITION</span>
-        <span>CABO SAN LUCAS, MÉXICO</span>
-      </div>
-
-      <!-- Editorial Magazine Masthead -->
-      <div class="text-center max-w-4xl mx-auto space-y-3 mb-12">
-        <span class="font-outfit text-xs sm:text-sm tracking-[0.4em] uppercase text-barbie-hot font-extrabold block">
-          VOLUME N° 01 // THE DREAMHOUSE ISSUE
-        </span>
-        
-        <h1 class="font-syne text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter text-barbie-noir uppercase leading-none">
-          THE PINK PALACE
-        </h1>
-
-        <p class="font-playfair italic text-3xl sm:text-5xl text-barbie-hot mt-2">
-          Valentina Ferraro & Rodrigo De La Tour
-        </p>
-
-        <p class="font-outfit text-xs sm:text-sm tracking-widest text-barbie-noir/70 uppercase max-w-xl mx-auto pt-2 font-medium">
-          UNA CELEBRACIÓN DE ALTA COSTURA, GLAMOUR Y FANTASÍA JUNTO AL MAR
-        </p>
-      </div>
-
-      <!-- Pink Fluid Wave Divider -->
-      <div class="barbie-wave-wrap max-w-2xl mx-auto my-6 opacity-90">
-        <img src="svg/pink-wave-divider.svg" alt="" aria-hidden="true">
-      </div>
-
-      <!-- Floating Haute Couture Barbie Motifs -->
-      <div class="hidden xl:block absolute -left-10 top-56 w-24 h-16 pointer-events-none barbie-float-1 z-20 drop-shadow-[0_8px_20px_rgba(255,20,147,0.35)]">
-        <img src="svg/barbie-sunglasses.svg" alt="Barbie Sunglasses" class="w-full h-full object-contain">
-      </div>
-      <div class="hidden xl:block absolute -right-8 top-44 w-20 h-20 pointer-events-none barbie-float-2 z-20 disco-glow-effect">
-        <img src="svg/disco-sparkle-ball.svg" alt="Disco Glam" class="w-full h-full object-contain">
-      </div>
-
-      <!-- Asymmetric Editorial Spread -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <!-- Left Column: Story & Digital Glamour Countdown (7 cols) -->
-        <div class="lg:col-span-7 space-y-8">
-          
-          <div class="bg-gradient-to-r from-barbie-powder via-white to-transparent p-6 sm:p-8 rounded-3xl border-l-4 border-barbie-hot shadow-sm">
-            <blockquote class="font-playfair italic text-2xl sm:text-3xl text-barbie-noir leading-relaxed">
-              "El amor auténtico nunca teme brillar con fuerza. Decidimos celebrar el inicio de nuestra eternidad con música, risas, sol y una deslumbrante dosis de rosa."
-            </blockquote>
-            <cite class="block font-syne text-xs tracking-[0.2em] text-barbie-hot uppercase mt-4 font-extrabold">
-              Valentina & Rodrigo / The Wedding Manifesto
-            </cite>
-          </div>
-
-          <div class="prose max-w-none text-barbie-noir/80 text-sm sm:text-base leading-relaxed space-y-4 font-outfit">
-            <p>
-              <span class="float-left font-syne text-5xl sm:text-6xl font-extrabold leading-none mr-3 mt-1 text-barbie-hot">V</span>
-              alentina y Rodrigo te invitan a formar parte de su día más mágico en el corazón de Baja California Sur. Una boda concebida como un desfile de pasarela: cócteles al atardecer frente al océano, alfombra fucsia, candelabros de neón, champaña rosada y una pista de baile que no descansará hasta que salga el sol.
-            </p>
-            <p>
-              Prepara tus mejores gafas oscuras, tus atuendos más glamorosos y tu espíritu de fiesta, porque esta noche reescribiremos las reglas de cómo se vive el amor.
-            </p>
-          </div>
-
-          <!-- The Digital Glamour Flip Countdown -->
-          <div class="pt-6 border-t-2 border-barbie-hot/20">
-            <div class="flex justify-between items-center mb-4">
-              <span class="font-syne text-xs tracking-[0.25em] uppercase text-barbie-hot font-extrabold flex items-center gap-2">
-                <i class="fa-solid fa-bolt text-barbie-electric"></i> COUNTDOWN TO THE PARTY
-              </span>
-              <span class="font-outfit text-xs font-bold text-barbie-magenta tracking-wider">12.XII.2026</span>
-            </div>
-
-            <!-- 4 Digital Cards with Neon Border -->
-            <div id="pink-countdown" class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
-              
-              <div class="bg-white border-2 border-barbie-hot/50 p-3 sm:p-5 rounded-2xl shadow-[0_8px_20px_rgba(255,20,147,0.15)] relative overflow-hidden group hover:border-barbie-hot hover:scale-105 transition-all">
-                <span id="countdown-days" class="font-syne text-3xl sm:text-5xl text-barbie-hot font-extrabold block">00</span>
-                <span class="font-outfit text-[9px] sm:text-xs tracking-[0.2em] text-barbie-noir/70 uppercase block mt-1 font-bold">DÍAS</span>
-              </div>
-
-              <div class="bg-white border-2 border-barbie-hot/50 p-3 sm:p-5 rounded-2xl shadow-[0_8px_20px_rgba(255,20,147,0.15)] relative overflow-hidden group hover:border-barbie-hot hover:scale-105 transition-all">
-                <span id="countdown-hours" class="font-syne text-3xl sm:text-5xl text-barbie-hot font-extrabold block">00</span>
-                <span class="font-outfit text-[9px] sm:text-xs tracking-[0.2em] text-barbie-noir/70 uppercase block mt-1 font-bold">HORAS</span>
-              </div>
-
-              <div class="bg-white border-2 border-barbie-hot/50 p-3 sm:p-5 rounded-2xl shadow-[0_8px_20px_rgba(255,20,147,0.15)] relative overflow-hidden group hover:border-barbie-hot hover:scale-105 transition-all">
-                <span id="countdown-minutes" class="font-syne text-3xl sm:text-5xl text-barbie-hot font-extrabold block">00</span>
-                <span class="font-outfit text-[9px] sm:text-xs tracking-[0.2em] text-barbie-noir/70 uppercase block mt-1 font-bold">MINS</span>
-              </div>
-
-              <div class="bg-white border-2 border-barbie-hot/50 p-3 sm:p-5 rounded-2xl shadow-[0_8px_20px_rgba(255,20,147,0.15)] relative overflow-hidden group hover:border-barbie-hot hover:scale-105 transition-all">
-                <span id="countdown-seconds" class="font-syne text-3xl sm:text-5xl text-barbie-electric font-extrabold block">00</span>
-                <span class="font-outfit text-[9px] sm:text-xs tracking-[0.2em] text-barbie-noir/70 uppercase block mt-1 font-bold">SEGS</span>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right Column: Editorial Lookbook Portrait (5 cols) -->
-        <div class="lg:col-span-5 flex justify-center relative">
-          
-          <!-- Haute Couture Bow on Photo Frame -->
-          <div class="absolute -top-6 left-1/2 -translate-x-1/2 z-20 w-16 sm:w-20 pointer-events-none drop-shadow-[0_4px_12px_rgba(255,20,147,0.5)] barbie-float-1">
-            <img src="svg/barbie-bow.svg" alt="Barbie Bow" class="w-full h-full object-contain">
-          </div>
-
-          <!-- Official Barbie Collector Heart Seal -->
-          <div class="absolute -bottom-6 -right-4 sm:-right-6 z-20 w-24 h-24 sm:w-28 sm:h-28 barbie-collector-stamp cursor-pointer" title="Sello Oficial Barbie Collector">
-            <img src="svg/barbie-heart-seal.svg" alt="Official Barbie Collector Seal" class="w-full h-full object-contain">
-          </div>
-
-          <div class="relative w-full max-w-md p-3 sm:p-4 bg-white border-4 border-barbie-hot rounded-3xl shadow-[0_20px_60px_rgba(255,20,147,0.25)] rotate-1 hover:rotate-0 transition-transform duration-500">
-            
-            <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden group">
-              <img src="assets/couple-hero.jpg" alt="Valentina y Rodrigo" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-              
-              <!-- Hot Pink Gradient Overlay -->
-              <div class="absolute inset-0 bg-gradient-to-t from-barbie-noir/80 via-transparent to-transparent"></div>
-              
-              <!-- Magazine Caption Overlay -->
-              <div class="absolute bottom-5 left-0 right-0 text-center px-4 text-white">
-                <span class="px-3 py-1 bg-barbie-hot rounded-full font-syne text-[9px] tracking-widest uppercase font-extrabold inline-block mb-2 shadow-sm">
-                  THE COVER COUPLE
-                </span>
-                <h3 class="font-playfair italic text-2xl">"Ready for our Dreamhouse Era"</h3>
-              </div>
-
-              <!-- Top Corner Sparkle Badge -->
-              <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md p-2 shadow-md flex items-center justify-center">
-                <img src="svg/sparkle-star.svg" alt="Sparkle" class="w-full h-full object-contain">
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- --------------------------------------------------------------------- -->
-    <!-- ACT II: THE PINK DESTINATIONS (WHERE & WHEN)                           -->
-    <!-- --------------------------------------------------------------------- -->
-    <section id="destinations" class="pt-8 border-t-2 border-barbie-hot/20">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="font-syne text-xs tracking-[0.3em] uppercase text-barbie-hot font-extrabold block mb-2">WHERE & WHEN // SANCTUARIES</span>
-        <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-barbie-noir uppercase leading-tight">
-          Los Escenarios del Enlace
-        </h2>
-        <div class="barbie-wave-wrap max-w-xs mx-auto my-4">
-          <img src="svg/pink-wave-divider.svg" alt="" aria-hidden="true">
-        </div>
-        <p class="font-outfit text-xs sm:text-sm tracking-wider text-barbie-noir/70 uppercase">
-          DOS ESPACIOS EMBLEMÁTICOS FRENTE AL MAR EN CABO SAN LUCAS
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-        
-        <!-- Venue 1: Sunset Ceremony -->
-        <div class="bg-white border-2 border-barbie-hot/40 p-6 sm:p-8 rounded-3xl shadow-lg flex flex-col justify-between relative group hover:border-barbie-hot hover:shadow-2xl transition-all">
-          <div class="space-y-4">
-            <div class="flex justify-between items-start border-b border-barbie-hot/20 pb-4">
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-barbie-powder to-white p-2 border-2 border-barbie-hot/40 shadow-sm flex items-center justify-center shrink-0 barbie-float-1">
-                  <img src="svg/champagne-coupe.svg" alt="Champagne Toast" class="w-full h-full object-contain">
-                </div>
-                <div>
-                  <span class="text-[10px] font-syne tracking-[0.25em] text-barbie-hot uppercase font-extrabold">SUNSET CEREMONY</span>
-                  <h3 class="font-syne text-2xl sm:text-3xl text-barbie-noir font-extrabold mt-1">Capilla de Cristal Las Palmas</h3>
-                </div>
-              </div>
-              <span class="font-syne text-2xl text-barbie-hot font-extrabold">16:30 H</span>
-            </div>
-
-            <p class="text-sm font-outfit text-barbie-noir/80 leading-relaxed">
-              Consagración nupcial al atardecer sobre un mirador de cristal suspendido frente a los riscos del Pacífico. Rogamos puntualidad para disfrutar de la entrada musical en vivo y el brindis inicial.
-            </p>
-
-            <div class="space-y-2 py-2 text-xs font-outfit text-barbie-noir/70 font-medium">
-              <p><i class="fa-solid fa-location-dot text-barbie-hot mr-2"></i> Carr. Transpeninsular Km 7.5, Misiones del Cabo</p>
-              <p><i class="fa-solid fa-car text-barbie-hot mr-2"></i> Valet parking de cortesía & bienvenida con cóctel rosado</p>
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="pt-6 border-t border-barbie-hot/20 flex flex-wrap items-center gap-3">
-            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-barbie-noir text-white text-[10px] font-syne tracking-[0.2em] uppercase font-extrabold rounded-full hover:bg-barbie-hot transition-all flex items-center gap-2">
-              <i class="fa-solid fa-diamond-turn-right"></i> VER GOOGLE MAPS
-            </a>
-            <button type="button" onclick="window.downloadBarbieCalendar('ceremony')" class="px-5 py-2.5 border-2 border-barbie-hot text-barbie-hot text-[10px] font-syne tracking-[0.2em] uppercase font-extrabold rounded-full hover:bg-barbie-powder transition-all flex items-center gap-2">
-              <i class="fa-regular fa-calendar-plus"></i> AGENDAR CEREMONIA
-            </button>
-          </div>
-        </div>
-
-        <!-- Venue 2: The Disco Gala -->
-        <div class="bg-white border-2 border-barbie-hot/40 p-6 sm:p-8 rounded-3xl shadow-lg flex flex-col justify-between relative group hover:border-barbie-hot hover:shadow-2xl transition-all">
-          <div class="space-y-4">
-            <div class="flex justify-between items-start border-b border-barbie-hot/20 pb-4">
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-barbie-powder to-white p-2 border-2 border-barbie-hot/40 shadow-sm flex items-center justify-center shrink-0 disco-glow-effect">
-                  <img src="svg/disco-sparkle-ball.svg" alt="Disco Mirror Ball" class="w-full h-full object-contain">
-                </div>
-                <div>
-                  <span class="text-[10px] font-syne tracking-[0.25em] text-barbie-hot uppercase font-extrabold">THE DISCO GALA</span>
-                  <h3 class="font-syne text-2xl sm:text-3xl text-barbie-noir font-extrabold mt-1">The Pink Beach Club & Poolside</h3>
-                </div>
-              </div>
-              <span class="font-syne text-2xl text-barbie-hot font-extrabold">18:30 H</span>
-            </div>
-
-            <p class="text-sm font-outfit text-barbie-noir/80 leading-relaxed">
-              Banquete gastronómico de autor junto a la piscina iluminada de color rosa neón, torre de champaña, espectáculo de luces estroboscópicas, DJs internacionales y pista de baile bajo las estrellas.
-            </p>
-
-            <div class="space-y-2 py-2 text-xs font-outfit text-barbie-noir/70 font-medium">
-              <p><i class="fa-solid fa-location-dot text-barbie-hot mr-2"></i> Bahía de San Lucas, Acceso Privado Playa El Médano</p>
-              <p><i class="fa-solid fa-champagne-glasses text-barbie-hot mr-2"></i> Barra libre ultra prémium & estaciones de mixología rosa</p>
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="pt-6 border-t border-barbie-hot/20 flex flex-wrap items-center gap-3">
-            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-barbie-noir text-white text-[10px] font-syne tracking-[0.2em] uppercase font-extrabold rounded-full hover:bg-barbie-hot transition-all flex items-center gap-2">
-              <i class="fa-solid fa-diamond-turn-right"></i> CÓMO LLEGAR
-            </a>
-            <button type="button" onclick="window.downloadBarbieCalendar('party')" class="px-5 py-2.5 border-2 border-barbie-hot text-barbie-hot text-[10px] font-syne tracking-[0.2em] uppercase font-extrabold rounded-full hover:bg-barbie-powder transition-all flex items-center gap-2">
-              <i class="fa-regular fa-calendar-plus"></i> AGENDAR FIESTA
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- --------------------------------------------------------------------- -->
-    <!-- ACT III: THE RUNWAY SCHEDULE (FASHION ITINERARY)                       -->
-    <!-- --------------------------------------------------------------------- -->
-    <section id="itinerary" class="pt-8 border-t-2 border-barbie-hot/20">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="font-syne text-xs tracking-[0.3em] uppercase text-barbie-hot font-extrabold block mb-2">RUNWAY TIMELINE // PROGRAMA</span>
-        <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-barbie-noir uppercase leading-tight">
-          El Itinerario Glamour
-        </h2>
-        <div class="barbie-wave-wrap max-w-xs mx-auto my-4">
-          <img src="svg/pink-wave-divider.svg" alt="" aria-hidden="true">
-        </div>
-        <p class="font-outfit text-xs sm:text-sm tracking-wider text-barbie-noir/70 uppercase">
-          SEIS MOMENTOS INOLVIDABLES COORDINADOS PARA BRILLAR
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Step 1 -->
-        <div class="bg-white border-2 border-barbie-hot/30 p-6 rounded-3xl shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all">
-          <div class="flex justify-between items-center mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-barbie-powder to-white p-1.5 border border-barbie-hot/40 shadow-sm flex items-center justify-center shrink-0">
-                <img src="svg/barbie-heart-seal.svg" alt="Vows" class="w-full h-full object-contain">
-              </div>
-              <span class="px-3 py-1 bg-barbie-powder text-barbie-hot font-syne text-[10px] tracking-widest uppercase font-extrabold rounded-full">LOOK 01</span>
-            </div>
-            <span class="font-syne text-xl text-barbie-hot font-extrabold">16:30 H</span>
-          </div>
-          <h3 class="font-syne text-lg text-barbie-noir font-bold mb-2">The Sunset Vows</h3>
-          <p class="text-xs font-outfit text-barbie-noir/70 leading-relaxed">
-            Llegada en alfombra fucsia, entrega del cortejo nupcial y consagración de votos frente a la puesta de sol de Cabo.
-          </p>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="bg-white border-2 border-barbie-hot/30 p-6 rounded-3xl shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all">
-          <div class="flex justify-between items-center mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-barbie-powder to-white p-1.5 border border-barbie-hot/40 shadow-sm flex items-center justify-center shrink-0">
-                <img src="svg/champagne-coupe.svg" alt="Champagne" class="w-full h-full object-contain">
-              </div>
-              <span class="px-3 py-1 bg-barbie-powder text-barbie-hot font-syne text-[10px] tracking-widest uppercase font-extrabold rounded-full">LOOK 02</span>
-            </div>
-            <span class="font-syne text-xl text-barbie-hot font-extrabold">18:00 H</span>
-          </div>
-          <h3 class="font-syne text-lg text-barbie-noir font-bold mb-2">Pink Champagne Toast</h3>
-          <p class="text-xs font-outfit text-barbie-noir/70 leading-relaxed">
-            Apertura de la torre gigante de copas con Moët Rosé, bocadillos de alta cocina y sesión de fotos con los novios.
-          </p>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="bg-white border-2 border-barbie-hot/30 p-6 rounded-3xl shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all">
-          <div class="flex justify-between items-center mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-barbie-powder to-white p-1.5 border border-barbie-hot/40 shadow-sm flex items-center justify-center shrink-0">
-                <img src="svg/barbie-bow.svg" alt="Banquet" class="w-full h-full object-contain">
-              </div>
-              <span class="px-3 py-1 bg-barbie-powder text-barbie-hot font-syne text-[10px] tracking-widest uppercase font-extrabold rounded-full">LOOK 03</span>
-            </div>
-            <span class="font-syne text-xl text-barbie-hot font-extrabold">19:30 H</span>
-          </div>
-          <h3 class="font-syne text-lg text-barbie-noir font-bold mb-2">The Grand Banquet</h3>
-          <p class="text-xs font-outfit text-barbie-noir/70 leading-relaxed">
-            Cena de cuatro tiempos maridada con vinos de autor, postres esculturales y música acústica chic bajo luces de hadas.
-          </p>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="bg-white border-2 border-barbie-hot/30 p-6 rounded-3xl shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all">
-          <div class="flex justify-between items-center mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-barbie-powder to-white p-1.5 border border-barbie-hot/40 shadow-sm flex items-center justify-center shrink-0 disco-glow-effect">
-                <img src="svg/disco-sparkle-ball.svg" alt="First Dance" class="w-full h-full object-contain">
-              </div>
-              <span class="px-3 py-1 bg-barbie-powder text-barbie-hot font-syne text-[10px] tracking-widest uppercase font-extrabold rounded-full">LOOK 04</span>
-            </div>
-            <span class="font-syne text-xl text-barbie-hot font-extrabold">21:00 H</span>
-          </div>
-          <h3 class="font-syne text-lg text-barbie-noir font-bold mb-2">First Dance & Fireworks</h3>
-          <p class="text-xs font-outfit text-barbie-noir/70 leading-relaxed">
-            Primer vals nupcial bajo una gigantesca bola de espejos de dos metros de diámetro y show pirotécnico sobre el mar.
-          </p>
-        </div>
-
-        <!-- Step 5 -->
-        <div class="bg-white border-2 border-barbie-hot/30 p-6 rounded-3xl shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all">
-          <div class="flex justify-between items-center mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-barbie-powder to-white p-1.5 border border-barbie-hot/40 shadow-sm flex items-center justify-center shrink-0 barbie-float-1">
-                <img src="svg/barbie-sunglasses.svg" alt="Disco Party" class="w-full h-full object-contain">
-              </div>
-              <span class="px-3 py-1 bg-barbie-powder text-barbie-hot font-syne text-[10px] tracking-widest uppercase font-extrabold rounded-full">LOOK 05</span>
-            </div>
-            <span class="font-syne text-xl text-barbie-hot font-extrabold">22:30 H</span>
-          </div>
-          <h3 class="font-syne text-lg text-barbie-noir font-bold mb-2">Barbiecore Disco Frenzy</h3>
-          <p class="text-xs font-outfit text-barbie-noir/70 leading-relaxed">
-            DJ Set en vivo, accesorios luminosos, lentes de sol personalizados para todos los invitados y mixología molecular.
-          </p>
-        </div>
-
-        <!-- Step 6 -->
-        <div class="bg-white border-2 border-barbie-hot/30 p-6 rounded-3xl shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all">
-          <div class="flex justify-between items-center mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-barbie-powder to-white p-1.5 border border-barbie-hot/40 shadow-sm flex items-center justify-center shrink-0 barbie-sparkle-pulse">
-                <img src="svg/sparkle-star.svg" alt="Midnight" class="w-full h-full object-contain">
-              </div>
-              <span class="px-3 py-1 bg-barbie-powder text-barbie-hot font-syne text-[10px] tracking-widest uppercase font-extrabold rounded-full">LOOK 06</span>
-            </div>
-            <span class="font-syne text-xl text-barbie-hot font-extrabold">02:00 H</span>
-          </div>
-          <h3 class="font-syne text-lg text-barbie-noir font-bold mb-2">Neon Midnight Munchies</h3>
-          <p class="text-xs font-outfit text-barbie-noir/70 leading-relaxed">
-            Estación nocturna de tacos gourmet de langosta, chilaquiles con salsa de chipotle y churros calientes con helado.
-          </p>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- --------------------------------------------------------------------- -->
-    <!-- ACT IV: DRESS CODE & VIBRANT PINK PALETTE                              -->
-    <!-- --------------------------------------------------------------------- -->
-    <section id="style" class="pt-8 border-t-2 border-barbie-hot/20">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="font-syne text-xs tracking-[0.3em] uppercase text-barbie-hot font-extrabold block mb-2">DRESS CODE // GUÍA DE ESTILO</span>
-        <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-barbie-noir uppercase leading-tight">
-          Barbiecore & Black Tie Chic
-        </h2>
-        <div class="barbie-wave-wrap max-w-xs mx-auto my-4">
-          <img src="svg/pink-wave-divider.svg" alt="" aria-hidden="true">
-        </div>
-        <p class="font-outfit text-xs sm:text-sm tracking-wider text-barbie-noir/70 uppercase">
-          VÍSTETE PARA DESLUMBRAR EN LA PASARELA DE NUESTRA NOCHE
-        </p>
-      </div>
-
-      <div class="max-w-4xl mx-auto bg-white border-2 border-barbie-hot/40 p-6 sm:p-10 rounded-3xl shadow-xl space-y-8">
-        
-        <div class="text-center max-w-xl mx-auto space-y-2">
-          <span class="px-4 py-1.5 bg-barbie-hot text-white font-syne text-xs tracking-widest uppercase font-extrabold rounded-full inline-block">
-            CÓDIGO: BLACK TIE GLAMOUR / TOQUES ROSA BIENVENIDOS
-          </span>
-          <p class="text-sm font-outfit text-barbie-noir/80 leading-relaxed pt-2">
-            Invitamos a las damas a lucir vestidos largos de gala en la gama de rosas, fucsias, magenta, brillos o plateados. Para los caballeros: esmoquin riguroso o traje formal oscuro con accesorios a juego (corbata, moño o pañuelo rosa permitidos).
-          </p>
-        </div>
-
-        <!-- Color Palette Swatches -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 text-center">
-          
-          <div class="p-4 rounded-2xl bg-white border border-barbie-hot/30 shadow-sm space-y-2">
-            <div class="w-12 h-12 mx-auto rounded-full bg-[#FF1493] shadow-md border-2 border-white"></div>
-            <span class="font-syne text-[11px] font-extrabold text-barbie-noir block">VALENTINO PINK</span>
-            <span class="font-mono text-[9px] text-barbie-magenta font-semibold">#FF1493</span>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-white border border-barbie-hot/30 shadow-sm space-y-2">
-            <div class="w-12 h-12 mx-auto rounded-full bg-[#FF69B4] shadow-md border-2 border-white"></div>
-            <span class="font-syne text-[11px] font-extrabold text-barbie-noir block">DREAM BUBBLEGUM</span>
-            <span class="font-mono text-[9px] text-barbie-magenta font-semibold">#FF69B4</span>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-white border border-barbie-hot/30 shadow-sm space-y-2">
-            <div class="w-12 h-12 mx-auto rounded-full bg-[#FFE4F0] shadow-md border-2 border-barbie-hot/40"></div>
-            <span class="font-syne text-[11px] font-extrabold text-barbie-noir block">COTTON CANDY</span>
-            <span class="font-mono text-[9px] text-barbie-magenta font-semibold">#FFE4F0</span>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-white border border-barbie-hot/30 shadow-sm space-y-2">
-            <div class="w-12 h-12 mx-auto rounded-full bg-gradient-to-tr from-white via-[#E2E8F0] to-[#CBD5E1] shadow-md border-2 border-white"></div>
-            <span class="font-syne text-[11px] font-extrabold text-barbie-noir block">CHROME SEQUINS</span>
-            <span class="font-mono text-[9px] text-barbie-magenta font-semibold">SILVER FOIL</span>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-white border border-barbie-hot/30 shadow-sm space-y-2 col-span-2 sm:col-span-1">
-            <div class="w-12 h-12 mx-auto rounded-full bg-[#14050E] shadow-md border-2 border-white"></div>
-            <span class="font-syne text-[11px] font-extrabold text-barbie-noir block">TUXEDO NOIR</span>
-            <span class="font-mono text-[9px] text-barbie-magenta font-semibold">#14050E</span>
-          </div>
-
-        </div>
-
-        <!-- Pro-Tips Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-barbie-powder/80 p-4 rounded-2xl flex items-center gap-4 text-xs font-outfit text-barbie-noir border border-barbie-hot/20">
-            <div class="w-12 h-12 rounded-2xl bg-white border-2 border-barbie-hot p-2 flex items-center justify-center shrink-0 shadow-md barbie-float-1">
-              <img src="svg/barbie-sunglasses.svg" alt="Party Sunglasses" class="w-full h-full object-contain">
-            </div>
-            <p>
-              <strong>Party Tip de Valentina:</strong> Tendremos lentes de sol estilo vintage rosados de regalo para todos en la pista de baile. ¡Ven listo para las fotos con flash!
-            </p>
-          </div>
-
-          <div class="bg-barbie-powder/80 p-4 rounded-2xl flex items-center gap-4 text-xs font-outfit text-barbie-noir border border-barbie-hot/20">
-            <div class="w-12 h-12 rounded-2xl bg-white border-2 border-barbie-hot p-2 flex items-center justify-center shrink-0 shadow-md barbie-float-2">
-              <img src="svg/barbie-bow.svg" alt="Haute Bow" class="w-full h-full object-contain">
-            </div>
-            <p>
-              <strong>Toque de Pasarela:</strong> Moños esculturales, solapas con satén fucsia y detalles iridiscentes serán el centro de todas las miradas.
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- --------------------------------------------------------------------- -->
-    <!-- ACT V: THE HOLOGRAPHIC 3D BARBIE PLATINUM CARD (GIFTS & HONEYMOON)     -->
-    <!-- --------------------------------------------------------------------- -->
-    <section id="gifts" class="pt-8 border-t-2 border-barbie-hot/20">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="font-syne text-xs tracking-[0.3em] uppercase text-barbie-hot font-extrabold block mb-2">HONEYMOON FUND // MESA DE REGALOS</span>
-        <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-barbie-noir uppercase leading-tight">
-          La Tarjeta Barbie Platinum 3D
-        </h2>
-        <div class="barbie-wave-wrap max-w-xs mx-auto my-4">
-          <img src="svg/pink-wave-divider.svg" alt="" aria-hidden="true">
-        </div>
-        <p class="font-outfit text-xs sm:text-sm tracking-wider text-barbie-noir/70 uppercase">
-          TOCA LA TARJETA HOLOGRÁFICA PARA COPIAR LOS DATOS BANCARIOS
-        </p>
-      </div>
-
-      <div class="max-w-xl mx-auto">
-        
-        <!-- 3D Card Container with Flip Effect -->
-        <div class="perspective-1000 py-4">
-          <div id="barbie-platinum-card" class="relative w-full aspect-[1.586/1] rounded-3xl transition-transform duration-700 transform-style-3d cursor-pointer shadow-[0_20px_60px_rgba(255,20,147,0.35)] select-none">
-            
-            <!-- FRONT SIDE OF CARD -->
-            <div class="absolute inset-0 w-full h-full rounded-3xl bg-gradient-to-tr from-[#FF1493] via-[#FF69B4] to-[#FFE4F0] p-6 sm:p-8 flex flex-col justify-between border-2 border-white/80 backface-hidden overflow-hidden">
-              
-              <!-- Shimmer Background Overlay -->
-              <div class="absolute -right-10 -bottom-10 w-64 h-64 opacity-20 pointer-events-none">
-                <img src="svg/barbie-crest.svg" alt="" class="w-full h-full object-contain">
-              </div>
-
-              <!-- Top Row: Chip & Contactless -->
-              <div class="relative z-10 flex justify-between items-start">
-                <div class="flex items-center gap-3">
-                  <!-- Metallic Gold Chip -->
-                  <div class="w-12 h-9 rounded-lg bg-gradient-to-tr from-[#FCD34D] via-[#FBBF24] to-[#F59E0B] border border-[#D97706] shadow-sm flex flex-col justify-around p-1">
-                    <div class="w-full h-[1px] bg-black/20"></div>
-                    <div class="w-full h-[1px] bg-black/20"></div>
-                  </div>
-                  <i class="fa-solid fa-wifi rotate-90 text-white text-base"></i>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <img src="svg/sparkle-star.svg" alt="" class="w-4 h-4 barbie-sparkle-pulse">
-                  <span class="font-syne text-xs sm:text-sm tracking-widest text-white uppercase font-extrabold drop-shadow-sm">
-                    BARBIE PLATINUM
-                  </span>
-                </div>
-              </div>
-
-              <!-- Center: Card Number -->
-              <div class="relative z-10 my-auto">
-                <span class="font-outfit text-[9px] tracking-[0.25em] text-white/80 uppercase font-semibold block">HONEYMOON DESTINATION: AMALFI & CAPRI</span>
-                <span class="font-mono text-lg sm:text-2xl tracking-[0.18em] text-white font-extrabold drop-shadow">
-                  4912 · 2026 · 1212 · 7777
-                </span>
-              </div>
-
-              <!-- Bottom Row: Cardholder & Expiry -->
-              <div class="relative z-10 flex justify-between items-end text-white">
-                <div>
-                  <span class="text-[8px] font-outfit uppercase tracking-widest text-white/70 block">CARDHOLDER</span>
-                  <span class="font-syne text-xs sm:text-sm tracking-wider font-extrabold uppercase">VALENTINA & RODRIGO</span>
-                </div>
-                <div class="text-right">
-                  <span class="text-[8px] font-outfit uppercase tracking-widest text-white/70 block">VALID THRU</span>
-                  <span class="font-mono text-xs sm:text-sm font-bold">12/26</span>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- BACK SIDE OF CARD (Bank Transfer Details) -->
-            <div class="absolute inset-0 w-full h-full rounded-3xl bg-[#1A0510] text-white p-6 sm:p-8 flex flex-col justify-between border-2 border-barbie-hot backface-hidden rotate-y-180 overflow-hidden">
-              
-              <!-- Magnetic Stripe -->
-              <div class="absolute top-6 left-0 right-0 h-10 bg-black/90"></div>
-
-              <div class="relative z-10 pt-10 space-y-2">
-                <div class="flex justify-between items-center text-xs">
-                  <span class="font-syne text-barbie-candy uppercase text-[10px] tracking-wider font-bold">BANCO:</span>
-                  <span class="font-mono text-white font-bold">BBVA BANCOMER</span>
-                </div>
-                <div class="flex justify-between items-center text-xs">
-                  <span class="font-syne text-barbie-candy uppercase text-[10px] tracking-wider font-bold">BENEFICIARIO:</span>
-                  <span class="font-outfit text-white">Valentina Ferraro</span>
-                </div>
-                <div class="flex justify-between items-center text-xs pt-1 border-t border-white/20">
-                  <span class="font-syne text-barbie-candy uppercase text-[10px] tracking-wider font-bold">CLABE:</span>
-                  <span id="clabe-number" class="font-mono text-xs sm:text-sm text-white font-extrabold tracking-wider">012 180 019284710293</span>
-                </div>
-              </div>
-
-              <!-- Copy Button inside Card Back -->
-              <div class="relative z-10 pt-2">
-                <button id="btn-copy-clabe" type="button" class="w-full py-2 bg-gradient-to-r from-barbie-hot to-barbie-magenta text-white font-syne text-[10px] tracking-[0.2em] font-extrabold uppercase rounded-xl hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-md">
-                  <i class="fa-regular fa-copy"></i> COPIAR CLABE DE 1 CLIC
-                </button>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-
-        <!-- External Department Stores -->
-        <div class="mt-6 flex flex-col sm:flex-row justify-center items-center gap-4">
-          <a href="https://www.elpalaciodehierro.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 bg-white border-2 border-barbie-hot text-barbie-noir font-syne text-xs tracking-widest uppercase font-extrabold hover:bg-barbie-hot hover:text-white transition-all text-center rounded-full shadow-sm">
-            <i class="fa-solid fa-gift text-barbie-hot mr-2"></i> EL PALACIO DE HIERRO (N° 849201)
-          </a>
-          <a href="https://www.liverpool.com.mx" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 bg-white border-2 border-barbie-hot text-barbie-noir font-syne text-xs tracking-widest uppercase font-extrabold hover:bg-barbie-hot hover:text-white transition-all text-center rounded-full shadow-sm">
-            <i class="fa-solid fa-gift text-barbie-hot mr-2"></i> LIVERPOOL (N° 59302194)
-          </a>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- --------------------------------------------------------------------- -->
-    <!-- ACT VI: THE ALL-ACCESS VIP PASS & LIVE DYNAMIC RSVP                    -->
-    <!-- --------------------------------------------------------------------- -->
-    <section id="rsvp" class="pt-8 border-t-2 border-barbie-hot/20">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="font-syne text-xs tracking-[0.3em] uppercase text-barbie-hot font-extrabold block mb-2">VIP CONFIRMATION // RSVP</span>
-        <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-barbie-noir uppercase leading-tight">
-          Tu Pase All-Access
-        </h2>
-        <div class="barbie-wave-wrap max-w-xs mx-auto my-4">
-          <img src="svg/pink-wave-divider.svg" alt="" aria-hidden="true">
-        </div>
-        <p class="font-outfit text-xs sm:text-sm tracking-wider text-barbie-noir/70 uppercase">
-          CONFIRMA TU ASISTENCIA ANTES DEL 15 DE NOVIEMBRE DE 2026
-        </p>
-      </div>
-
-      <div class="max-w-3xl mx-auto space-y-10">
-
-        <!-- LIVE VIP CREDENTIAL BADGE PREVIEW -->
-        <div class="bg-gradient-to-br from-[#1A0510] via-[#2A081C] to-[#14050E] text-white border-4 border-barbie-hot p-6 sm:p-8 rounded-3xl shadow-2xl relative overflow-hidden text-center transition-all duration-300">
-          
-          <!-- Official Barbie Collector Heart Seal Watermark -->
-          <div class="absolute -right-6 -bottom-6 w-36 h-36 opacity-20 pointer-events-none rotate-12">
-            <img src="svg/barbie-heart-seal.svg" alt="" class="w-full h-full object-contain">
-          </div>
-
-          <!-- Lanyard Clip Simulator & Silk Bow -->
-          <div class="flex flex-col items-center mb-3">
-            <div class="w-14 h-3 bg-white/30 rounded-full border border-white/50"></div>
-            <div class="w-16 h-8 -mt-2.5 drop-shadow-[0_4px_10px_rgba(255,20,147,0.7)] barbie-float-1">
-              <img src="svg/barbie-bow.svg" alt="VIP Bow" class="w-full h-full object-contain">
-            </div>
-          </div>
-
-          <div class="flex justify-between items-start mb-2">
-            <span class="px-3 py-1 bg-barbie-hot text-white rounded-full font-syne text-[9px] tracking-widest uppercase font-extrabold flex items-center gap-1.5">
-              <i class="fa-solid fa-star text-[9px]"></i> ALL ACCESS VIP
+  <main id="main-content">
+    <!-- 1. HERO: Arquitectura Dreamhouse 100dvh -->
+    <section id="section-hero" class="hero-section">
+      <div class="hero-layout container">
+        <div class="hero-editorial">
+          <p class="hero-dateline">12 DE DICIEMBRE DE 2026 · CABO SAN LUCAS</p>
+          <h1 class="hero-title">
+            VALENTINA
+            <span class="hero-title-row">
+              <span class="hero-amp">&amp;</span>
+              <span>RODRIGO</span>
             </span>
-            <span class="font-mono text-[9px] text-barbie-candy">PASS #VR-CABO-2026</span>
-          </div>
-
-          <p class="font-outfit text-[10px] tracking-[0.3em] text-barbie-candy uppercase font-bold mt-2">
-            INVITADO DE HONOR EN LA PASARELA:
+          </h1>
+          <p class="hero-lead">
+            Te invitamos a celebrar nuestra boda en The Pink Palace frente al Pacífico. Una velada de alta costura, atardeceres rosados y champán bajo las estrellas.
           </p>
 
-          <!-- Dynamic Guest Name (Updates Live As User Types) -->
-          <div class="my-4 py-2 min-h-[60px] flex items-center justify-center">
-            <h3 id="vip-guest-name" class="font-syne text-3xl sm:text-5xl text-white font-extrabold tracking-tight uppercase transition-all duration-300 drop-shadow-[0_0_15px_rgba(255,20,147,0.8)]">
-              Distinguido Invitado
-            </h3>
+          <div class="hero-cta-row">
+            <a href="#section-rsvp" class="btn-pill btn-pill-primary">
+              <span>Confirmar asistencia</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a href="#section-gallery" class="link-editorial">Ver la galería</a>
           </div>
 
-          <p id="vip-guest-status" class="font-outfit text-xs tracking-wider text-barbie-powder font-medium">
-            ¡Nos llena de emoción verte brillar con nosotros en Los Cabos!
-          </p>
-
-          <!-- Passes & Barcode Footer -->
-          <div class="flex justify-between items-end border-t border-white/20 pt-4 mt-6">
-            <div class="text-left">
-              <span class="text-[8px] font-outfit text-barbie-candy uppercase tracking-widest block">PASES RESERVADOS</span>
-              <span id="vip-pass-count" class="font-syne text-lg text-white font-extrabold">2 Boletos</span>
-            </div>
-
-            <!-- Stylized Barcode -->
-            <div class="flex items-center gap-1 h-8 opacity-80">
-              <span class="w-[2px] h-full bg-white"></span>
-              <span class="w-[4px] h-full bg-white"></span>
-              <span class="w-[1px] h-full bg-white"></span>
-              <span class="w-[3px] h-full bg-white"></span>
-              <span class="w-[2px] h-full bg-white"></span>
-              <span class="w-[5px] h-full bg-white"></span>
-              <span class="w-[1px] h-full bg-white"></span>
-              <span class="w-[3px] h-full bg-white"></span>
-            </div>
-          </div>
-
+          <ol class="hero-steps" aria-label="Hitos de la celebración">
+            <li class="hero-step">
+              <span class="hero-step-num">01</span>
+              <span class="hero-step-text">16:30 H · Votos frente al mar</span>
+            </li>
+            <li class="hero-step">
+              <span class="hero-step-num">02</span>
+              <span class="hero-step-text">18:30 H · Pink Beach Gala</span>
+            </li>
+            <li class="hero-step">
+              <span class="hero-step-num">03</span>
+              <span class="hero-step-text">00:00 H · Afterparty Disco</span>
+            </li>
+          </ol>
         </div>
 
-        <!-- The RSVP Form -->
-        <form id="barbie-rsvp-form" class="bg-white border-2 border-barbie-hot/40 p-6 sm:p-10 rounded-3xl shadow-lg space-y-6">
-          
-          <div class="space-y-5">
-            
-            <!-- Full Name -->
-            <div>
-              <label for="rsvp-name" class="block font-syne text-xs tracking-[0.2em] uppercase text-barbie-noir font-extrabold mb-2">
-                Nombre Completo del Invitado *
-              </label>
-              <input type="text" id="rsvp-name" required placeholder="Escribe tu nombre aquí..." class="w-full px-4 py-3 bg-barbie-cotton border-2 border-barbie-hot/40 rounded-2xl text-sm font-outfit text-barbie-noir focus:outline-none focus:border-barbie-hot focus:ring-2 focus:ring-barbie-hot/30 transition-all font-medium">
+        <div class="hero-arch-column">
+          <div class="hero-arch-frame">
+            <div class="hero-arch-bevel" aria-hidden="true"></div>
+            <div class="hero-arch-viewport">
+              <img
+                src="assets/photos/hero-arch.jpg"
+                alt="Retrato nupcial luminoso con ramo de peonías rosadas y lazo de satén"
+                class="hero-arch-photo"
+              >
+              <div class="hero-arch-sheen" aria-hidden="true"></div>
             </div>
-
-            <!-- Attendance Radio Selection -->
-            <div>
-              <label class="block font-syne text-xs tracking-[0.2em] uppercase text-barbie-noir font-extrabold mb-2">
-                ¿Nos acompañarás en la boda? *
-              </label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label class="flex items-center gap-3 p-3.5 border-2 border-barbie-hot/40 rounded-2xl cursor-pointer hover:bg-barbie-powder transition-colors">
-                  <input type="radio" name="attendance" value="accepted" checked class="text-barbie-hot focus:ring-barbie-hot">
-                  <span class="font-outfit text-xs font-bold text-barbie-noir">¡Sí, ahí estaré para bailar!</span>
-                </label>
-                <label class="flex items-center gap-3 p-3.5 border-2 border-barbie-hot/40 rounded-2xl cursor-pointer hover:bg-barbie-powder transition-colors">
-                  <input type="radio" name="attendance" value="declined" class="text-barbie-hot focus:ring-barbie-hot">
-                  <span class="font-outfit text-xs font-bold text-barbie-noir">Lamentablemente no podré asistir</span>
-                </label>
-              </div>
+            <div class="hero-arch-caption">
+              <span class="arch-index">01 / 03</span>
+              <span class="arch-label">Dreamhouse Alta Costura</span>
             </div>
-
-            <!-- Number of Passes & Signature Drink -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="rsvp-passes" class="block font-syne text-xs tracking-[0.2em] uppercase text-barbie-noir font-extrabold mb-2">
-                  Número de Asistentes
-                </label>
-                <select id="rsvp-passes" class="w-full px-4 py-3 bg-barbie-cotton border-2 border-barbie-hot/40 rounded-2xl text-sm font-outfit text-barbie-noir focus:outline-none focus:border-barbie-hot font-medium">
-                  <option value="1">1 Asistente (Pase Individual)</option>
-                  <option value="2" selected>2 Asistentes (Pase Doble)</option>
-                  <option value="3">3 Asistentes</option>
-                  <option value="4">4 Asistentes (Pase Familiar)</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="rsvp-drink" class="block font-syne text-xs tracking-[0.2em] uppercase text-barbie-noir font-extrabold mb-2">
-                  Trago de Bienvenida Favorito
-                </label>
-                <select id="rsvp-drink" class="w-full px-4 py-3 bg-barbie-cotton border-2 border-barbie-hot/40 rounded-2xl text-sm font-outfit text-barbie-noir focus:outline-none focus:border-barbie-hot font-medium">
-                  <option value="paloma">Barbie Pink Paloma (Tequila & Toronja)</option>
-                  <option value="cosmo">Cosmopolitan Royal (Vodka & Arándano)</option>
-                  <option value="champagne">Champaña Rosada Brut</option>
-                  <option value="mocktail">Mocktail Fresa & Menta (Sin Alcohol)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Song Dedication -->
-            <div>
-              <label for="rsvp-song" class="block font-syne text-xs tracking-[0.2em] uppercase text-barbie-noir font-extrabold mb-2">
-                Canción para reventar la pista de baile
-              </label>
-              <input type="text" id="rsvp-song" placeholder="Canción y artista que quieres escuchar al 100%..." class="w-full px-4 py-3 bg-barbie-cotton border-2 border-barbie-hot/40 rounded-2xl text-sm font-outfit text-barbie-noir focus:outline-none focus:border-barbie-hot font-medium">
-            </div>
-
-            <!-- Message to the Couple -->
-            <div>
-              <label for="rsvp-message" class="block font-syne text-xs tracking-[0.2em] uppercase text-barbie-noir font-extrabold mb-2">
-                Deseo o dedicatoria para Valentina & Rodrigo
-              </label>
-              <textarea id="rsvp-message" rows="3" placeholder="Escribe tus buenos deseos aquí..." class="w-full px-4 py-3 bg-barbie-cotton border-2 border-barbie-hot/40 rounded-2xl text-sm font-outfit text-barbie-noir focus:outline-none focus:border-barbie-hot font-medium"></textarea>
-            </div>
-
           </div>
 
-          <!-- Submit Button -->
-          <div class="pt-4 border-t border-barbie-hot/20">
-            <button type="submit" class="w-full py-4 bg-gradient-to-r from-barbie-hot via-barbie-electric to-barbie-magenta text-white font-syne text-xs sm:text-sm tracking-[0.25em] font-extrabold uppercase rounded-2xl hover:brightness-110 transition-all duration-300 shadow-[0_10px_30px_rgba(255,20,147,0.5)]">
-              CONFIRMAR ENTRADA VIP A LA BODA
+          <!-- Guía vertical lateral en escritorio -->
+          <aside class="hero-rail" aria-label="Índice rápido">
+            <p class="hero-rail-title">EDICIÓN<br>NUPCIAL</p>
+            <div class="hero-rail-code">
+              <span class="rail-big">12</span>
+              <span class="rail-meta">DIC · 2026<br>LOS CABOS</span>
+            </div>
+            <ul class="hero-rail-links">
+              <li><a href="#section-story"><span>01</span> Historia</a></li>
+              <li><a href="#section-events"><span>02</span> Eventos</a></li>
+              <li><a href="#section-dresscode"><span>03</span> Couture</a></li>
+              <li><a href="#section-rsvp"><span>04</span> RSVP VIP</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Cinta fluida de satén en el borde inferior del Hero -->
+      <div class="hero-ribbon-sweep" aria-hidden="true">
+        <img src="svg/silk-ribbon-sweep.svg" alt="" class="hero-ribbon-img">
+      </div>
+    </section>
+
+    <!-- 2. MANIFIESTO, CUENTA REGRESIVA HOROLÓGICA Y TRÍPTICO DE DETALLES -->
+    <section id="section-countdown" class="section-band section-porcelain">
+      <div class="container">
+        <div class="countdown-triptych-grid">
+          <!-- Tríptico de 3 Cuadrados Couture (inspirado en el moodboard de referencia) -->
+          <div class="detail-triptych" aria-label="Detalles de inspiración nupcial">
+            <button type="button" class="triptych-tile lightbox-trigger" data-src="assets/photos/detail-1.jpg" data-caption="01 · Jardín de rosas blush para el altar frente al mar">
+              <img src="assets/photos/detail-1.jpg" alt="Rosas de jardín rosadas" decoding="async">
+              <span class="triptych-tag">01 · Rosas</span>
+            </button>
+            <button type="button" class="triptych-tile lightbox-trigger" data-src="assets/photos/detail-2.jpg" data-caption="02 · Copas vintage con lazos de satén rosa en el brindis">
+              <img src="assets/photos/detail-2.jpg" alt="Copas de champán adornadas con lazo de satén rosado" decoding="async">
+              <span class="triptych-tag">02 · Brindis</span>
+            </button>
+            <button type="button" class="triptych-tile lightbox-trigger" data-src="assets/photos/detail-3.jpg" data-caption="03 · Lazos, anillos y detalles románticos de alta costura">
+              <img src="assets/photos/detail-3.jpg" alt="Manos de los novios con anillo sobre ramo de rosas claras" decoding="async">
+              <span class="triptych-tag">03 · Promesa</span>
             </button>
           </div>
 
-        </form>
+          <!-- Manifiesto + Esferas Horológicas -->
+          <div class="countdown-panel">
+            <blockquote class="manifesto-quote">
+              “La vida en rosa no es un color: es nuestra promesa de mirarnos siempre con la misma ilusión del primer atardecer.”
+            </blockquote>
 
+            <div class="dials-grid" role="timer" aria-live="polite" aria-label="Cuenta regresiva hacia el 12 de diciembre de 2026">
+              <div class="dial-card">
+                <svg class="dial-svg" viewBox="0 0 110 110" aria-hidden="true">
+                  <circle class="dial-track" cx="55" cy="55" r="46"/>
+                  <circle id="ring-days" class="dial-progress" cx="55" cy="55" r="46"/>
+                </svg>
+                <div class="dial-value-wrap">
+                  <span id="cd-days" class="dial-value">00</span>
+                  <span class="dial-unit">Días</span>
+                </div>
+              </div>
+
+              <div class="dial-card">
+                <svg class="dial-svg" viewBox="0 0 110 110" aria-hidden="true">
+                  <circle class="dial-track" cx="55" cy="55" r="46"/>
+                  <circle id="ring-hours" class="dial-progress" cx="55" cy="55" r="46"/>
+                </svg>
+                <div class="dial-value-wrap">
+                  <span id="cd-hours" class="dial-value">00</span>
+                  <span class="dial-unit">Horas</span>
+                </div>
+              </div>
+
+              <div class="dial-card">
+                <svg class="dial-svg" viewBox="0 0 110 110" aria-hidden="true">
+                  <circle class="dial-track" cx="55" cy="55" r="46"/>
+                  <circle id="ring-minutes" class="dial-progress" cx="55" cy="55" r="46"/>
+                </svg>
+                <div class="dial-value-wrap">
+                  <span id="cd-minutes" class="dial-value">00</span>
+                  <span class="dial-unit">Minutos</span>
+                </div>
+              </div>
+
+              <div class="dial-card">
+                <svg class="dial-svg" viewBox="0 0 110 110" aria-hidden="true">
+                  <circle class="dial-track" cx="55" cy="55" r="46"/>
+                  <circle id="ring-seconds" class="dial-progress" cx="55" cy="55" r="46"/>
+                </svg>
+                <div class="dial-value-wrap">
+                  <span id="cd-seconds" class="dial-value">00</span>
+                  <span class="dial-unit">Segundos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
     </section>
 
-
-    <!-- --------------------------------------------------------------------- -->
-    <!-- ACT VII: THE PAPARAZZI LOOKBOOK (PHOTO GALLERY & LIGHTBOX)            -->
-    <!-- --------------------------------------------------------------------- -->
-    <section id="gallery" class="pt-8 border-t-2 border-barbie-hot/20">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="font-syne text-xs tracking-[0.3em] uppercase text-barbie-hot font-extrabold block mb-2">LOOKBOOK // PAPARAZZI MEMORIES</span>
-        <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-barbie-noir uppercase leading-tight">
-          Galería de Pasarela
-        </h2>
-        <div class="barbie-wave-wrap max-w-xs mx-auto my-4">
-          <img src="svg/pink-wave-divider.svg" alt="" aria-hidden="true">
+    <!-- 3. PADRES Y BENDICIÓN -->
+    <section id="section-parents" class="section-band section-ivory">
+      <div class="container container-narrow">
+        <div class="section-bow-divider">
+          <img src="svg/couture-bow-seal.svg" alt="Lazo de satén Valentina y Rodrigo" width="144" height="78" loading="lazy">
         </div>
-        <p class="font-outfit text-xs sm:text-sm tracking-wider text-barbie-noir/70 uppercase">
-          MOMENTOS CAPTURADOS EN LA PREVIA DE NUESTRO GRAN DÍA
-        </p>
+
+        <h2 class="section-title centered">Con la bendición de nuestras familias</h2>
+
+        <div class="parents-grid reveal-item">
+          <article class="parent-column">
+            <h3 class="parent-role">Padres de la Novia</h3>
+            <p class="parent-name">Sra. Elena Rossi de Ferraro</p>
+            <p class="parent-name">Sr. Lorenzo Ferraro Conti</p>
+          </article>
+
+          <div class="parents-crest-divider" aria-hidden="true">
+            <span>V</span>
+            <span class="crest-amp">&amp;</span>
+            <span>R</span>
+          </div>
+
+          <article class="parent-column">
+            <h3 class="parent-role">Padres del Novio</h3>
+            <p class="parent-name">Sra. Sofía Del Valle</p>
+            <p class="parent-name">Sr. Rodrigo De La Tour</p>
+          </article>
+        </div>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Photo 1 -->
-        <div class="group relative bg-white p-3 rounded-3xl border-2 border-barbie-hot/30 shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all cursor-pointer gallery-item" data-src="assets/gallery/gallery-1.jpg" data-caption="Atardecer dorado en las playas de Cabo">
-          <div class="relative overflow-hidden aspect-[3/4] rounded-2xl">
-            <img src="assets/gallery/gallery-1.jpg" alt="Galería 1" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-            <div class="absolute inset-0 bg-barbie-hot/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="p-3 bg-white rounded-full text-barbie-hot text-sm shadow-lg"><i class="fa-solid fa-expand"></i></span>
-            </div>
-          </div>
-          <div class="mt-3 flex justify-between items-center text-[9px] font-syne tracking-widest text-barbie-magenta uppercase px-1 font-bold">
-            <span>LOOK NO. 01</span>
-            <span>CABO VIBES</span>
-          </div>
-        </div>
-
-        <!-- Photo 2 -->
-        <div class="group relative bg-white p-3 rounded-3xl border-2 border-barbie-hot/30 shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all cursor-pointer gallery-item" data-src="assets/gallery/gallery-2.jpg" data-caption="Brindis con cócteles de autor frente al mar">
-          <div class="relative overflow-hidden aspect-[3/4] rounded-2xl">
-            <img src="assets/gallery/gallery-2.jpg" alt="Galería 2" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-            <div class="absolute inset-0 bg-barbie-hot/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="p-3 bg-white rounded-full text-barbie-hot text-sm shadow-lg"><i class="fa-solid fa-expand"></i></span>
-            </div>
-          </div>
-          <div class="mt-3 flex justify-between items-center text-[9px] font-syne tracking-widest text-barbie-magenta uppercase px-1 font-bold">
-            <span>LOOK NO. 02</span>
-            <span>CHIC CELEBRATION</span>
-          </div>
-        </div>
-
-        <!-- Photo 3 -->
-        <div class="group relative bg-white p-3 rounded-3xl border-2 border-barbie-hot/30 shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all cursor-pointer gallery-item" data-src="assets/gallery/gallery-3.jpg" data-caption="Detalles del anillo de diamantes y argollas">
-          <div class="relative overflow-hidden aspect-[3/4] rounded-2xl">
-            <img src="assets/gallery/gallery-3.jpg" alt="Galería 3" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-            <div class="absolute inset-0 bg-barbie-hot/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="p-3 bg-white rounded-full text-barbie-hot text-sm shadow-lg"><i class="fa-solid fa-expand"></i></span>
-            </div>
-          </div>
-          <div class="mt-3 flex justify-between items-center text-[9px] font-syne tracking-widest text-barbie-magenta uppercase px-1 font-bold">
-            <span>LOOK NO. 03</span>
-            <span>DIAMOND GLAM</span>
-          </div>
-        </div>
-
-        <!-- Photo 4 -->
-        <div class="group relative bg-white p-3 rounded-3xl border-2 border-barbie-hot/30 shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all cursor-pointer gallery-item" data-src="assets/gallery/gallery-4.jpg" data-caption="La promesa de amor eterno bajo las palmeras">
-          <div class="relative overflow-hidden aspect-[3/4] rounded-2xl">
-            <img src="assets/gallery/gallery-4.jpg" alt="Galería 4" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-            <div class="absolute inset-0 bg-barbie-hot/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="p-3 bg-white rounded-full text-barbie-hot text-sm shadow-lg"><i class="fa-solid fa-expand"></i></span>
-            </div>
-          </div>
-          <div class="mt-3 flex justify-between items-center text-[9px] font-syne tracking-widest text-barbie-magenta uppercase px-1 font-bold">
-            <span>LOOK NO. 04</span>
-            <span>THE PROMISE</span>
-          </div>
-        </div>
-
-        <!-- Photo 5 -->
-        <div class="group relative bg-white p-3 rounded-3xl border-2 border-barbie-hot/30 shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all cursor-pointer gallery-item" data-src="assets/gallery/gallery-5.jpg" data-caption="Celebrando con champaña y risas infinitas">
-          <div class="relative overflow-hidden aspect-[3/4] rounded-2xl">
-            <img src="assets/gallery/gallery-5.jpg" alt="Galería 5" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-            <div class="absolute inset-0 bg-barbie-hot/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="p-3 bg-white rounded-full text-barbie-hot text-sm shadow-lg"><i class="fa-solid fa-expand"></i></span>
-            </div>
-          </div>
-          <div class="mt-3 flex justify-between items-center text-[9px] font-syne tracking-widest text-barbie-magenta uppercase px-1 font-bold">
-            <span>LOOK NO. 05</span>
-            <span>PINK CHAMPAGNE</span>
-          </div>
-        </div>
-
-        <!-- Photo 6 -->
-        <div class="group relative bg-white p-3 rounded-3xl border-2 border-barbie-hot/30 shadow-sm hover:shadow-xl hover:border-barbie-hot transition-all cursor-pointer gallery-item" data-src="assets/gallery/gallery-6.jpg" data-caption="Amor con estilo de portada de revista">
-          <div class="relative overflow-hidden aspect-[3/4] rounded-2xl">
-            <img src="assets/gallery/gallery-6.jpg" alt="Galería 6" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-            <div class="absolute inset-0 bg-barbie-hot/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="p-3 bg-white rounded-full text-barbie-hot text-sm shadow-lg"><i class="fa-solid fa-expand"></i></span>
-            </div>
-          </div>
-          <div class="mt-3 flex justify-between items-center text-[9px] font-syne tracking-widest text-barbie-magenta uppercase px-1 font-bold">
-            <span>LOOK NO. 06</span>
-            <span>FOREVER PINK</span>
-          </div>
-        </div>
-
-      </div>
-
     </section>
 
-
-    <!-- --------------------------------------------------------------------- -->
-    <!-- ACT VIII: CABO CONCIERGE (HOSPEDAJE BOUTIQUE RECOMENDADO)             -->
-    <!-- --------------------------------------------------------------------- -->
-    <section id="concierge" class="pt-8 border-t-2 border-barbie-hot/20">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="font-syne text-xs tracking-[0.3em] uppercase text-barbie-hot font-extrabold block mb-2">CONCIERGE // CABO RETREATS</span>
-        <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-barbie-noir uppercase leading-tight">
-          Hospedaje Recomendado
-        </h2>
-        <div class="barbie-wave-wrap max-w-xs mx-auto my-4">
-          <img src="svg/pink-wave-divider.svg" alt="" aria-hidden="true">
+    <!-- 4. NUESTRA HISTORIA: LOOKBOOK INTERACTIVO (01 / 03 DREAMHOUSE) -->
+    <section id="section-story" class="section-band section-porcelain">
+      <div class="container">
+        <div class="section-header-inline">
+          <h2 class="section-title">Tres capítulos de nuestra historia</h2>
+          <p class="section-counter" id="story-index-indicator">01 / 03 · Dreamhouse</p>
         </div>
-        <p class="font-outfit text-xs sm:text-sm tracking-wider text-barbie-noir/70 uppercase">
-          OPCIONES DE ALTO NIVEL CON TARIFA PREFERENCIAL PARA NUESTROS INVITADOS
-        </p>
+
+        <div class="story-lookbook-grid">
+          <div class="story-chapters" role="tablist" aria-label="Capítulos de historia">
+            <button type="button" class="story-tab is-active" role="tab" aria-selected="true" data-chapter="0">
+              <span class="story-tab-num">01</span>
+              <span class="story-tab-meta">
+                <span class="story-tab-date">JUNIO 2022 · MALIBÚ</span>
+                <span class="story-tab-title">El Primer Destello</span>
+              </span>
+            </button>
+
+            <button type="button" class="story-tab" role="tab" aria-selected="false" data-chapter="1">
+              <span class="story-tab-num">02</span>
+              <span class="story-tab-meta">
+                <span class="story-tab-date">OCTUBRE 2024 · PARÍS</span>
+                <span class="story-tab-title">Noches de Alta Costura</span>
+              </span>
+            </button>
+
+            <button type="button" class="story-tab" role="tab" aria-selected="false" data-chapter="2">
+              <span class="story-tab-num">03</span>
+              <span class="story-tab-meta">
+                <span class="story-tab-date">FEBRERO 2026 · CABO SAN LUCAS</span>
+                <span class="story-tab-title">El Anillo Bajo el Sol</span>
+              </span>
+            </button>
+
+            <div class="story-copy-panel" aria-live="polite">
+              <h3 id="story-active-title" class="story-copy-heading">Un encuentro inolvidable frente al Pacífico</h3>
+              <p id="story-active-body" class="story-copy-text">
+                Lo que comenzó con una coincidencia inesperada en una terraza rosada al caer la tarde se transformó en miles de kilómetros recorridos de la mano y un amor luminoso que hoy celebra su capítulo eterno.
+              </p>
+            </div>
+          </div>
+
+          <div class="story-stage">
+            <div class="story-arch-frame">
+              <img
+                id="story-active-photo"
+                src="assets/photos/story-1.jpg"
+                alt="Ramo de peonías rosadas con lazo crema"
+                class="story-photo"
+              >
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        <!-- Hotel 1 -->
-        <div class="bg-white border-2 border-barbie-hot/30 p-6 rounded-3xl shadow-sm hover:border-barbie-hot transition-colors flex flex-col justify-between">
-          <div class="space-y-3">
-            <span class="px-3 py-1 bg-barbie-powder text-barbie-hot font-syne text-[9px] tracking-widest uppercase font-extrabold rounded-full inline-block">HOTEL SEDE</span>
-            <h3 class="font-syne text-xl text-barbie-noir font-bold">The Cape, A Thompson Hotel</h3>
-            <p class="text-xs font-outfit text-barbie-noir/70 leading-relaxed">
-              Vistas panorámicas directas al famoso Arco de Cabo San Lucas, rooftop lounge y servicio de playa de primera categoría.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-barbie-hot/20 mt-4 flex justify-between items-center">
-            <span class="text-[10px] font-mono font-bold text-barbie-magenta">CÓDIGO: VRWEDDING26</span>
-            <a href="https://www.hyatt.com" target="_blank" rel="noopener noreferrer" class="text-xs text-barbie-hot font-bold hover:underline">RESERVAR &rarr;</a>
-          </div>
-        </div>
-
-        <!-- Hotel 2 -->
-        <div class="bg-white border-2 border-barbie-hot/30 p-6 rounded-3xl shadow-sm hover:border-barbie-hot transition-colors flex flex-col justify-between">
-          <div class="space-y-3">
-            <span class="px-3 py-1 bg-barbie-powder text-barbie-hot font-syne text-[9px] tracking-widest uppercase font-extrabold rounded-full inline-block">ULTRA LUXURY</span>
-            <h3 class="font-syne text-xl text-barbie-noir font-bold">One&Only Palmilla</h3>
-            <p class="text-xs font-outfit text-barbie-noir/70 leading-relaxed">
-              El ícono del ultra lujo mexicano con playas privadas, spas galardonados y hospitalidad legendaria.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-barbie-hot/20 mt-4 flex justify-between items-center">
-            <span class="text-[10px] font-mono font-bold text-barbie-magenta">CÓDIGO: VALENTINARODRIGO</span>
-            <a href="https://www.oneandonlyresorts.com" target="_blank" rel="noopener noreferrer" class="text-xs text-barbie-hot font-bold hover:underline">RESERVAR &rarr;</a>
-          </div>
-        </div>
-
-        <!-- Hotel 3 -->
-        <div class="bg-white border-2 border-barbie-hot/30 p-6 rounded-3xl shadow-sm hover:border-barbie-hot transition-colors flex flex-col justify-between">
-          <div class="space-y-3">
-            <span class="px-3 py-1 bg-barbie-powder text-barbie-hot font-syne text-[9px] tracking-widest uppercase font-extrabold rounded-full inline-block">CHIC BOUTIQUE</span>
-            <h3 class="font-syne text-xl text-barbie-noir font-bold">Nobu Hotel Los Cabos</h3>
-            <p class="text-xs font-outfit text-barbie-noir/70 leading-relaxed">
-              Fusión japonesa minimalista y estilo californiano moderno, gastronomía de clase mundial y suites de ensueño.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-barbie-hot/20 mt-4 flex justify-between items-center">
-            <span class="text-[10px] font-mono font-bold text-barbie-magenta">CÓDIGO: NOBU-VR26</span>
-            <a href="https://cabo.nobuhotels.com" target="_blank" rel="noopener noreferrer" class="text-xs text-barbie-hot font-bold hover:underline">RESERVAR &rarr;</a>
-          </div>
-        </div>
-
-      </div>
-
     </section>
 
+    <!-- 5. EVENTOS Y LOCACIONES + EXPORTACIÓN .ICS -->
+    <section id="section-events" class="section-band section-blush-soft">
+      <div class="container">
+        <h2 class="section-title centered">Escenarios de la celebración</h2>
+
+        <div class="events-grid">
+          <!-- Ceremonia -->
+          <article class="event-card reveal-item">
+            <div class="event-emblem" aria-hidden="true">
+              <svg class="emblem-draw" viewBox="0 0 120 120" width="96" height="96">
+                <circle class="draw-stroke" cx="60" cy="60" r="52" stroke="#C89F7B" stroke-width="0.9" stroke-dasharray="8 8" fill="none"/>
+                <path class="draw-stroke" d="M30 96 L30 52 A30 30 0 0 1 90 52 L90 96" stroke="#36121A" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                <path class="draw-stroke" d="M39 96 L39 54 A21 21 0 0 1 81 54 L81 96" stroke="#C86B80" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+                <line class="draw-stroke" x1="22" y1="96" x2="98" y2="96" stroke="#36121A" stroke-width="1.2" stroke-linecap="round"/>
+                <line class="draw-stroke" x1="60" y1="28" x2="60" y2="68" stroke="#36121A" stroke-width="1.2" stroke-linecap="round"/>
+                <line class="draw-stroke" x1="48" y1="44" x2="72" y2="44" stroke="#36121A" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <p class="event-type">CEREMONIA RELIGIOSA · 16:30 H</p>
+            <h3 class="event-venue">Capilla de Cristal Las Palmas</h3>
+            <p class="event-address">
+              Carr. Transpeninsular Km 7.5, Misiones del Cabo, Cabo San Lucas, B.C.S.
+            </p>
+            <p class="event-note">Acceso panorámico disponible a partir de las 16:00 H.</p>
+
+            <div class="event-actions">
+              <a href="https://maps.google.com/?q=Misiones+del+Cabo+Cabo+San+Lucas" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-outline">
+                Ver en Mapa
+              </a>
+              <button type="button" class="btn-pill btn-pill-primary calendar-trigger" data-calendar="ceremony">
+                Agendar (.ics)
+              </button>
+            </div>
+          </article>
+
+          <!-- Recepción -->
+          <article class="event-card reveal-item">
+            <div class="event-emblem" aria-hidden="true">
+              <svg class="emblem-draw" viewBox="0 0 120 120" width="96" height="96">
+                <circle class="draw-stroke" cx="60" cy="60" r="52" stroke="#C89F7B" stroke-width="0.9" stroke-dasharray="8 8" fill="none"/>
+                <path class="draw-stroke" d="M32 52 L56 52 C56 62 50 68 44 68 C38 68 32 62 32 52 Z" stroke="#36121A" stroke-width="1.2" fill="#F7DADF" fill-opacity="0.55" stroke-linejoin="round"/>
+                <line class="draw-stroke" x1="44" y1="68" x2="44" y2="92" stroke="#36121A" stroke-width="1.2" stroke-linecap="round"/>
+                <line class="draw-stroke" x1="36" y1="92" x2="52" y2="92" stroke="#36121A" stroke-width="1.2" stroke-linecap="round"/>
+                <path class="draw-stroke" d="M64 52 L88 52 C88 62 82 68 76 68 C70 68 64 62 64 52 Z" stroke="#36121A" stroke-width="1.2" fill="#F7DADF" fill-opacity="0.55" stroke-linejoin="round"/>
+                <line class="draw-stroke" x1="76" y1="68" x2="76" y2="92" stroke="#36121A" stroke-width="1.2" stroke-linecap="round"/>
+                <line class="draw-stroke" x1="68" y1="92" x2="84" y2="92" stroke="#36121A" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M60 22 L61.8 27.2 L67 29 L61.8 30.8 L60 36 L58.2 30.8 L53 29 L58.2 27.2 Z" fill="#C86B80"/>
+              </svg>
+            </div>
+
+            <p class="event-type">PINK CARPET Y GALA · 18:30 H</p>
+            <h3 class="event-venue">The Pink Beach Club &amp; Poolside</h3>
+            <p class="event-address">
+              Bahía de San Lucas, Acceso Privado Playa El Médano, Cabo San Lucas, B.C.S.
+            </p>
+            <p class="event-note">Cóctel rosado junto a la alberca, cena de gala y fiesta disco.</p>
+
+            <div class="event-actions">
+              <a href="https://maps.google.com/?q=Playa+El+Medano+Cabo+San+Lucas" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-outline">
+                Ver en Mapa
+              </a>
+              <button type="button" class="btn-pill btn-pill-primary calendar-trigger" data-calendar="party">
+                Agendar (.ics)
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CRONÓGRAFO DE LA VELADA -->
+    <section id="section-itinerary" class="section-band section-porcelain">
+      <div class="container container-narrow">
+        <h2 class="section-title centered">Programa de la velada</h2>
+
+        <div class="timeline" id="timeline-track">
+          <div class="timeline-rail" aria-hidden="true">
+            <span id="timeline-fill" class="timeline-rail-fill"></span>
+          </div>
+
+          <article class="timeline-row reveal-item">
+            <div class="timeline-time">16:30 H</div>
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3 class="timeline-title">The Sunset Vows</h3>
+              <p class="timeline-desc">Ceremonia religiosa frente al horizonte del Pacífico con orquesta de cuerdas.</p>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal-item">
+            <div class="timeline-time">18:00 H</div>
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3 class="timeline-title">Pink Champagne Toast</h3>
+              <p class="timeline-desc">Bienvenida en la alfombra rosa, retratos editoriales y copas de champán rosé.</p>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal-item">
+            <div class="timeline-time">19:30 H</div>
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3 class="timeline-title">The Grand Banquet</h3>
+              <p class="timeline-desc">Cena gourmet de cinco tiempos bajo pérgolas iluminadas y candelabros de cristal.</p>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal-item">
+            <div class="timeline-time">21:00 H</div>
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3 class="timeline-title">First Dance &amp; Fireworks</h3>
+              <p class="timeline-desc">Nuestro primer baile como esposos seguido de fuegos artificiales sobre la bahía.</p>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal-item">
+            <div class="timeline-time">22:30 H</div>
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3 class="timeline-title">Barbiecore Disco Frenzy</h3>
+              <p class="timeline-desc">Pista disco iluminada, DJ en vivo y barra de coctelería signature.</p>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal-item">
+            <div class="timeline-time">02:00 H</div>
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <h3 class="timeline-title">Midnight Couture Treats</h3>
+              <p class="timeline-desc">Tornaboda junto al mar con barra dulce, churros calientes y chilaquiles.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CÓDIGO DE VESTIMENTA INTERACTIVO -->
+    <section id="section-dresscode" class="section-band section-ivory">
+      <div class="container">
+        <div class="dresscode-layout">
+          <div class="dresscode-intro">
+            <h2 class="section-title">Barbiecore &amp; Black Tie Chic</h2>
+            <p class="dresscode-lead">
+              Etiqueta rigurosa frente al mar: vestidos largos vaporosos en tonos rosados, borgoña o satén pastel para ellas; smoking negro o lino estructurado para ellos. El color blanco y marfil quedan reservados exclusivamente para la novia.
+            </p>
+
+            <div class="dresscode-notes">
+              <div class="dresscode-tip">
+                <span class="tip-index">A</span>
+                <p>Las gafas de sol couture son bienvenidas durante la ceremonia al atardecer.</p>
+              </div>
+              <div class="dresscode-tip">
+                <span class="tip-index">B</span>
+                <p>Lazos de seda, perlas y tacones anchos o plataformas cómodas para arena firme.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swatch-studio">
+            <p class="swatch-studio-label">EXPLORAR PALETA DE ETIQUETA</p>
+            <div class="swatch-row" role="radiogroup" aria-label="Paleta sugerida de vestimenta">
+              <button
+                type="button"
+                class="swatch-chip is-selected"
+                role="radio"
+                aria-checked="true"
+                data-swatch-name="Rosa Rubor Porcelana"
+                data-swatch-fabric="Seda líquida o gasa plisada con caída al tobillo"
+                data-swatch-note="Ideal para vestidos de invitada de día y transición luminosa al anochecer."
+                style="--swatch-color: #E7A3B2;"
+                aria-label="Rosa Rubor Porcelana"
+              ></button>
+
+              <button
+                type="button"
+                class="swatch-chip"
+                role="radio"
+                aria-checked="false"
+                data-swatch-name="Magenta Atardecer"
+                data-swatch-fabric="Satén duchesse o crepé estructurado"
+                data-swatch-note="Tono protagonista para celebrar la energía Dreamhouse en la recepción."
+                style="--swatch-color: #C86B80;"
+                aria-label="Magenta Atardecer"
+              ></button>
+
+              <button
+                type="button"
+                class="swatch-chip"
+                role="radio"
+                aria-checked="false"
+                data-swatch-name="Pétalo Champán"
+                data-swatch-fabric="Organza traslúcida o lentejuela fina"
+                data-swatch-note="Destellos sutiles en oro rosa que reflejan la luz de las velas en la playa."
+                style="--swatch-color: #D9B694;"
+                aria-label="Pétalo Champán"
+              ></button>
+
+              <button
+                type="button"
+                class="swatch-chip"
+                role="radio"
+                aria-checked="false"
+                data-swatch-name="Terciopelo Borgoña"
+                data-swatch-fabric="Lana fría italiana o terciopelo ligero de noche"
+                data-swatch-note="Acento profundo y sofisticado perfecto para corbatines, vestidos de noche o detalles."
+                style="--swatch-color: #5E2331;"
+                aria-label="Terciopelo Borgoña"
+              ></button>
+
+              <button
+                type="button"
+                class="swatch-chip"
+                role="radio"
+                aria-checked="false"
+                data-swatch-name="Espresso Black Tie"
+                data-swatch-fabric="Smoking negro o chocolate oscuro con solapa de raso"
+                data-swatch-note="La silueta clásica para ellos, combinada con pañuelo blush o boutonnière."
+                style="--swatch-color: #36121A;"
+                aria-label="Espresso Black Tie"
+              ></button>
+            </div>
+
+            <div class="swatch-inspector" aria-live="polite">
+              <div class="swatch-inspector-header">
+                <span id="swatch-preview-dot" class="swatch-preview-dot" style="--swatch-color: #E7A3B2;"></span>
+                <h3 id="swatch-active-name" class="swatch-active-name">Rosa Rubor Porcelana</h3>
+              </div>
+              <p id="swatch-active-fabric" class="swatch-active-fabric">Seda líquida o gasa plisada con caída al tobillo</p>
+              <p id="swatch-active-note" class="swatch-active-note">Ideal para vestidos de invitada de día y transición luminosa al anochecer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HOSPEDAJE Y TARIFAS PREFERENCIALES -->
+    <section id="section-hotels" class="section-band section-porcelain">
+      <div class="container container-narrow">
+        <h2 class="section-title centered">Hospedaje recomendado</h2>
+
+        <div class="hotels-ledger">
+          <article class="hotel-row reveal-item">
+            <div class="hotel-info">
+              <p class="hotel-badge">SEDE PRINCIPAL · MISIONES DEL CABO</p>
+              <h3 class="hotel-name">The Cape, A Thompson Hotel</h3>
+              <p class="hotel-detail">Villas frente al Arco con tarifa preferencial del 10 al 14 de diciembre.</p>
+            </div>
+            <div class="hotel-actions">
+              <button type="button" class="copy-code-btn" data-copy="VRWEDDING26" aria-label="Copiar código VRWEDDING26">
+                <span>Código: VRWEDDING26</span>
+              </button>
+              <a href="https://www.hyatt.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-outline">Reservar</a>
+            </div>
+          </article>
+
+          <article class="hotel-row reveal-item">
+            <div class="hotel-info">
+              <p class="hotel-badge">RETIRO DE LUJO · SAN JOSÉ CORRIDOR</p>
+              <h3 class="hotel-name">One&amp;Only Palmilla</h3>
+              <p class="hotel-detail">Experiencia cinco diamantes frente a playa tranquila con servicio concierge.</p>
+            </div>
+            <div class="hotel-actions">
+              <button type="button" class="copy-code-btn" data-copy="VALENTINARODRIGO" aria-label="Copiar código VALENTINARODRIGO">
+                <span>Código: VALENTINARODRIGO</span>
+              </button>
+              <a href="https://www.oneandonlyresorts.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-outline">Reservar</a>
+            </div>
+          </article>
+
+          <article class="hotel-row reveal-item">
+            <div class="hotel-info">
+              <p class="hotel-badge">ARQUITECTURA PACÍFICO · DIAMANTE</p>
+              <h3 class="hotel-name">Nobu Hotel Los Cabos</h3>
+              <p class="hotel-detail">Minimalismo cálido frente al océano con transporte coordinado a la ceremonia.</p>
+            </div>
+            <div class="hotel-actions">
+              <button type="button" class="copy-code-btn" data-copy="NOBU-VR26" aria-label="Copiar código NOBU-VR26">
+                <span>Código: NOBU-VR26</span>
+              </button>
+              <a href="https://loscabos.nobuhotels.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-outline">Reservar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MESA DE REGALOS & TARJETA 3D BARBIE PLATINUM -->
+    <section id="section-gifts" class="section-band section-blush-soft">
+      <div class="container">
+        <div class="gifts-layout">
+          <div class="gifts-stores">
+            <h2 class="section-title">Mesa de regalos &amp; Luna de miel</h2>
+            <p class="gifts-lead">
+              Tu presencia frente al mar de Los Cabos es nuestro mayor regalo. Si deseas acompañarnos con un detalle, disponemos de nuestras mesas registradas o cuenta para nuestra travesía por la Costa Amalfitana.
+            </p>
+
+            <div class="store-list">
+              <article class="store-item">
+                <div>
+                  <h3 class="store-name">El Palacio de Hierro</h3>
+                  <p class="store-event">N° de Evento: 849201</p>
+                </div>
+                <a href="https://www.elpalaciodehierro.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-outline">Ver Mesa</a>
+              </article>
+
+              <article class="store-item">
+                <div>
+                  <h3 class="store-name">Liverpool</h3>
+                  <p class="store-event">N° de Evento: 59302194</p>
+                </div>
+                <a href="https://mesaderegalos.liverpool.com.mx" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-outline">Ver Mesa</a>
+              </article>
+            </div>
+          </div>
+
+          <div class="platinum-stage">
+            <div
+              id="platinum-card"
+              class="platinum-card"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              aria-label="Tarjeta Barbie Platinum Luna de Miel, haz clic para girar y ver datos bancarios"
+            >
+              <div class="platinum-card-inner">
+                <!-- Cara Frontal -->
+                <div class="platinum-face platinum-front">
+                  <div class="platinum-clasp-bg" aria-hidden="true">
+                    <img src="svg/emblem-quilted-clasp.svg" alt="">
+                  </div>
+                  <div class="platinum-sheen" aria-hidden="true"></div>
+                  <div class="platinum-top-row">
+                    <span class="platinum-brand">BARBIE PLATINUM</span>
+                    <span class="platinum-tier">HONEYMOON CLUB</span>
+                  </div>
+                  <div class="platinum-number">4912 · 2026 · 1212 · 7777</div>
+                  <div class="platinum-bottom-row">
+                    <div>
+                      <span class="platinum-meta-label">DESTINO</span>
+                      <span class="platinum-meta-val">AMALFI &amp; CAPRI</span>
+                    </div>
+                    <span class="platinum-flip-hint">Tocar para ver CLABE</span>
+                  </div>
+                </div>
+
+                <!-- Cara Posterior -->
+                <div class="platinum-face platinum-back">
+                  <div class="platinum-top-row">
+                    <span class="platinum-brand">BBVA BANCOMER</span>
+                    <span class="platinum-tier">TRANSFERENCIA</span>
+                  </div>
+                  <div class="platinum-bank-details">
+                    <p class="platinum-holder-label">TITULAR</p>
+                    <p class="platinum-holder-name">Valentina Ferraro</p>
+                    <p class="platinum-holder-label">CLABE INTERBANCARIA</p>
+                    <p class="platinum-clabe">012 180 019284710293</p>
+                  </div>
+                  <div class="platinum-back-actions">
+                    <button type="button" id="copy-clabe-btn" class="btn-pill btn-pill-primary">
+                      Copiar CLABE
+                    </button>
+                    <span class="platinum-flip-hint">Tocar tarjeta para volver</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. AVISO EDITORIAL SOLO ADULTOS -->
+    <section id="section-notice" class="section-band section-ivory">
+      <div class="container container-narrow">
+        <div class="notice-banner reveal-item">
+          <img src="svg/couture-bow-seal.svg" alt="" width="88" height="48" loading="lazy" aria-hidden="true">
+          <div class="notice-copy">
+            <h2 class="notice-title">Celebración Exclusiva para Adultos</h2>
+            <p class="notice-text">
+              Para que cada invitado disfrute sin preocupaciones el ritmo de la música y el brindis junto al océano, hemos dispuesto nuestra velada exclusivamente para mayores de 18 años. Agradecemos de corazón tu comprensión.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. GALERÍA ASIMÉTRICA BENTO + LIGHTBOX -->
+    <section id="section-gallery" class="section-band section-porcelain">
+      <div class="container">
+        <div class="section-header-inline">
+          <div>
+            <h2 class="section-title">Galería Editorial</h2>
+            <p class="gallery-subtitle">Comparte tus retratos de la noche con nuestro hashtag oficial</p>
+          </div>
+
+          <button type="button" id="copy-hashtag-btn" class="btn-pill btn-pill-outline copy-code-btn" data-copy="#ThePinkPalaceVR">
+            #ThePinkPalaceVR · Copiar
+          </button>
+        </div>
+
+        <div class="gallery-bento">
+          <button type="button" class="gallery-item gallery-item-tall lightbox-trigger" data-src="assets/photos/gallery-1.jpg" data-caption="Guante de tul bordado y peonías rosadas antes del altar">
+            <img src="assets/photos/gallery-1.jpg" alt="Detalle de novia con guante de tul y peonías rosadas" decoding="async">
+            <span class="gallery-cap">01 · Alta Costura</span>
+          </button>
+
+          <button type="button" class="gallery-item lightbox-trigger" data-src="assets/photos/gallery-2.jpg" data-caption="Brindis al atardecer con copas talladas y lazos de satén">
+            <img src="assets/photos/gallery-2.jpg" alt="Copas de champán vintage decoradas con lazo rosa" decoding="async">
+            <span class="gallery-cap">02 · Rosé Hour</span>
+          </button>
+
+          <button type="button" class="gallery-item lightbox-trigger" data-src="assets/photos/gallery-3.jpg" data-caption="Manos entrelazadas y alianza entre flores de jardín">
+            <img src="assets/photos/gallery-3.jpg" alt="Anillo de compromiso entre rosas rosadas y reloj clásico" decoding="async">
+            <span class="gallery-cap">03 · Compromiso</span>
+          </button>
+
+          <button type="button" class="gallery-item gallery-item-wide lightbox-trigger" data-src="assets/photos/gallery-6.jpg" data-caption="Horizonte dorado frente al Arco y las olas de Cabo San Lucas">
+            <img src="assets/photos/gallery-6.jpg" alt="Atardecer dorado frente a arcos rocosos en la playa de Los Cabos" decoding="async">
+            <span class="gallery-cap">04 · Bahía de San Lucas</span>
+          </button>
+
+          <button type="button" class="gallery-item lightbox-trigger" data-src="assets/photos/gallery-4.jpg" data-caption="Corazón floral de verano preparado para la celebración">
+            <img src="assets/photos/gallery-4.jpg" alt="Ramo en forma de corazón de rosas rosadas" decoding="async">
+            <span class="gallery-cap">05 · Flores de Gala</span>
+          </button>
+
+          <button type="button" class="gallery-item lightbox-trigger" data-src="assets/photos/gallery-5.jpg" data-caption="Pastel de rayas couture coronado con macarons rosados">
+            <img src="assets/photos/gallery-5.jpg" alt="Pastel nupcial rosado decorado con macarons" decoding="async">
+            <span class="gallery-cap">06 · Patisserie</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. PASE VIP EN VIVO & CONFIRMACIÓN RSVP -->
+    <section id="section-rsvp" class="section-band section-blush-soft">
+      <div class="container">
+        <div class="rsvp-layout">
+          <!-- Credencial Live VIP Pass -->
+          <div class="vip-column">
+            <h2 class="section-title">Tu Pase All-Access VIP</h2>
+            <p class="rsvp-lead">
+              Confirma tu lugar antes del 1 de noviembre de 2026 para personalizar tu credencial digital y recibir tu mesa asignada.
+            </p>
+
+            <div class="vip-pass" aria-label="Vista previa en vivo de tu pase VIP">
+              <div class="vip-pass-head">
+                <span class="vip-pass-brand">THE PINK PALACE · VIP PASS</span>
+                <span class="vip-pass-num">N° 1212-26</span>
+              </div>
+
+              <div class="vip-pass-body">
+                <span class="vip-field-label">INVITADO TITULAR</span>
+                <p id="vip-guest-name" class="vip-guest-name">Nombre del Invitado</p>
+
+                <div class="vip-meta-grid">
+                  <div>
+                    <span class="vip-field-label">PASES RESERVADOS</span>
+                    <p id="vip-pass-count" class="vip-meta-val">2 Lugares</p>
+                  </div>
+                  <div>
+                    <span class="vip-field-label">ESTADO</span>
+                    <p id="vip-guest-status" class="vip-meta-val">Confirmado · VIP</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vip-pass-foot">
+                <span>12 · DIC · 2026 · CABO SAN LUCAS</span>
+                <span>BARBIECORE &amp; BLACK TIE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario Concierge -->
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="form-field">
+              <label for="rsvp-name">Nombre completo o familia *</label>
+              <input type="text" id="rsvp-name" name="name" placeholder="Ej. Camila Mendoza y Acompañante" required autocomplete="name">
+              <span id="rsvp-name-error" class="field-error" role="alert"></span>
+            </div>
+
+            <fieldset class="form-field">
+              <legend>Confirmación de asistencia *</legend>
+              <div class="radio-pill-group">
+                <label class="radio-pill">
+                  <input type="radio" name="attendance" value="Confirmo mi asistencia con ilusión" checked>
+                  <span>Sí, ahí estaré</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="attendance" value="Lamentablemente no podré asistir">
+                  <span>No podré asistir</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="rsvp-guests">Lugares solicitados</label>
+                <select id="rsvp-guests" name="guests">
+                  <option value="1">1 Lugar</option>
+                  <option value="2" selected>2 Lugares</option>
+                  <option value="3">3 Lugares</option>
+                  <option value="4">4 Lugares</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="rsvp-drink">Brindis de bienvenida</label>
+                <select id="rsvp-drink" name="drink">
+                  <option value="Champán Rosado">Champán Rosado</option>
+                  <option value="Pink Paloma Signature">Pink Paloma Signature</option>
+                  <option value="Mocktail de Fresa y Lichi">Mocktail Fresa y Lichi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="rsvp-song">Canción que no puede faltar en la pista</label>
+              <input type="text" id="rsvp-song" name="song" placeholder="Ej. Dance The Night · Dua Lipa">
+            </div>
+
+            <div class="form-field">
+              <label for="rsvp-notes">Mensaje para los novios o alergias</label>
+              <textarea id="rsvp-notes" name="notes" rows="3" placeholder="Comparte tus buenos deseos o alguna restricción alimentaria..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-pill btn-pill-primary btn-full">
+              <span>Enviar Confirmación por WhatsApp</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+            <p id="rsvp-feedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-
-  <!-- ========================================================================= -->
-  <!-- 4. FLOATING NEON PINK DOCK (BOTTOM NAVIGATION)                            -->
-  <!-- ========================================================================= -->
-  <nav id="barbie-dock" aria-label="Navegación rápida de la boda" class="fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 rounded-full p-1 sm:p-1.5 flex items-center justify-between sm:justify-center gap-0.5 sm:gap-1.5 w-[94vw] max-w-lg select-none shadow-2xl">
-    
-    <!-- Cover -->
-    <a href="#hero" class="dock-link dock-item flex-1 sm:flex-none flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1 px-1.5 sm:py-1.5 sm:px-3 text-center active">
-      <i class="fa-solid fa-sparkles text-[11px] sm:text-xs"></i>
-      <span class="font-syne text-[8px] sm:text-[9px] tracking-wider uppercase font-bold">COVER</span>
-    </a>
-
-    <!-- Venues -->
-    <a href="#destinations" class="dock-link dock-item flex-1 sm:flex-none flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1 px-1.5 sm:py-1.5 sm:px-3 text-center">
-      <i class="fa-solid fa-location-dot text-[11px] sm:text-xs"></i>
-      <span class="font-syne text-[8px] sm:text-[9px] tracking-wider uppercase font-bold">VENUES</span>
-    </a>
-
-    <!-- Runway -->
-    <a href="#itinerary" class="dock-link dock-item flex-1 sm:flex-none flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1 px-1.5 sm:py-1.5 sm:px-3 text-center">
-      <i class="fa-solid fa-route text-[11px] sm:text-xs"></i>
-      <span class="font-syne text-[8px] sm:text-[9px] tracking-wider uppercase font-bold">RUNWAY</span>
-    </a>
-
-    <!-- Style -->
-    <a href="#style" class="dock-link dock-item flex-1 sm:flex-none flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1 px-1.5 sm:py-1.5 sm:px-3 text-center">
-      <i class="fa-solid fa-glasses text-[11px] sm:text-xs"></i>
-      <span class="font-syne text-[8px] sm:text-[9px] tracking-wider uppercase font-bold">STYLE</span>
-    </a>
-
-    <!-- Gifts -->
-    <a href="#gifts" class="dock-link dock-item flex-1 sm:flex-none flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1 px-1.5 sm:py-1.5 sm:px-3 text-center">
-      <i class="fa-solid fa-gift text-[11px] sm:text-xs"></i>
-      <span class="font-syne text-[8px] sm:text-[9px] tracking-wider uppercase font-bold">GIFTS</span>
-    </a>
-
-    <!-- VIP RSVP -->
-    <a href="#rsvp" class="dock-link dock-item flex-1 sm:flex-none flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1 px-1.5 sm:py-1.5 sm:px-3 text-center">
-      <i class="fa-solid fa-star text-[11px] sm:text-xs"></i>
-      <span class="font-syne text-[8px] sm:text-[9px] tracking-wider uppercase font-bold">RSVP</span>
-    </a>
-
-  </nav>
-
-
-  <!-- ========================================================================= -->
-  <!-- 5. LIGHTBOX MODAL FOR GALLERY ZOOM                                        -->
-  <!-- ========================================================================= -->
-  <div id="gallery-lightbox" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden items-center justify-center p-4">
-    <button id="btn-close-lightbox" class="absolute top-6 right-6 text-white text-3xl hover:text-barbie-hot transition-colors z-10" aria-label="Cerrar vista previa">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-    <div class="max-w-4xl max-h-[85vh] flex flex-col items-center">
-      <img id="lightbox-img" src="" alt="Ampliación" class="max-w-full max-h-[75vh] object-contain border-4 border-barbie-hot shadow-2xl rounded-2xl">
-      <p id="lightbox-caption" class="font-syne text-white text-base mt-4 text-center font-bold tracking-wide"></p>
-    </div>
-  </div>
-
-
-  <!-- ========================================================================= -->
-  <!-- 6. EDITORIAL FOOTER & COLOPHON                                            -->
-  <!-- ========================================================================= -->
-  <footer class="border-t-4 border-barbie-hot bg-[#14050E] text-white py-16 px-4 sm:px-8 text-center relative z-10">
-    <div class="max-w-2xl mx-auto space-y-6">
-      <div class="flex items-center justify-center gap-4">
-        <div class="w-8 h-8 barbie-sparkle-pulse">
-          <img src="svg/sparkle-star.svg" alt="" class="w-full h-full object-contain">
-        </div>
-        <div class="relative">
-          <div class="w-14 h-7 mx-auto -mb-2 barbie-float-1 pointer-events-none">
-            <img src="svg/barbie-bow.svg" alt="" class="w-full h-full object-contain">
-          </div>
-          <img src="svg/barbie-crest.svg" alt="Monograma Valentina & Rodrigo" class="w-20 h-20 mx-auto object-contain">
-        </div>
-        <div class="w-8 h-8 barbie-sparkle-pulse" style="animation-delay: 1.5s;">
-          <img src="svg/sparkle-star.svg" alt="" class="w-full h-full object-contain">
-        </div>
-      </div>
-      
-      <div>
-        <h3 class="font-syne text-3xl sm:text-4xl text-white font-extrabold tracking-tight uppercase">Valentina & Rodrigo</h3>
-        <p class="font-outfit text-xs tracking-[0.3em] text-barbie-candy mt-1 uppercase font-bold">XII · DICIEMBRE · MMXXVI</p>
-      </div>
-
-      <p class="font-playfair italic text-base sm:text-lg text-white/80 max-w-md mx-auto">
-        "El amor es nuestra fiesta favorita. Gracias por acompañarnos a escribir el capítulo más divertido y brillante de nuestras vidas."
-      </p>
-
-      <div class="border-t border-white/10 pt-6 text-[9px] font-syne tracking-[0.25em] text-white/40 uppercase font-bold">
-        THE PINK PALACE · HAUTE BARBIE WEDDING · CABO SAN LUCAS, MÉXICO
-      </div>
+  <!-- 13. FOOTER OSCURO DE TERCIOPELO -->
+  <footer id="section-footer" class="site-footer">
+    <div class="container footer-inner">
+      <img src="svg/monogram-vr-crest.svg" alt="Monograma Nupcial V y R" class="footer-crest" width="96" height="96" loading="lazy">
+      <h2 class="footer-names">Valentina <span>&amp;</span> Rodrigo</h2>
+      <p class="footer-date">12 DE DICIEMBRE DE 2026 · CABO SAN LUCAS · MÉXICO</p>
+      <p class="footer-note">Hecho con ilusión en The Pink Palace · #ThePinkPalaceVR</p>
     </div>
   </footer>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-20 right-6 z-50 pointer-events-none"></div>
+  <!-- Lightbox Accesible -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-frame">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar galería">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+      <img id="lightbox-img" src="assets/photos/hero-arch.jpg" alt="" class="lightbox-img">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
 
-  <!-- JavaScript -->
-  <script src="main.js"></script>
+  <!-- Notificación Flotante Toast -->
+  <div id="toast-live" class="toast-live" role="status" aria-live="polite" hidden></div>
+
+  <script src="main.js" defer></script>
 </body>
 </html>

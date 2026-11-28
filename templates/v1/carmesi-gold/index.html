@@ -3,756 +3,867 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Nuestra Boda de Gala — Sofía & Alejandro</title>
-  <meta name="description" content="Invitación digital exclusiva para la boda de Sofía & Alejandro. Sábado 20 de Noviembre de 2027. Ciudad de México.">
-  
-  <!-- Open Graph / Meta -->
-  <meta property="og:title" content="Nuestra Boda — Sofía & Alejandro">
-  <meta property="og:description" content="Acompáñanos a celebrar nuestra unión matrimonial. Sábado 20 de Noviembre de 2027.">
+  <title>Sofía &amp; Alejandro · Nuestra Boda de Gala</title>
+  <meta name="description" content="Invitación digital exclusiva para la boda de Sofía y Alejandro. Sábado 20 de Noviembre de 2027 en Ciudad de México.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sofía &amp; Alejandro · 20 de Noviembre de 2027">
+  <meta property="og:description" content="Acompáñanos a celebrar nuestra unión matrimonial en Ciudad de México.">
   <meta property="og:type" content="website">
-  
-  <!-- Google Fonts Preconnect & Luxury Typography Stack -->
+  <meta property="og:image" content="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1200&auto=format&fit=crop">
+
+  <!-- Luxury Editorial Typography: Cinzel + Bodoni Moda + Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome 6 Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <!-- Stylesheets -->
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cinzel:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="assets/svg/monogram-emblem.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="cover-locked">
+  <!--
+    THESIS: Replace generic crimson-and-yellow-gold boxed templates with an haute-horlogerie obsidian and smoked champagne-bronze editorial wedding experience anchored by sculptural S-curve geometry and living orbital SVG rings.
+    OWN-WORLD: Matte obsidian (#171513), sweeping smoked champagne-bronze S-curve planes (#6E5D4C to #241E19), brushed rose-champagne gold hairlines (#D6B28D), alabaster ivory typography (#F4EFE8), Cinzel small-caps + Bodoni Moda italic + Manrope tabular numerals, crisp 2px architectural frames.
+    STORY: Guests break the animated horological monogram seal to part the sculptural S-curve curtains, experience Sofía & Alejandro's celebration story, inspect venues/itinerary/attire/gifts effortlessly, and confirm via WhatsApp.
+    FIRST VIEWPORT: Single-line translucent nav with glowing active dot; asymmetric split hero with engraved serif names and hairline CTAs on the obsidian left, and the couple portrait framed in rotating dashed orbital SVG rings over the smoked-bronze S-curve right.
+    FORM: Haute Horlogerie Editorial Monolith & S-Curve Stage (reference-pinned luxury world).
+    FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+  -->
 
-  <!-- HIGH COUTURE FIXED BACKGROUND & CANVAS -->
-  <div class="fixed-bg-layer"></div>
-  <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
-
-  
-
-
-  <!-- AUDIO ELEMENT FOR BACKGROUND MUSIC -->
-  <audio id="bg-music" loop preload="auto">
+  <!-- Audio Track -->
+  <audio id="bg-music" loop preload="none">
     <source src="assets/wedding-song.mp3" type="audio/mpeg">
-    <source src="../mp3/A Thousand Years — Christina Perri  Sub. Español  Lyrics - cherry subs.mp3" type="audio/mpeg">
-    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-wedding-piano-112191.mp3" type="audio/mpeg">
+    <source src="../../../shared_assets/audio/A Thousand Years — Christina Perri  Sub. Español  Lyrics - cherry subs.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- DYNAMIC ISLAND (APPLE STYLE) -->
-  <nav class="dynamic-island" id="dynamic-island">
-    <div class="di-vinyl-wrap"><div class="di-vinyl" id="di-vinyl"></div></div>
-    <div class="di-info">
-      <span class="di-title">A Thousand Years</span>
-      <span class="di-eq" id="di-eq"><i></i><i></i><i></i><i></i></span>
+  <!-- ========================================================================
+       SECTION 0: PANTALLA DE ENTRADA (SCULPTURAL S-CURVE HOROLOGICAL SEAL)
+       ======================================================================== -->
+  <div id="cover-overlay" class="cover-overlay" role="dialog" aria-modal="true" aria-label="Bienvenida a la invitación de boda de Sofía y Alejandro">
+    <!-- Left Obsidian Architectural Curtain -->
+    <div class="cover-curtain cover-curtain-left" aria-hidden="true"></div>
+    <!-- Right Smoked-Bronze Sculptural S-Curve Curtain -->
+    <div class="cover-curtain cover-curtain-right" aria-hidden="true">
+      <svg class="cover-scurve-svg" viewBox="0 0 600 1000" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="coverBronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#766350"/>
+            <stop offset="52%" stop-color="#4A3D32"/>
+            <stop offset="100%" stop-color="#1E1915"/>
+          </linearGradient>
+        </defs>
+        <path d="M 185 0 C 95 210, 290 420, 150 660 C 65 810, 145 920, 95 1000 L 600 1000 L 600 0 Z" fill="url(#coverBronzeGrad)"/>
+        <path d="M 185 0 C 95 210, 290 420, 150 660 C 65 810, 145 920, 95 1000" fill="none" stroke="rgba(234,208,179,0.28)" stroke-width="1.2"/>
+      </svg>
     </div>
-    <button id="di-play-btn" class="di-btn" aria-label="Play/Pause"><i class="fa-solid fa-play"></i></button>
-    <button id="di-menu-btn" class="di-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-  </nav>
-  <div class="di-dropdown" id="di-dropdown">
-    <a href="#section-hero">Inicio</a>
-    <a href="#section-countdown">Cuenta Regresiva</a>
-    <a href="#section-events">Ubicaciones</a>
-    <a href="#section-gifts">Mesa de Regalos</a>
+
+    <div class="cover-stage">
+      <p class="cover-date-stamp">20 · NOVIEMBRE · 2027 · CIUDAD DE MÉXICO</p>
+
+      <!-- Signature Interactive Horological Monogram Seal -->
+      <button id="wax-seal-trigger" class="seal-trigger" type="button" aria-label="Abrir invitación de Sofía y Alejandro">
+        <svg class="seal-svg" viewBox="0 0 280 280" width="240" height="240" aria-hidden="true">
+          <defs>
+            <linearGradient id="sealGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F2DDC5"/>
+              <stop offset="48%" stop-color="#D6B28D"/>
+              <stop offset="100%" stop-color="#8B684B"/>
+            </linearGradient>
+            <radialGradient id="sealCore" cx="38%" cy="32%" r="72%">
+              <stop offset="0%" stop-color="#2E2620"/>
+              <stop offset="70%" stop-color="#1A1613"/>
+              <stop offset="100%" stop-color="#110E0C"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Outer Rotating Calibrated Ring -->
+          <g class="orbit-ring orbit-cw">
+            <circle cx="140" cy="140" r="130" fill="none" stroke="url(#sealGold)" stroke-width="0.9" stroke-dasharray="22 14 4 14" opacity="0.65"/>
+            <line x1="140" y1="6" x2="140" y2="18" stroke="url(#sealGold)" stroke-width="1.1"/>
+            <line x1="140" y1="262" x2="140" y2="274" stroke="url(#sealGold)" stroke-width="1.1"/>
+            <line x1="6" y1="140" x2="18" y2="140" stroke="url(#sealGold)" stroke-width="1.1"/>
+            <line x1="262" y1="140" x2="274" y2="140" stroke="url(#sealGold)" stroke-width="1.1"/>
+          </g>
+
+          <!-- Middle Counter-Rotating Dotted Ring -->
+          <g class="orbit-ring orbit-ccw">
+            <circle cx="140" cy="140" r="114" fill="none" stroke="url(#sealGold)" stroke-width="0.8" stroke-dasharray="2 11" opacity="0.55"/>
+          </g>
+
+          <!-- Core Matte Medallion -->
+          <circle cx="140" cy="140" r="96" fill="url(#sealCore)" stroke="url(#sealGold)" stroke-width="1.2"/>
+          <circle cx="140" cy="140" r="88" fill="none" stroke="rgba(234,208,179,0.28)" stroke-width="0.75"/>
+
+          <!-- Zenith Star -->
+          <path d="M140 34 L142.2 40.5 L148.5 42.5 L142.2 44.5 L140 51 L137.8 44.5 L131.5 42.5 L137.8 40.5 Z" fill="url(#sealGold)"/>
+
+          <!-- Subtle Burgundy Garnet Micro-Jewel at Nadir -->
+          <polygon points="140,231 144,236 140,241 136,236" fill="#6D2935" stroke="url(#sealGold)" stroke-width="0.7"/>
+
+          <!-- Monogram Letters -->
+          <text x="103" y="158" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="56" font-weight="400" fill="url(#sealGold)">S</text>
+          <text x="140" y="149" text-anchor="middle" font-family="'Bodoni Moda', Georgia, serif" font-size="22" font-style="italic" fill="#EAD0B3" opacity="0.88">&amp;</text>
+          <text x="177" y="158" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="56" font-weight="400" fill="url(#sealGold)">A</text>
+          <text x="140" y="198" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="9.5" letter-spacing="0.4em" fill="#C8BFB5">MMXXVII</text>
+        </svg>
+      </button>
+
+      <h1 class="cover-couple-names">Sofía <span class="italic-amp">&amp;</span> Alejandro</h1>
+      <p class="cover-invite-line">Te invitamos a celebrar nuestra unión matrimonial</p>
+
+      <button id="enter-invitation-btn" class="btn-hairline btn-enter" type="button">
+        <span>Abrir Invitación</span>
+        <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+
+      <p class="cover-audio-note">Experiencia con música de gala</p>
+    </div>
   </div>
 
-  <!-- ==========================================================================
-     SECTION 0: PANTALLA DE ENTRADA (SOBRE DE ALTA COSTURA / COVER OVERLAY)
-     ========================================================================== -->
-  <div id="cover-overlay" class="cover-overlay">
-    <div class="royal-entrance-container" id="royal-entrance-container">
-      
-      <!-- Royal Invitation Card with 3D Tilt & Corner Filigrees -->
-      <div class="royal-invitation-card" id="royal-invitation-card">
-        
-        <!-- Light Shimmer Reflection -->
-        <div class="card-light-glare" id="card-light-glare"></div>
+  <!-- ========================================================================
+       FLOATING ARCHITECTURAL TOP NAVIGATION (REFERENCE-INSPIRED)
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#section-hero" class="brand-wordmark" aria-label="Sofía y Alejandro, inicio">
+        <span class="brand-mono">S &amp; A</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-sub">Boda de Gala</span>
+      </a>
 
-        <!-- Corner Ornaments -->
-        <span class="card-corner-filigree tl">❖</span>
-        <span class="card-corner-filigree tr">❖</span>
-        <span class="card-corner-filigree bl">❖</span>
-        <span class="card-corner-filigree br">❖</span>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="#section-hero" class="nav-link is-active" data-section="section-hero">Inicio</a>
+        <a href="#section-events" class="nav-link" data-section="section-events">Celebración</a>
+        <a href="#section-itinerary" class="nav-link" data-section="section-itinerary">Itinerario</a>
+        <a href="#section-gifts" class="nav-link" data-section="section-gifts">Regalos</a>
+        <a href="#section-rsvp" class="nav-link" data-section="section-rsvp">Confirmar</a>
+      </nav>
 
-        <div class="cover-content" id="cover-content">
-          
-          <div class="cover-crest-container">
-            <img src="assets/svg/luxury-royal-crest.svg" alt="Cresta Real" class="cover-crest-img">
-          </div>
-
-          <p class="subtitle-tag font-sans-body">INVITACIÓN DE GALA DE BODA</p>
-          <h1 class="names-title font-script gold-text">Sofía &amp; Alejandro</h1>
-          
-          <img src="assets/svg/luxury-floral-divider.svg" alt="" class="cover-divider-svg">
-          
-          <p class="date-creative font-serif-classic">SÁBADO, 20 DE NOVIEMBRE DE 2027</p>
-          <p class="venue-brief font-sans-body">CIUDAD DE MÉXICO</p>
-
-          <!-- 3D Realistic Wax Seal with Golden Monogram -->
-          <div class="wax-seal-container" id="wax-seal-trigger" title="Toca el sello para abrir">
-            <div class="wax-seal-glow-aura"></div>
-            <div class="wax-seal-spark-ring"></div>
-            <img src="assets/wax_seal_luxury.png" alt="Sello de Cera Real" class="wax-seal-image" id="wax-seal-img">
-            <span class="wax-seal-hint font-sans-body"><i class="fa-solid fa-hand-pointer"></i> TOCA EL SELLO PARA ABRIR</span>
-          </div>
-
-          <button id="enter-invitation-btn" class="btn-gold btn-enter">
-            <i class="fa-solid fa-envelope-open-text"></i> ABRIR INVITACIÓN
-          </button>
-
-          <p class="audio-notice font-sans-body">
-            <i class="fa-solid fa-volume-high gold-icon"></i> Experiencia inmersiva con música de gala
-          </p>
-        </div>
-
+      <div class="header-controls">
+        <button id="audio-toggle-btn" class="audio-btn" type="button" aria-label="Reproducir música de fondo" aria-pressed="false">
+          <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="audio-label">Música</span>
+        </button>
+        <button id="mobile-menu-btn" class="menu-toggle-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
-  </div>
 
-  <!-- MAIN INVITATION CONTENT WRAPPER -->
-  <main class="main-wrapper" id="main-content">
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-nav-links" aria-label="Navegación móvil">
+        <a href="#section-hero">Inicio</a>
+        <a href="#section-countdown">Cuenta Regresiva</a>
+        <a href="#section-story">Nuestra Historia</a>
+        <a href="#section-events">Dónde y Cuándo</a>
+        <a href="#section-itinerary">Itinerario</a>
+        <a href="#section-dresscode">Vestimenta</a>
+        <a href="#section-gifts">Mesa de Regalos</a>
+        <a href="#section-rsvp">Confirmar Asistencia</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- ==========================================================================
-       SECTION 1: HERO PRINCIPAL DE GALA
-       ========================================================================== -->
-    <section class="hero-section text-center" id="section-hero">
-      <div class="container">
-        <div class="hero-content reveal-on-scroll">
-          
-          <!-- Crest Top -->
-          <div class="hero-crest-top">
-            <img src="assets/svg/luxury-royal-crest.svg" alt="Cresta Nupcial" class="hero-crest-img">
-          </div>
+  <main id="main-content" class="main-wrapper">
 
-          <span class="section-label font-sans-body">NUESTRA UNIÓN MATRIMONIAL</span>
-          <h1 class="main-names font-script gold-text">Sofía & Alejandro</h1>
-          
-          <!-- Ornamental Floral Divider SVG -->
-          <img src="assets/svg/luxury-floral-divider.svg" alt="" class="decor-divider-svg">
+    <!-- ======================================================================
+         SECTION 1: HERO PRINCIPAL (ASYMMETRIC OBSIDIAN & S-CURVE BRONZE STAGE)
+         ====================================================================== -->
+    <section class="hero-section" id="section-hero">
+      <!-- Sweeping Sculptural S-Curve Smoked Bronze Field (Right Hemisphere) -->
+      <div class="hero-scurve-backdrop" aria-hidden="true">
+        <svg class="hero-scurve-svg" viewBox="0 0 800 900" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="heroBronzeField" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#766350"/>
+              <stop offset="48%" stop-color="#4A3D31"/>
+              <stop offset="100%" stop-color="#1E1915"/>
+            </linearGradient>
+          </defs>
+          <path d="M 190 0 C 140 160, 45 245, 95 415 C 145 585, 65 735, 0 900 L 800 900 L 800 0 Z" fill="url(#heroBronzeField)"/>
+          <path d="M 190 0 C 140 160, 45 245, 95 415 C 145 585, 65 735, 0 900" fill="none" stroke="rgba(234,208,179,0.25)" stroke-width="1.1"/>
+        </svg>
+      </div>
 
-          <p class="invitation-quote font-serif-classic">
-            "Con la bendición de Dios y en presencia de nuestros padres, tenemos el honor de invitarte a celebrar el día más esperado de nuestras vidas."
+      <div class="hero-grid">
+        <!-- Left Obsidian Editorial Copy -->
+        <div class="hero-copy">
+          <h1 class="hero-headline">
+            <span class="hero-name-line">Sofía</span>
+            <span class="hero-amp-line">y</span>
+            <span class="hero-name-line">Alejandro</span>
+          </h1>
+
+          <div class="hero-rule" aria-hidden="true"></div>
+
+          <p class="hero-subtext">
+            Con la bendición de nuestros padres, te invitamos a celebrar la noche en que unimos nuestras vidas.
           </p>
-          
-          <!-- Couple Main Photo Frame -->
-          <div class="hero-image-frame glass-card">
-            <div class="image-inner-wrapper">
-              <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1200&auto=format&fit=crop" alt="Sofía y Alejandro" class="hero-img clip-shape-arch" loading="eager">
-              <div class="image-gold-shimmer"></div>
-            </div>
-          </div>
 
-          <!-- Wedding Date & Location Banner -->
-          <div class="hero-details">
-            <span class="hero-date font-serif-header">20 • NOVIEMBRE • 2027</span>
-            <span class="hero-location font-sans-body"><i class="fa-solid fa-location-dot gold-icon"></i> CIUDAD DE MÉXICO</span>
-          </div>
-
-          <!-- Fast VIP Action Buttons -->
-          <div class="hero-actions-container">
-            <button id="add-to-calendar-btn" class="btn-gold btn-sm">
-              <i class="fa-regular fa-calendar-plus"></i> AGENDAR EN CALENDARIO
+          <div class="hero-cta-row">
+            <a href="#section-rsvp" class="btn-hairline">Confirmar Asistencia</a>
+            <button id="add-to-calendar-btn" class="btn-ghost-link" type="button">
+              <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
+              <span>Agendar Fecha</span>
             </button>
-            <a href="#section-events" class="btn-outline btn-sm">
-              <i class="fa-solid fa-map-pin"></i> VER SEDES & ITINERARIO
-            </a>
           </div>
-
         </div>
+
+        <!-- Right Smoked-Bronze Orbital Portrait Stage -->
+        <div class="hero-visual">
+          <div class="orbital-stage">
+            <!-- Animated Concentric Horological Rings (Reference Motif) -->
+            <svg class="hero-orbital-svg" viewBox="0 0 520 520" aria-hidden="true">
+              <circle class="ring-outer-dash" cx="260" cy="260" r="248" fill="none" stroke="rgba(234,208,179,0.4)" stroke-width="0.95" stroke-dasharray="28 18 4 18"/>
+              <circle class="ring-mid-dash" cx="260" cy="260" r="218" fill="none" stroke="rgba(234,208,179,0.28)" stroke-width="0.85" stroke-dasharray="14 22"/>
+              <circle cx="260" cy="260" r="190" fill="none" stroke="rgba(234,208,179,0.48)" stroke-width="0.85"/>
+              <path d="M260 6 L262 12 L268 14 L262 16 L260 22 L258 16 L252 14 L258 12 Z" fill="#EAD0B3" opacity="0.92"/>
+            </svg>
+
+            <figure class="hero-portrait-frame">
+              <img src="assets/photos/couple-hero.jpg" alt="Retrato nupcial de gala de Sofía y Alejandro bajo iluminación cálida" loading="eager">
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiet Architectural Footer Strip inside Hero Viewport -->
+      <div class="hero-meta-bar">
+        <span class="hero-meta-item">20 · Noviembre · 2027</span>
+        <div class="hero-chapter-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span class="dot-active">I</span>
+          <span></span>
+          <span></span>
+        </div>
+        <span class="hero-meta-item">Ciudad de México</span>
       </div>
     </section>
 
-    <!-- ==========================================================================
-       SECTION 2: CUENTA REGRESIVA (RELOJERÍA SUIZA)
-       ========================================================================== -->
-    <section class="welcome-countdown-section text-center" id="section-countdown">
+    <!-- ======================================================================
+         SECTION 2: BIENVENIDA & CUENTA REGRESIVA (HAUTE HORLOGERIE DIALS)
+         ====================================================================== -->
+    <section class="countdown-section" id="section-countdown">
       <div class="container">
-        <div class="glass-card reveal-on-scroll">
-          <span class="section-badge font-sans-body">TIEMPO RESTANTE</span>
-          <h2 class="section-title font-serif-header">CADA SEGUNDO CUENTA</h2>
-          
-          <p class="welcome-text font-serif-classic">
-            El tiempo avanza hacia el momento en que uniremos nuestras vidas para siempre. Acompáñanos en la cuenta regresiva hacia nuestro <em>«Sí, acepto»</em>.
+        <div class="countdown-header reveal">
+          <h2 class="section-heading">Cada Segundo Cuenta</h2>
+          <p class="section-lead">
+            El tiempo avanza hacia nuestro <em>«Sí, acepto»</em>. Acompáñanos en la cuenta regresiva hacia una noche inolvidable.
           </p>
-          
-          <!-- Swiss Chrono Countdown Grid -->
-          <div id="countdown" class="countdown-grid" data-date="2027-11-20T17:00:00">
-            <div class="count-box">
-              <div class="count-inner">
-                <span id="days" class="count-num font-serif-header gold-text">00</span>
-                <span class="count-label font-sans-body">DÍAS</span>
-              </div>
-            </div>
-            <div class="count-box">
-              <div class="count-inner">
-                <span id="hours" class="count-num font-serif-header gold-text">00</span>
-                <span class="count-label font-sans-body">HORAS</span>
-              </div>
-            </div>
-            <div class="count-box">
-              <div class="count-inner">
-                <span id="minutes" class="count-num font-serif-header gold-text">00</span>
-                <span class="count-label font-sans-body">MINUTOS</span>
-              </div>
-            </div>
-            <div class="count-box">
-              <div class="count-inner">
-                <span id="seconds" class="count-num font-serif-header gold-text">00</span>
-                <span class="count-label font-sans-body">SEGUNDOS</span>
-              </div>
+        </div>
+
+        <div id="countdown" class="chrono-grid reveal" data-date="2027-11-20T17:00:00" aria-live="polite">
+          <div class="chrono-dial">
+            <svg class="chrono-svg" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="dial-track" cx="80" cy="80" r="70"/>
+              <circle class="dial-ticks" cx="80" cy="80" r="62"/>
+              <circle class="dial-arc" id="arc-days" cx="80" cy="80" r="70"/>
+            </svg>
+            <div class="chrono-readout">
+              <span id="days" class="chrono-num">000</span>
+              <span class="chrono-unit">Días</span>
             </div>
           </div>
 
-          <div class="countdown-rings-icon">
-            <img src="assets/svg/luxury-wedding-rings.svg" alt="Alianzas de Boda" class="rings-decor-img">
+          <div class="chrono-dial">
+            <svg class="chrono-svg" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="dial-track" cx="80" cy="80" r="70"/>
+              <circle class="dial-ticks" cx="80" cy="80" r="62"/>
+              <circle class="dial-arc" id="arc-hours" cx="80" cy="80" r="70"/>
+            </svg>
+            <div class="chrono-readout">
+              <span id="hours" class="chrono-num">00</span>
+              <span class="chrono-unit">Horas</span>
+            </div>
           </div>
 
+          <div class="chrono-dial">
+            <svg class="chrono-svg" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="dial-track" cx="80" cy="80" r="70"/>
+              <circle class="dial-ticks" cx="80" cy="80" r="62"/>
+              <circle class="dial-arc" id="arc-minutes" cx="80" cy="80" r="70"/>
+            </svg>
+            <div class="chrono-readout">
+              <span id="minutes" class="chrono-num">00</span>
+              <span class="chrono-unit">Minutos</span>
+            </div>
+          </div>
+
+          <div class="chrono-dial">
+            <svg class="chrono-svg" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="dial-track" cx="80" cy="80" r="70"/>
+              <circle class="dial-ticks" cx="80" cy="80" r="62"/>
+              <circle class="dial-arc dial-arc-live" id="arc-seconds" cx="80" cy="80" r="70"/>
+            </svg>
+            <div class="chrono-readout">
+              <span id="seconds" class="chrono-num">00</span>
+              <span class="chrono-unit">Segundos</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="countdown-celebration" class="celebration-banner" hidden>
+          Hoy celebramos nuestro amor para siempre.
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-       SECTION 3: BENDICIÓN DE NUESTROS PADRES
-       ========================================================================== -->
-    <section class="parents-section text-center" id="section-parents">
+    <!-- ======================================================================
+         SECTION 3: NUESTROS PADRES (OPEN TYPOGRAPHIC MONOLITH, ZERO BOXES)
+         ====================================================================== -->
+    <section class="parents-section" id="section-parents">
       <div class="container">
-        <div class="reveal-on-scroll">
-          <span class="section-badge font-sans-body">CON EL AMOR Y LA BENDICIÓN DE</span>
-          <h2 class="section-title font-serif-header">NUESTROS PADRES</h2>
-          
-          <!-- Floral Divider SVG -->
-          <img src="assets/svg/luxury-floral-divider.svg" alt="" class="decor-divider-svg">
-
-          <div class="parents-grid">
-            <div class="parents-card glass-card">
-              <div class="parents-card-crest"><i class="fa-solid fa-crown gold-icon"></i></div>
-              <h3 class="parents-role font-serif-header gold-text">PADRES DE LA NOVIA</h3>
-              <p class="parent-name font-serif-classic">Dra. Carmen Mendoza Ruiz</p>
-              <p class="parent-name font-serif-classic">Ing. Roberto Valenzuela Santos</p>
-            </div>
-            
-            <div class="heart-divider-box">
-              <span class="heart-divider font-script gold-text">&</span>
-            </div>
-
-            <div class="parents-card glass-card">
-              <div class="parents-card-crest"><i class="fa-solid fa-crown gold-icon"></i></div>
-              <h3 class="parents-role font-serif-header gold-text">PADRES DEL NOVIO</h3>
-              <p class="parent-name font-serif-classic">Sra. Patricia Morales Silva</p>
-              <p class="parent-name font-serif-classic">Lic. Alejandro De la Vega Garza</p>
-            </div>
-          </div>
+        <div class="parents-head reveal">
+          <svg class="rings-emblem svg-draw" viewBox="0 0 160 96" width="128" height="76" aria-hidden="true">
+            <circle cx="62" cy="52" r="28" fill="none" stroke="#D6B28D" stroke-width="1.2"/>
+            <circle cx="98" cy="52" r="28" fill="none" stroke="#D6B28D" stroke-width="1.2"/>
+            <line x1="12" y1="52" x2="24" y2="52" stroke="rgba(214,178,141,0.5)" stroke-width="0.9"/>
+            <line x1="136" y1="52" x2="148" y2="52" stroke="rgba(214,178,141,0.5)" stroke-width="0.9"/>
+            <path d="M80 12 L82 18 L88 20 L82 22 L80 28 L78 22 L72 20 L78 18 Z" fill="#EAD0B3"/>
+          </svg>
+          <h2 class="section-heading">Con la Bendición de Nuestros Padres</h2>
         </div>
-      </div>
-    </section>
 
-    <!-- ==========================================================================
-       SECTION 4: NUESTRA HISTORIA DE AMOR
-       ========================================================================== -->
-    <section class="story-section text-center" id="section-story">
-      <div class="container">
-        <div class="glass-card reveal-on-scroll">
-          <span class="section-badge font-sans-body">UN AMOR PARA LA ETERNIDAD</span>
-          <h2 class="section-title font-serif-header">NUESTRA HISTORIA</h2>
-          
-          <p class="story-quote font-serif-classic">
-            "Nos conocimos un atardecer de otoño y desde ese instante supimos que el destino tenía preparado un viaje maravilloso juntos."
-          </p>
+        <div class="parents-ledger reveal">
+          <div class="parents-column">
+            <h3 class="parents-role">Padres de la Novia</h3>
+            <p class="parent-name">Dra. Carmen Mendoza Ruiz</p>
+            <p class="parent-name">Ing. Roberto Valenzuela Santos</p>
+          </div>
 
-          <div class="story-gallery">
-            <div class="story-card stagger-child" data-lightbox="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop" data-caption="El Primer Encuentro • 2021">
-              <div class="story-card-img-wrap clip-shape-cameo">
-                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop" alt="Primer encuentro" loading="lazy">
-                <div class="story-card-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-              </div>
-              <div class="story-caption font-sans-body">El Primer Encuentro • 2021</div>
-            </div>
+          <div class="parents-axis" aria-hidden="true">
+            <span class="axis-line"></span>
+            <span class="axis-amp">&amp;</span>
+            <span class="axis-line"></span>
+          </div>
 
-            <div class="story-card stagger-child" data-lightbox="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1200&auto=format&fit=crop" data-caption="La Propuesta • 2026">
-              <div class="story-card-img-wrap clip-shape-cameo">
-                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=800&auto=format&fit=crop" alt="La Propuesta" loading="lazy">
-                <div class="story-card-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-              </div>
-              <div class="story-caption font-sans-body">La Propuesta • 2026</div>
-            </div>
-
-            <div class="story-card stagger-child" data-lightbox="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1200&auto=format&fit=crop" data-caption="Rumbo al Altar • 2027">
-              <div class="story-card-img-wrap clip-shape-cameo">
-                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800&auto=format&fit=crop" alt="Rumbo al Altar" loading="lazy">
-                <div class="story-card-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-              </div>
-              <div class="story-caption font-sans-body">Rumbo al Altar • 2027</div>
-            </div>
+          <div class="parents-column">
+            <h3 class="parents-role">Padres del Novio</h3>
+            <p class="parent-name">Sra. Patricia Morales Silva</p>
+            <p class="parent-name">Lic. Alejandro De la Vega Garza</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-       SECTION 5: DÓNDE & CUÁNDO - SEDES & NAVEGACIÓN
-       ========================================================================== -->
-    <section class="events-section text-center" id="section-events">
+    <!-- ======================================================================
+         SECTION 4: NUESTRA HISTORIA (EDITORIAL INTERACTIVE CHAPTER LOOKBOOK)
+         ====================================================================== -->
+    <section class="story-section" id="section-story">
       <div class="container">
-        <div class="reveal-on-scroll">
-          <span class="section-badge font-sans-body">UBICACIONES & HORARIOS</span>
-          <h2 class="section-title font-serif-header">DÓNDE & CUÁNDO</h2>
-          
-          <!-- Floral Divider SVG -->
-          <img src="assets/svg/luxury-floral-divider.svg" alt="" class="decor-divider-svg">
+        <div class="story-layout reveal">
+          <div class="story-intro">
+            <h2 class="section-heading">Nuestra Historia</h2>
+            <blockquote class="story-quote">
+              “Nos conocimos un atardecer de otoño y desde ese instante supimos que el destino nos reservaba un viaje extraordinario juntos.”
+            </blockquote>
 
-          <div class="events-grid">
-            
-            <!-- CEREMONIA RELIGIOSA -->
-            <div class="event-card glass-card stagger-child">
-              <div class="event-icon-circle">
-                <img src="assets/svg/luxury-church-icon.svg" alt="Ceremonia" class="event-svg-icon">
-              </div>
-              <span class="event-tag font-sans-body">CEREMONIA RELIGIOSA</span>
-              <h3 class="event-name font-serif-header">Parroquia de San Juan Bautista</h3>
-              <p class="event-time font-sans-body"><i class="fa-regular fa-clock gold-icon"></i> 17:00 HRS</p>
-              
-              <p class="venue-address font-sans-body">
-                Plaza Hidalgo #8, Col. Del Carmen, Coyoacán, CDMX.
-              </p>
-              
-              <div class="event-map-actions">
-                <a href="https://maps.google.com/?q=Parroquia+de+San+Juan+Bautista+Coyoacan" target="_blank" rel="noopener" class="btn-gold btn-sm">
-                  <i class="fa-solid fa-map-location-dot"></i> GOOGLE MAPS
-                </a>
-                <a href="https://waze.com/ul?q=Parroquia+de+San+Juan+Bautista+Coyoacan" target="_blank" rel="noopener" class="btn-outline btn-sm">
-                  <i class="fa-brands fa-waze"></i> WAZE
-                </a>
-              </div>
-            </div>
-
-            <!-- RECEPCIÓN DE GALA -->
-            <div class="event-card glass-card stagger-child">
-              <div class="event-icon-circle">
-                <img src="assets/svg/luxury-champagne-glasses.svg" alt="Recepción" class="event-svg-icon">
-              </div>
-              <span class="event-tag font-sans-body">RECEPCIÓN DE GALA</span>
-              <h3 class="event-name font-serif-header">Hacienda San José de las Palmas</h3>
-              <p class="event-time font-sans-body"><i class="fa-regular fa-clock gold-icon"></i> 19:30 HRS</p>
-              
-              <p class="venue-address font-sans-body">
-                Carretera Federal a Cuernavaca Km 24.5, San Andrés Totoltepec, CDMX.
-              </p>
-              
-              <div class="event-map-actions">
-                <a href="https://maps.google.com/?q=Hacienda+San+Jose+de+las+Palmas+CDMX" target="_blank" rel="noopener" class="btn-gold btn-sm">
-                  <i class="fa-solid fa-map-location-dot"></i> GOOGLE MAPS
-                </a>
-                <a href="https://waze.com/ul?q=Hacienda+San+Jose+de+las+Palmas+CDMX" target="_blank" rel="noopener" class="btn-outline btn-sm">
-                  <i class="fa-brands fa-waze"></i> WAZE
-                </a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-       SECTION 6: ITINERARIO INTERACTIVO DE LA BODA
-       ========================================================================== -->
-    <section class="itinerary-section text-center" id="section-itinerary">
-      <div class="container">
-        <div class="glass-card reveal-on-scroll">
-          <span class="section-badge font-sans-body">CRONOGRAMA DE CELEBRACIÓN</span>
-          <h2 class="section-title font-serif-header">ITINERARIO DE GALA</h2>
-
-          <div class="timeline">
-            
-            <div class="timeline-item stagger-child">
-              <div class="timeline-icon"><i class="fa-solid fa-church"></i></div>
-              <div class="timeline-content">
-                <span class="time font-sans-body gold-text">17:00 HRS</span>
-                <h4 class="title font-serif-header">Ceremonia Nupcial</h4>
-                <p class="desc font-serif-classic">Entrada solemne y bendición de los novios.</p>
-              </div>
-            </div>
-
-            <div class="timeline-item stagger-child">
-              <div class="timeline-icon"><i class="fa-solid fa-camera-retro"></i></div>
-              <div class="timeline-content">
-                <span class="time font-sans-body gold-text">18:30 HRS</span>
-                <h4 class="title font-serif-header">Sesión de Fotos & Recuerdos</h4>
-                <p class="desc font-serif-classic">Retratos memorables con familiares y amigos.</p>
-              </div>
-            </div>
-
-            <div class="timeline-item stagger-child">
-              <div class="timeline-icon"><i class="fa-solid fa-wine-glass"></i></div>
-              <div class="timeline-content">
-                <span class="time font-sans-body gold-text">19:30 HRS</span>
-                <h4 class="title font-serif-header">Cóctel de Bienvenida</h4>
-                <p class="desc font-serif-classic">Bebidas de autor y canapés finos en los jardines.</p>
-              </div>
-            </div>
-
-            <div class="timeline-item stagger-child">
-              <div class="timeline-icon"><i class="fa-solid fa-utensils"></i></div>
-              <div class="timeline-content">
-                <span class="time font-sans-body gold-text">20:45 HRS</span>
-                <h4 class="title font-serif-header">Banquete de 3 Tiempos</h4>
-                <p class="desc font-serif-classic">Cena de alta cocina y brindis de honor.</p>
-              </div>
-            </div>
-
-            <div class="timeline-item stagger-child">
-              <div class="timeline-icon"><i class="fa-solid fa-music"></i></div>
-              <div class="timeline-content">
-                <span class="time font-sans-body gold-text">22:00 HRS</span>
-                <h4 class="title font-serif-header">Vals & Apertura de Pista</h4>
-                <p class="desc font-serif-classic">Primer baile de los esposos e inicio de la fiesta.</p>
-              </div>
-            </div>
-
-            <div class="timeline-item stagger-child">
-              <div class="timeline-icon"><i class="fa-solid fa-compact-disc"></i></div>
-              <div class="timeline-content">
-                <span class="time font-sans-body gold-text">00:00 HRS</span>
-                <h4 class="title font-serif-header">Fiesta & Trasnocho Gourmet</h4>
-                <p class="desc font-serif-classic">DJ en vivo y bocadillos nocturnos de medianoche.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-       SECTION 7: CÓDIGO DE VESTIMENTA (DRESS CODE INTERACTIVO)
-       ========================================================================== -->
-    <section class="dresscode-section text-center" id="section-dresscode">
-      <div class="container">
-        <div class="glass-card reveal-on-scroll">
-          <div class="dresscode-icon">
-            <i class="fa-solid fa-user-tie gold-icon"></i>
-          </div>
-          <span class="section-badge font-sans-body">ETIQUETA REQUERIDA</span>
-          <h2 class="section-title font-serif-header">CÓDIGO DE VESTIMENTA</h2>
-          
-          <h3 class="dress-style font-serif-header gold-text">RIGUROSA ETIQUETA / GALA FORMAL</h3>
-          
-          <div class="dress-details font-serif-classic">
-            <p><strong>Damas:</strong> Vestido largo de noche en tonos elegantes y sobrios.</p>
-            <p><strong>Caballeros:</strong> Smoking / Black Tie o Traje oscuro formal.</p>
-          </div>
-
-          <div class="color-palette-container">
-            <p class="palette-title font-sans-body">PALETA RECOMENDADA (TOCA PARA CONOCER CADA TONO):</p>
-            <div class="color-swatches">
-              <div class="swatch-wrap" data-color-name="Borgoña Imperial">
-                <span class="swatch" style="background-color: #6B1D2F;"></span>
-                <span class="swatch-lbl">Borgoña</span>
-              </div>
-              <div class="swatch-wrap" data-color-name="Verde Esmeralda Noche">
-                <span class="swatch" style="background-color: #1C261B;"></span>
-                <span class="swatch-lbl">Esmeralda</span>
-              </div>
-              <div class="swatch-wrap" data-color-name="Negro Azabache">
-                <span class="swatch" style="background-color: #121212;"></span>
-                <span class="swatch-lbl">Negro</span>
-              </div>
-              <div class="swatch-wrap" data-color-name="Oro Viejo Metálico">
-                <span class="swatch" style="background-color: #D4AF37;"></span>
-                <span class="swatch-lbl">Oro</span>
-              </div>
-              <div class="swatch-wrap" data-color-name="Marrón Imperial">
-                <span class="swatch" style="background-color: #4A3E3D;"></span>
-                <span class="swatch-lbl">Marrón</span>
-              </div>
-            </div>
-            
-            <div class="reserve-note-card">
-              <i class="fa-solid fa-circle-info gold-icon"></i>
-              <p class="reserve-note font-sans-body">
-                Reservamos con amor y respeto los colores <strong>blanco, marfil e ivory</strong> exclusivamente para la novia.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-       SECTION 8: HOSPEDAJE SUGERIDO
-       ========================================================================== -->
-    <section class="hotels-section text-center" id="section-hotels">
-      <div class="container">
-        <div class="reveal-on-scroll">
-          <span class="section-badge font-sans-body">PARA INVITADOS FORÁNEOS</span>
-          <h2 class="section-title font-serif-header">HOSPEDAJE SUGERIDO</h2>
-          
-          <!-- Floral Divider SVG -->
-          <img src="assets/svg/luxury-floral-divider.svg" alt="" class="decor-divider-svg">
-
-          <div class="hotels-grid">
-            
-            <div class="hotel-card glass-card stagger-child tilt-card">
-              <i class="fa-solid fa-hotel hotel-icon gold-icon"></i>
-              <h3 class="hotel-name font-serif-header">Hotel Grand Fiesta Americana Coyoacán</h3>
-              <p class="hotel-info font-sans-body">A 15 minutos de la Ceremonia y Recepción</p>
-              
-              <div class="hotel-code-box">
-                <span class="hotel-code-label font-sans-body">Código de Convenio Nupcial:</span>
-                <div class="code-copy-row">
-                  <strong id="code-hotel-1">BODA-SOFIA-ALE</strong>
-                  <button class="btn-copy-code" data-code="BODA-SOFIA-ALE" aria-label="Copiar código"><i class="fa-regular fa-copy"></i></button>
-                </div>
-              </div>
-              
-              <a href="tel:+525555555555" class="btn-outline btn-sm"><i class="fa-solid fa-phone"></i> LLAMAR A RESERVACIONES</a>
-            </div>
-
-            <div class="hotel-card glass-card stagger-child tilt-card">
-              <i class="fa-solid fa-building-user hotel-icon gold-icon"></i>
-              <h3 class="hotel-name font-serif-header">Hotel Radisson Paraíso Pedregal</h3>
-              <p class="hotel-info font-sans-body">A 20 minutos de la Hacienda</p>
-              
-              <div class="hotel-code-box">
-                <span class="hotel-code-label font-sans-body">Tarifa Preferencial:</span>
-                <div class="code-copy-row">
-                  <strong id="code-hotel-2">CONVENIO SOFIA & ALE</strong>
-                  <button class="btn-copy-code" data-code="CONVENIO SOFIA & ALE" aria-label="Copiar código"><i class="fa-regular fa-copy"></i></button>
-                </div>
-              </div>
-              
-              <a href="tel:+525555555556" class="btn-outline btn-sm"><i class="fa-solid fa-phone"></i> LLAMAR A RESERVACIONES</a>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-       SECTION 9: MESA DE REGALOS / LLUVIA DE SOBRES
-       ========================================================================== -->
-    <section class="gifts-section text-center" id="section-gifts">
-      <div class="container">
-        <div class="glass-card reveal-on-scroll">
-          <div class="gift-icon-badge">
-            <i class="fa-solid fa-gift gold-icon"></i>
-          </div>
-          <span class="section-badge font-sans-body">MESA DE REGALOS</span>
-          <h2 class="section-title font-serif-header">LLUVIA DE SOBRES & OBSEQUIOS</h2>
-
-          <p class="gift-intro font-serif-classic">
-            Tu presencia y bendición en nuestro día es nuestro mejor regalo. Si deseas hacernos un presente, ponemos a tu disposición las siguientes opciones:
-          </p>
-
-          <div class="gift-options-grid">
-            
-            <!-- TIENDAS ONLINE -->
-            <div class="gift-option-card stagger-child tilt-card">
-              <div class="gift-card-icon"><i class="fa-solid fa-bag-shopping gold-icon"></i></div>
-              <h3 class="gift-option-title font-serif-header gold-text">Mesa de Regalos Online</h3>
-              <p class="font-sans-body event-num-tag">Evento: <strong>#5098231</strong></p>
-              
-              <div class="gift-btns">
-                <a href="https://www.liverpool.com.mx" target="_blank" rel="noopener" class="btn-outline btn-sm">
-                  <i class="fa-solid fa-store"></i> LIVERPOOL
-                </a>
-                <a href="https://www.amazon.com.mx" target="_blank" rel="noopener" class="btn-outline btn-sm">
-                  <i class="fa-brands fa-amazon"></i> AMAZON
-                </a>
-              </div>
-            </div>
-
-            <!-- TRANSFERENCIA BANCARIA -->
-            <div class="gift-option-card stagger-child tilt-card">
-              <div class="gift-card-icon"><i class="fa-solid fa-building-columns gold-icon"></i></div>
-              <h3 class="gift-option-title font-serif-header gold-text">Transferencia Bancaria</h3>
-              
-              <div class="bank-details font-sans-body">
-                <div><strong>Banco:</strong> BBVA México</div>
-                <div><strong>Titular:</strong> Sofía Valenzuela Mendoza</div>
-                <div class="clabe-highlight"><strong>CLABE:</strong> <span id="clabe-number">012180015489302194</span></div>
-              </div>
-              
-              <button class="btn-gold btn-copy-clabe btn-sm" data-clabe="012180015489302194">
-                <i class="fa-solid fa-copy"></i> COPIAR NÚMERO CLABE
+            <div class="story-chapter-controls" role="tablist" aria-label="Capítulos de nuestra historia">
+              <button class="chapter-tab is-active" type="button" role="tab" aria-selected="true" data-chapter="0">
+                <span class="chapter-year">2021</span>
+                <span class="chapter-name">El Primer Encuentro</span>
+              </button>
+              <button class="chapter-tab" type="button" role="tab" aria-selected="false" data-chapter="1">
+                <span class="chapter-year">2026</span>
+                <span class="chapter-name">La Propuesta</span>
+              </button>
+              <button class="chapter-tab" type="button" role="tab" aria-selected="false" data-chapter="2">
+                <span class="chapter-year">2027</span>
+                <span class="chapter-name">Rumbo al Altar</span>
               </button>
             </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-       SECTION 10: AVISO IMPORTANTE (NO NIÑOS / ADULT ONLY)
-       ========================================================================== -->
-    <section class="notice-section text-center" id="section-notice">
-      <div class="container">
-        <div class="notice-card glass-card reveal-on-scroll">
-          <i class="fa-solid fa-champagne-glasses notice-icon gold-icon"></i>
-          <span class="notice-badge font-sans-body gold-text">EVENTO EXCLUSIVO DE ADULTOS</span>
-          <h2 class="notice-title font-serif-header">NO NIÑOS / ADULT ONLY</h2>
-          <p class="notice-text font-serif-classic">
-            Amamos profundamente a los pequeños, pero hemos reservado esta noche exclusivamente para que puedas brindar, relajarte y bailar sin preocupaciones con nosotros. Agradecemos infinitamente tu comprensión.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-       SECTION 11: GALERÍA FOTOGRÁFICA & HASHTAG
-       ========================================================================== -->
-    <section class="gallery-section text-center" id="section-gallery">
-      <div class="container">
-        <div class="reveal-on-scroll">
-          <span class="section-badge font-sans-body">MOMENTOS INOLVIDABLES</span>
-          <h2 class="section-title font-serif-header">NUESTRA GALERÍA</h2>
-          
-          <div class="hashtag-box" id="hashtag-trigger" title="Haz clic para copiar hashtag">
-            <span class="hashtag-text font-serif-header">#BodaSofiaYAlejandro</span>
-            <i class="fa-regular fa-copy hashtag-copy-icon"></i>
           </div>
 
-          <div class="photo-grid">
-            <div class="photo-item stagger-child" data-lightbox="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" data-caption="Amor Incondicional">
-              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop" alt="Foto Boda 1" loading="lazy">
-              <div class="photo-item-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-            </div>
-            
-            <div class="photo-item stagger-child" data-lightbox="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop" data-caption="Caminando Juntos">
-              <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop" alt="Foto Boda 2" loading="lazy">
-              <div class="photo-item-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-            </div>
-            
-            <div class="photo-item stagger-child" data-lightbox="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1200&auto=format&fit=crop" data-caption="Promesa Eterna">
-              <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=800&auto=format&fit=crop" alt="Foto Boda 3" loading="lazy">
-              <div class="photo-item-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-            </div>
-            
-            <div class="photo-item stagger-child" data-lightbox="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1200&auto=format&fit=crop" data-caption="La Alegría de Compartir">
-              <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800&auto=format&fit=crop" alt="Foto Boda 4" loading="lazy">
-              <div class="photo-item-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-            </div>
-            
-            <div class="photo-item stagger-child" data-lightbox="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1200&auto=format&fit=crop" data-caption="Destino y Felicidad">
-              <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=800&auto=format&fit=crop" alt="Foto Boda 5" loading="lazy">
-              <div class="photo-item-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-            </div>
-            
-            <div class="photo-item stagger-child" data-lightbox="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1200&auto=format&fit=crop" data-caption="Rumbo al Gran Día">
-              <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=800&auto=format&fit=crop" alt="Foto Boda 6" loading="lazy">
-              <div class="photo-item-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+          <div class="story-stage">
+            <figure class="story-slide is-active" data-slide="0" data-lightbox="assets/photos/story-1.jpg" data-caption="El Primer Encuentro · 2021">
+              <img src="assets/photos/story-1.jpg" alt="Sofía y Alejandro compartiendo una cena a la luz de las velas en su primer encuentro" loading="lazy">
+              <figcaption>
+                <span class="caption-year">2021</span>
+                <span class="caption-text">Una conversación sin prisa bajo la luz cálida de otoño que cambió nuestras vidas.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="story-slide" data-slide="1" data-lightbox="assets/photos/story-2.jpg" data-caption="La Propuesta · 2026">
+              <img src="assets/photos/story-2.jpg" alt="Momento romántico de la propuesta de matrimonio bajo luces cálidas en el jardín" loading="lazy">
+              <figcaption>
+                <span class="caption-year">2026</span>
+                <span class="caption-text">Bajo un arco de luces nocturnas llegó la pregunta más esperada y un «Sí» eterno.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="story-slide" data-slide="2" data-lightbox="assets/photos/story-3.jpg" data-caption="Rumbo al Altar · 2027">
+              <img src="assets/photos/story-3.jpg" alt="Sofía y Alejandro tomados de la mano mirando las luces de la ciudad" loading="lazy">
+              <figcaption>
+                <span class="caption-year">2027</span>
+                <span class="caption-text">Listos para escribir nuestro capítulo más luminoso rodeados de quienes más amamos.</span>
+              </figcaption>
+            </figure>
+
+            <div class="story-pager" aria-hidden="true">
+              <span class="pager-dot is-active" data-pager="0">1</span>
+              <span class="pager-dot" data-pager="1">2</span>
+              <span class="pager-dot" data-pager="2">3</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-       SECTION 12: CONFIRMACIÓN DE ASISTENCIA (RSVP POR WHATSAPP)
-       ========================================================================== -->
-    <section class="rsvp-section text-center" id="section-rsvp">
+    <!-- ======================================================================
+         SECTION 5: DÓNDE & CUÁNDO (ARCHITECTURAL PLATES WITH DRAWN SVGs)
+         ====================================================================== -->
+    <section class="events-section" id="section-events">
       <div class="container">
-        <div class="glass-card reveal-on-scroll">
-          
-          <!-- Floral Divider SVG -->
-          <img src="assets/svg/luxury-floral-divider.svg" alt="" class="decor-divider-svg">
+        <div class="section-head-left reveal">
+          <h2 class="section-heading">Dónde y Cuándo</h2>
+          <p class="section-lead">Dos escenarios elegidos para celebrar la solemnidad de la ceremonia y el esplendor de la noche.</p>
+        </div>
 
-          <div class="rsvp-header">
-            <i class="fa-solid fa-envelope-open-text rsvp-icon gold-icon"></i>
-            <span class="section-badge font-sans-body">FAVOR DE CONFIRMAR ANTES DEL 20 DE OCTUBRE</span>
-            <h2 class="section-title font-serif-header">CONFIRMACIÓN DE ASISTENCIA</h2>
-            <p class="rsvp-subtitle font-serif-classic">
-              Por favor ayúdanos confirmando tu asistencia para preparar cada detalle exclusivo para ti.
+        <div class="venues-grid">
+          <!-- Ceremonia Religiosa -->
+          <article class="venue-plate reveal">
+            <div class="venue-plate-top">
+              <svg class="venue-emblem svg-draw" viewBox="0 0 120 120" width="76" height="76" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(214,178,141,0.4)" stroke-width="0.8" stroke-dasharray="10 8"/>
+                <path d="M32 94 L32 54 A28 28 0 0 1 88 54 L88 94" fill="none" stroke="#D6B28D" stroke-width="1.25"/>
+                <path d="M40 94 L40 56 A20 20 0 0 1 80 56 L80 94" fill="none" stroke="rgba(214,178,141,0.55)" stroke-width="0.8"/>
+                <line x1="22" y1="94" x2="98" y2="94" stroke="#D6B28D" stroke-width="1.1"/>
+                <line x1="60" y1="24" x2="60" y2="66" stroke="#EAD0B3" stroke-width="1.3"/>
+                <line x1="48" y1="40" x2="72" y2="40" stroke="#EAD0B3" stroke-width="1.3"/>
+              </svg>
+              <span class="venue-time">17:00 HRS</span>
+            </div>
+
+            <h3 class="venue-type">Ceremonia Religiosa</h3>
+            <p class="venue-name">Parroquia de San Juan Bautista</p>
+            <p class="venue-address">Plaza Hidalgo #8, Col. Del Carmen, Coyoacán, Ciudad de México.</p>
+
+            <div class="venue-actions">
+              <a href="https://maps.google.com/?q=Parroquia+de+San+Juan+Bautista+Coyoacan" target="_blank" rel="noopener" class="btn-hairline btn-sm">Google Maps</a>
+              <a href="https://waze.com/ul?q=Parroquia+de+San+Juan+Bautista+Coyoacan" target="_blank" rel="noopener" class="btn-ghost-link">Waze</a>
+            </div>
+          </article>
+
+          <!-- Recepción de Gala -->
+          <article class="venue-plate reveal">
+            <div class="venue-plate-top">
+              <svg class="venue-emblem svg-draw" viewBox="0 0 120 120" width="76" height="76" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(214,178,141,0.4)" stroke-width="0.8" stroke-dasharray="10 8"/>
+                <path d="M30 46 L54 46 C54 58 48 65 42 65 C36 65 30 58 30 46 Z" fill="none" stroke="#D6B28D" stroke-width="1.25"/>
+                <line x1="42" y1="65" x2="42" y2="90" stroke="#D6B28D" stroke-width="1.15"/>
+                <line x1="33" y1="90" x2="51" y2="90" stroke="#D6B28D" stroke-width="1.15"/>
+                <path d="M66 46 L90 46 C90 58 84 65 78 65 C72 65 66 58 66 46 Z" fill="none" stroke="#D6B28D" stroke-width="1.25"/>
+                <line x1="78" y1="65" x2="78" y2="90" stroke="#D6B28D" stroke-width="1.15"/>
+                <line x1="69" y1="90" x2="87" y2="90" stroke="#D6B28D" stroke-width="1.15"/>
+                <path d="M60 22 L61.8 27.2 L67 29 L61.8 30.8 L60 36 L58.2 30.8 L53 29 L58.2 27.2 Z" fill="#EAD0B3"/>
+              </svg>
+              <span class="venue-time">19:30 HRS</span>
+            </div>
+
+            <h3 class="venue-type">Recepción de Gala</h3>
+            <p class="venue-name">Hacienda San José de las Palmas</p>
+            <p class="venue-address">Carretera Federal a Cuernavaca Km 24.5, San Andrés Totoltepec, Ciudad de México.</p>
+
+            <div class="venue-actions">
+              <a href="https://maps.google.com/?q=Hacienda+San+Jose+de+las+Palmas+CDMX" target="_blank" rel="noopener" class="btn-hairline btn-sm">Google Maps</a>
+              <a href="https://waze.com/ul?q=Hacienda+San+Jose+de+las+Palmas+CDMX" target="_blank" rel="noopener" class="btn-ghost-link">Waze</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: ITINERARIO DE GALA (SCROLL-SCRUBBED CHRONOGRAPH SPINE)
+         ====================================================================== -->
+    <section class="itinerary-section" id="section-itinerary">
+      <div class="container">
+        <div class="section-head-center reveal">
+          <h2 class="section-heading">Itinerario de Gala</h2>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-fill" id="timeline-fill"></div>
+          </div>
+
+          <div class="timeline-row reveal">
+            <span class="timeline-hour">17:00</span>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-detail">
+              <h3 class="timeline-title">Ceremonia Nupcial</h3>
+              <p class="timeline-desc">Entrada solemne y bendición matrimonial en Coyoacán.</p>
+            </div>
+          </div>
+
+          <div class="timeline-row reveal">
+            <span class="timeline-hour">18:30</span>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-detail">
+              <h3 class="timeline-title">Retratos y Recuerdos</h3>
+              <p class="timeline-desc">Sesión fotográfica con familiares y amigos cercanos.</p>
+            </div>
+          </div>
+
+          <div class="timeline-row reveal">
+            <span class="timeline-hour">19:30</span>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-detail">
+              <h3 class="timeline-title">Cóctel de Bienvenida</h3>
+              <p class="timeline-desc">Coctelería de autor y canapés en los jardines de la hacienda.</p>
+            </div>
+          </div>
+
+          <div class="timeline-row reveal">
+            <span class="timeline-hour">20:45</span>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-detail">
+              <h3 class="timeline-title">Banquete de Tres Tiempos</h3>
+              <p class="timeline-desc">Cena de alta cocina y brindis de honor bajo los candelabros.</p>
+            </div>
+          </div>
+
+          <div class="timeline-row reveal">
+            <span class="timeline-hour">22:00</span>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-detail">
+              <h3 class="timeline-title">Vals y Apertura de Pista</h3>
+              <p class="timeline-desc">Primer baile de los esposos e inicio oficial de la velada.</p>
+            </div>
+          </div>
+
+          <div class="timeline-row reveal">
+            <span class="timeline-hour">00:00</span>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-detail">
+              <h3 class="timeline-title">Fiesta y Trasnocho Gourmet</h3>
+              <p class="timeline-desc">Música en vivo y bocadillos nocturnos de medianoche.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: CÓDIGO DE VESTIMENTA (INTERACTIVE ATELIER SWATCH STRIP)
+         ====================================================================== -->
+    <section class="dresscode-section" id="section-dresscode">
+      <div class="container">
+        <div class="dresscode-split reveal">
+          <div class="dresscode-copy">
+            <h2 class="section-heading">Código de Vestimenta</h2>
+            <p class="dress-tier">Rigurosa Etiqueta · Black Tie</p>
+
+            <dl class="dress-rules">
+              <div>
+                <dt>Damas</dt>
+                <dd>Vestido largo de noche en tonos profundos, arquitectónicos o metálicos sobrios.</dd>
+              </div>
+              <div>
+                <dt>Caballeros</dt>
+                <dd>Smoking clásico o traje oscuro formal con corbata o moño.</dd>
+              </div>
+            </dl>
+
+            <p class="dress-reserve-note">
+              Reservamos con cariño los tonos <strong>blanco, marfil e ivory</strong> exclusivamente para la novia.
             </p>
           </div>
 
-          <form id="rsvp-form" class="rsvp-form-container">
-            <div class="form-group">
-              <label for="rsvp-name-input" class="form-label font-sans-body">Nombre Completo de los Invitados:</label>
-              <input type="text" id="rsvp-name-input" class="form-input" placeholder="Ej. Familia Mendoza Valenzuela o Carlos y Esposa" required>
+          <div class="swatch-atelier">
+            <div class="swatch-strip" role="listbox" aria-label="Paleta de colores sugerida para invitados">
+              <button class="swatch-column is-selected" type="button" role="option" aria-selected="true" style="--swatch-hex: #191716" data-name="Obsidiana Mate" data-note="Terciopelo, crepé o seda negra de corte depurado.">
+                <span class="swatch-tag">Obsidiana</span>
+              </button>
+              <button class="swatch-column" type="button" role="option" aria-selected="false" style="--swatch-hex: #5B232C" data-name="Burdeos Terciopelo" data-note="Vino profundo e imperial ideal para gala nocturna.">
+                <span class="swatch-tag">Burdeos</span>
+              </button>
+              <button class="swatch-column" type="button" role="option" aria-selected="false" style="--swatch-hex: #6E5B49" data-name="Bronce Ahumado" data-note="Tonos café topo y bronce satinado de inspiración editorial.">
+                <span class="swatch-tag">Bronce</span>
+              </button>
+              <button class="swatch-column" type="button" role="option" aria-selected="false" style="--swatch-hex: #213027" data-name="Esmeralda Noche" data-note="Verde bosque oscuro con caída elegante y sobria.">
+                <span class="swatch-tag">Esmeralda</span>
+              </button>
+              <button class="swatch-column" type="button" role="option" aria-selected="false" style="--swatch-hex: #B9926E" data-name="Oro Champán" data-note="Brillo metálico sutil en seda o lentejuela fina.">
+                <span class="swatch-tag">Champán</span>
+              </button>
             </div>
 
-            <div class="form-group">
-              <label class="form-label font-sans-body">¿Asistirás a nuestra boda?:</label>
-              <div class="radio-options">
-                <label class="radio-label font-sans-body">
-                  <input type="radio" name="attendance" value="¡Sí, con mucho gusto asistiré!" checked>
-                  <span class="radio-custom"></span> <span>✨ ¡Sí, con mucho gusto asistiré!</span>
-                </label>
-                <label class="radio-label font-sans-body">
-                  <input type="radio" name="attendance" value="Lo siento con todo mi corazón, no podré asistir">
-                  <span class="radio-custom"></span> <span>💔 Lo siento, no podré asistir</span>
-                </label>
+            <div class="swatch-inspector" aria-live="polite">
+              <span class="inspector-dot" id="inspector-dot"></span>
+              <div>
+                <strong id="inspector-name">Obsidiana Mate</strong>
+                <p id="inspector-note">Terciopelo, crepé o seda negra de corte depurado.</p>
               </div>
             </div>
-
-            <div class="form-group">
-              <label class="form-label font-sans-body">Número de pases a confirmar:</label>
-              <div class="passes-selector">
-                <label class="pass-box"><input type="radio" name="guests-count" value="1 pase" checked><span>1 Pase</span></label>
-                <label class="pass-box"><input type="radio" name="guests-count" value="2 pases"><span>2 Pases</span></label>
-                <label class="pass-box"><input type="radio" name="guests-count" value="3 pases"><span>3 Pases</span></label>
-                <label class="pass-box"><input type="radio" name="guests-count" value="4 pases"><span>4 Pases</span></label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="rsvp-notes" class="form-label font-sans-body">Restricciones alimentarias, alergias o canción especial:</label>
-              <textarea id="rsvp-notes" class="form-textarea" rows="3" placeholder="Ej. Menú vegetariano, alergia a mariscos, o '¡Pongan la canción...'"></textarea>
-            </div>
-
-            <button type="submit" class="btn-gold btn-block">
-              <i class="fa-brands fa-whatsapp"></i> ENVIAR CONFIRMACIÓN POR WHATSAPP
-            </button>
-          </form>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-       SECTION 13: PIE DE PÁGINA & AGRADECIMIENTO
-       ========================================================================== -->
-    <footer class="footer-section text-center" id="section-footer">
-      <div class="container reveal-on-scroll footer-content">
-        
-        <!-- Floral Divider SVG -->
-        <img src="assets/svg/luxury-floral-divider.svg" alt="" class="footer-divider-svg">
-
-        <!-- Monogram Badge -->
-        <div class="footer-monogram-wrap">
-          <span class="monogram-badge font-cinzel gold-text">S &amp; A</span>
+    <!-- ======================================================================
+         SECTION 8: HOSPEDAJE SUGERIDO (CONCIERGE TYPOGRAPHIC LEDGER)
+         ====================================================================== -->
+    <section class="hotels-section" id="section-hotels">
+      <div class="container">
+        <div class="section-head-left reveal">
+          <h2 class="section-heading">Hospedaje Sugerido</h2>
+          <p class="section-lead">Convenios preferenciales disponibles para nuestros invitados foráneos.</p>
         </div>
 
-        <!-- Gratitude Message -->
-        <h3 class="footer-gratitude font-script gold-text">¡Gracias por ser parte de nuestra historia!</h3>
-        
-        <!-- Names and Date -->
-        <p class="footer-names font-serif-classic">Sofía &amp; Alejandro</p>
-        <p class="footer-date font-sans-body">20 DE NOVIEMBRE DE 2027 • CIUDAD DE MÉXICO</p>
-        
-        <div class="footer-line"></div>
-        <p class="copyright-text font-sans-body">Exquisite Digital Wedding Invitations • Diseñado con alta costura.</p>
+        <div class="concierge-ledger">
+          <article class="ledger-row reveal">
+            <div class="ledger-main">
+              <h3 class="ledger-title">Hotel Grand Fiesta Americana Coyoacán</h3>
+              <p class="ledger-meta">A 15 minutos de la Ceremonia y de la Recepción</p>
+            </div>
+            <div class="ledger-code">
+              <span class="ledger-label">Código de Convenio</span>
+              <button class="code-pill btn-copy-code" type="button" data-code="BODA-SOFIA-ALE">
+                <span>BODA-SOFIA-ALE</span>
+                <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              </button>
+            </div>
+            <div class="ledger-action">
+              <a href="tel:+525555555555" class="btn-hairline btn-sm">Llamar</a>
+            </div>
+          </article>
+
+          <article class="ledger-row reveal">
+            <div class="ledger-main">
+              <h3 class="ledger-title">Hotel Radisson Paraíso Pedregal</h3>
+              <p class="ledger-meta">A 20 minutos de Hacienda San José de las Palmas</p>
+            </div>
+            <div class="ledger-code">
+              <span class="ledger-label">Tarifa Preferencial</span>
+              <button class="code-pill btn-copy-code" type="button" data-code="CONVENIO SOFIA & ALE">
+                <span>CONVENIO SOFIA &amp; ALE</span>
+                <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              </button>
+            </div>
+            <div class="ledger-action">
+              <a href="tel:+525555555556" class="btn-hairline btn-sm">Llamar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 9: MESA DE REGALOS & LLUVIA DE SOBRES (METALLIC FOLIO)
+         ====================================================================== -->
+    <section class="gifts-section" id="section-gifts">
+      <div class="container">
+        <div class="gifts-layout reveal">
+          <div class="gifts-info">
+            <h2 class="section-heading">Mesa de Regalos y Lluvia de Sobres</h2>
+            <p class="section-lead">
+              Tu presencia y buenos deseos son nuestro mayor obsequio. Si deseas acompañarnos con un detalle, compartimos nuestras opciones.
+            </p>
+
+            <div class="registry-block">
+              <h3 class="registry-heading">Mesa de Regalos Online</h3>
+              <p class="registry-event">Número de evento: <strong class="tabular">5098231</strong></p>
+              <div class="registry-links">
+                <a href="https://www.liverpool.com.mx" target="_blank" rel="noopener" class="btn-hairline btn-sm">Liverpool</a>
+                <a href="https://www.amazon.com.mx" target="_blank" rel="noopener" class="btn-hairline btn-sm">Amazon</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brushed Rose-Gold Metallic Bank Transfer Plate -->
+          <div class="metallic-plate" id="metallic-plate">
+            <div class="plate-sheen" aria-hidden="true"></div>
+            <div class="plate-top">
+              <span class="plate-bank">BBVA México</span>
+              <span class="plate-monogram">S · A</span>
+            </div>
+
+            <div class="plate-body">
+              <span class="plate-label">Titular</span>
+              <p class="plate-holder">Sofía Valenzuela Mendoza</p>
+
+              <span class="plate-label">Cuenta CLABE Interbancaria</span>
+              <p id="clabe-number" class="plate-clabe tabular">0121 8001 5489 3021 94</p>
+            </div>
+
+            <div class="plate-footer">
+              <button class="btn-hairline btn-sm btn-copy-clabe" type="button" data-clabe="012180015489302194">
+                <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                <span>Copiar CLABE</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 10: AVISO IMPORTANTE (QUIET ARCHITECTURAL STATEMENT)
+         ====================================================================== -->
+    <section class="notice-section" id="section-notice">
+      <div class="container">
+        <div class="notice-band reveal">
+          <div class="notice-rule" aria-hidden="true"></div>
+          <h2 class="notice-heading">Celebración Exclusiva para Adultos</h2>
+          <p class="notice-text">
+            Apreciamos profundamente a los más pequeños, pero hemos diseñado esta velada exclusivamente para adultos con el fin de que puedas brindar, relajarte y disfrutar sin preocupaciones. Agradecemos de corazón tu comprensión.
+          </p>
+          <div class="notice-rule" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 11: GALERÍA & HASHTAG (ASYMMETRIC EDITORIAL BENTO)
+         ====================================================================== -->
+    <section class="gallery-section" id="section-gallery">
+      <div class="container">
+        <div class="gallery-header reveal">
+          <h2 class="section-heading">Galería Editorial</h2>
+          <button id="hashtag-trigger" class="hashtag-pill" type="button" title="Copiar hashtag oficial">
+            <span class="hashtag-text">#BodaSofiaYAlejandro</span>
+            <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+          </button>
+        </div>
+
+        <div class="gallery-bento">
+          <figure class="bento-tile tile-tall reveal" data-lightbox="assets/photos/gallery-bride.jpg" data-caption="Sofía · Elegancia Nocturna">
+            <img src="assets/photos/gallery-bride.jpg" alt="Retrato editorial de Sofía con ramo floral burdeos y dorado" loading="lazy">
+            <figcaption>Sofía · Elegancia Nocturna</figcaption>
+          </figure>
+
+          <figure class="bento-tile tile-wide reveal" data-lightbox="assets/photos/gallery-venue.jpg" data-caption="Hacienda San José · Noche de Gala">
+            <img src="assets/photos/gallery-venue.jpg" alt="Salón de gala iluminado con candelabros dorados y velas" loading="lazy">
+            <figcaption>Hacienda San José · Noche de Gala</figcaption>
+          </figure>
+
+          <figure class="bento-tile reveal" data-lightbox="assets/photos/gallery-bands.jpg" data-caption="Alianzas · Promesa Eterna">
+            <img src="assets/photos/gallery-bands.jpg" alt="Alianzas matrimoniales en oro y obsidiana mate" loading="lazy">
+            <figcaption>Alianzas · Promesa Eterna</figcaption>
+          </figure>
+
+          <figure class="bento-tile reveal" data-lightbox="assets/photos/gallery-toast.jpg" data-caption="Brindis de Honor">
+            <img src="assets/photos/gallery-toast.jpg" alt="Copas de champán en cristal tallado brindando a la luz cálida" loading="lazy">
+            <figcaption>Brindis de Honor</figcaption>
+          </figure>
+
+          <figure class="bento-tile tile-tall-right reveal" data-lightbox="assets/photos/gallery-groom.jpg" data-caption="Alejandro · Gala Formal">
+            <img src="assets/photos/gallery-groom.jpg" alt="Retrato editorial de Alejandro en smoking clásico" loading="lazy">
+            <figcaption>Alejandro · Gala Formal</figcaption>
+          </figure>
+
+          <figure class="bento-tile tile-wide-bottom reveal" data-lightbox="assets/photos/gallery-rings.jpg" data-caption="Detalles de Alta Joyería">
+            <img src="assets/photos/gallery-rings.jpg" alt="Anillo de compromiso de diamante y alianza sobre terciopelo negro" loading="lazy">
+            <figcaption>Detalles de Alta Joyería</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 12: CONFIRMACIÓN DE ASISTENCIA (CONCIERGE RSVP FORM)
+         ====================================================================== -->
+    <section class="rsvp-section" id="section-rsvp">
+      <div class="container container-narrow">
+        <div class="rsvp-header reveal">
+          <h2 class="section-heading">Confirmación de Asistencia</h2>
+          <p class="section-lead">
+            Agradecemos confirmar tu asistencia antes del <strong>20 de octubre de 2027</strong> para cuidar cada detalle de tu lugar.
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form reveal" novalidate>
+          <div class="field-group">
+            <label for="rsvp-name-input" class="field-label">Nombre completo de los invitados</label>
+            <input type="text" id="rsvp-name-input" class="field-input" placeholder="Ej. Familia Mendoza Valenzuela o Carlos y Esposa" autocomplete="name" required>
+            <span id="rsvp-name-error" class="field-error" role="alert" hidden>Por favor escribe el nombre completo de los invitados.</span>
+          </div>
+
+          <fieldset class="field-group">
+            <legend class="field-label">¿Nos acompañarás en nuestra boda?</legend>
+            <div class="segmented-grid">
+              <label class="segmented-option">
+                <input type="radio" name="attendance" value="Sí, con mucho gusto asistiré" checked>
+                <span>Sí, asistiré con gusto</span>
+              </label>
+              <label class="segmented-option">
+                <input type="radio" name="attendance" value="Lo siento, no podré asistir">
+                <span>No podré asistir</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group" id="passes-fieldset">
+            <legend class="field-label">Número de pases a confirmar</legend>
+            <div class="passes-grid">
+              <label class="pass-option"><input type="radio" name="guests-count" value="1 pase" checked><span>1 Pase</span></label>
+              <label class="pass-option"><input type="radio" name="guests-count" value="2 pases"><span>2 Pases</span></label>
+              <label class="pass-option"><input type="radio" name="guests-count" value="3 pases"><span>3 Pases</span></label>
+              <label class="pass-option"><input type="radio" name="guests-count" value="4 pases"><span>4 Pases</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="rsvp-notes" class="field-label">Restricciones alimentarias o canción especial</label>
+            <textarea id="rsvp-notes" class="field-textarea" rows="3" placeholder="Ej. Menú vegetariano, alergia a mariscos o una canción que no puede faltar"></textarea>
+          </div>
+
+          <button type="submit" class="btn-hairline btn-submit">
+            <span>Enviar Confirmación por WhatsApp</span>
+            <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 13: PIE DE PÁGINA & AGRADECIMIENTO
+         ====================================================================== -->
+    <footer class="site-footer" id="section-footer">
+      <div class="container">
+        <div class="footer-inner reveal">
+          <img src="assets/svg/monogram-emblem.svg" alt="Monograma oficial Sofía y Alejandro" class="footer-monogram" width="116" height="116">
+          <p class="footer-gratitude">Gracias por ser parte de nuestra historia</p>
+          <p class="footer-names">Sofía &amp; Alejandro</p>
+          <p class="footer-meta">20 de Noviembre de 2027 · Ciudad de México</p>
+        </div>
       </div>
     </footer>
 
   </main>
 
-  <!-- ==========================================================================
-     MODAL LIGHTBOX PARA FOTOGRAFÍAS
-     ========================================================================== -->
-  <div id="lightbox-modal" class="lightbox-modal" aria-hidden="true">
-    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-    <div class="lightbox-container glass-card">
-      <button id="lightbox-close-btn" class="lightbox-close-btn" aria-label="Cerrar vista previa"><i class="fa-solid fa-xmark"></i></button>
-      <div class="lightbox-img-wrap">
-        <img id="lightbox-img" src="" alt="Vista previa">
+  <!-- ========================================================================
+       LIGHTBOX MODAL (KEYBOARD & SCREEN-READER ACCESSIBLE)
+       ======================================================================== -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía" aria-hidden="true">
+    <div id="lightbox-backdrop" class="lightbox-backdrop"></div>
+    <div class="lightbox-panel">
+      <button id="lightbox-close-btn" class="lightbox-close" type="button" aria-label="Cerrar vista previa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+      <img id="lightbox-img" src="assets/photos/couple-hero.jpg" alt="Fotografía de boda ampliada">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button id="lightbox-prev" class="lightbox-arrow" type="button" aria-label="Foto anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button id="lightbox-next" class="lightbox-arrow" type="button" aria-label="Foto siguiente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
       </div>
-      <p id="lightbox-caption" class="lightbox-caption font-serif-classic"></p>
     </div>
   </div>
 
-  <!-- JavaScript Modules -->
+  <!-- Toast Notification -->
+  <div id="toast-live" class="toast-live" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <script src="main.js"></script>
 </body>
 </html>

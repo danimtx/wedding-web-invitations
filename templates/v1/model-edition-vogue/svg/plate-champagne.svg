@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130" role="img" aria-labelledby="champagne-title champagne-desc">
+  <title id="champagne-title">Copas de Champaña de Gala</title>
+  <desc id="champagne-desc">Ilustración editorial geométrica de dos copas coupe vintage brindando.</desc>
+  <defs>
+    <linearGradient id="crystalTone" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2E2F2A" stop-opacity="0.22" />
+      <stop offset="45%" stop-color="#EAEAE4" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#141413" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="110" cy="116" rx="64" ry="5" fill="#141413" opacity="0.14" />
+
+  <!-- Left Vintage Coupe -->
+  <g id="coupe-left" transform="translate(88, 66) rotate(-11)">
+    <!-- Bowl -->
+    <path d="M -28 -32 L 28 -32 C 28 -10, 14 -2, 0 -2 C -14 -2, -28 -10, -28 -32 Z" fill="url(#crystalTone)" stroke="#141413" stroke-width="1.35" />
+    <!-- Liquid Line -->
+    <path d="M -24 -22 Q 0 -19, 24 -22 C 22 -9, 11 -3, 0 -3 C -11 -3, -22 -9, -24 -22 Z" fill="#141413" opacity="0.16" />
+    <ellipse cx="0" cy="-32" rx="28" ry="4.5" fill="none" stroke="#141413" stroke-width="1.15" />
+    <!-- Faceted Crystal Fluting -->
+    <line x1="-14" y1="-21" x2="-7" y2="-5" stroke="#141413" stroke-width="0.6" opacity="0.5" />
+    <line x1="0" y1="-20" x2="0" y2="-3" stroke="#141413" stroke-width="0.6" opacity="0.5" />
+    <line x1="14" y1="-21" x2="7" y2="-5" stroke="#141413" stroke-width="0.6" opacity="0.5" />
+    <!-- Stem & Foot -->
+    <line x1="0" y1="-2" x2="0" y2="42" stroke="#141413" stroke-width="2" />
+    <ellipse cx="0" cy="43" rx="19" ry="4" fill="#DBDCD6" stroke="#141413" stroke-width="1.35" />
+    <circle cx="0" cy="3" r="2.6" fill="#141413" />
+  </g>
+
+  <!-- Right Vintage Coupe -->
+  <g id="coupe-right" transform="translate(132, 66) rotate(11)">
+    <!-- Bowl -->
+    <path d="M -28 -32 L 28 -32 C 28 -10, 14 -2, 0 -2 C -14 -2, -28 -10, -28 -32 Z" fill="url(#crystalTone)" stroke="#141413" stroke-width="1.35" />
+    <!-- Liquid Line -->
+    <path d="M -24 -22 Q 0 -19, 24 -22 C 22 -9, 11 -3, 0 -3 C -11 -3, -22 -9, -24 -22 Z" fill="#141413" opacity="0.22" />
+    <ellipse cx="0" cy="-32" rx="28" ry="4.5" fill="none" stroke="#141413" stroke-width="1.15" />
+    <!-- Faceted Crystal Fluting -->
+    <line x1="-14" y1="-21" x2="-7" y2="-5" stroke="#141413" stroke-width="0.6" opacity="0.5" />
+    <line x1="0" y1="-20" x2="0" y2="-3" stroke="#141413" stroke-width="0.6" opacity="0.5" />
+    <line x1="14" y1="-21" x2="7" y2="-5" stroke="#141413" stroke-width="0.6" opacity="0.5" />
+    <!-- Stem & Foot -->
+    <line x1="0" y1="-2" x2="0" y2="42" stroke="#141413" stroke-width="2" />
+    <ellipse cx="0" cy="43" rx="19" ry="4" fill="#DBDCD6" stroke="#141413" stroke-width="1.35" />
+    <circle cx="0" cy="3" r="2.6" fill="#141413" />
+  </g>
+
+  <!-- Effervescence Geometric Spark -->
+  <g id="toast-spark" stroke="#141413" stroke-width="1" stroke-linecap="round">
+    <line x1="110" y1="8" x2="110" y2="17" />
+    <line x1="99" y1="12" x2="104" y2="19" />
+    <line x1="121" y1="12" x2="116" y2="19" />
+    <circle cx="110" cy="23" r="1.4" fill="#141413" />
+  </g>
+</svg>

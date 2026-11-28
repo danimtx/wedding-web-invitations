@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-labelledby="monogram-title monogram-desc">
+  <title id="monogram-title">Monograma Nupcial Sofía y Alejandro</title>
+  <desc id="monogram-desc">Emblema geométrico de alta relojería con anillos orbitales en oro champán y las iniciales S y A.</desc>
+  <defs>
+    <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0DAC2"/>
+      <stop offset="48%" stop-color="#C89F7B"/>
+      <stop offset="100%" stop-color="#8B684B"/>
+    </linearGradient>
+    <linearGradient id="roseGoldHairline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C89F7B" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#EED6BD" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C89F7B" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Calibrated Orbital Ring -->
+  <g id="orbit-outer" fill="none">
+    <circle cx="140" cy="140" r="130" stroke="url(#roseGoldGrad)" stroke-width="0.75" stroke-dasharray="18 14 4 14" opacity="0.55"/>
+    <circle cx="140" cy="140" r="118" stroke="url(#roseGoldGrad)" stroke-width="0.6" stroke-dasharray="2 10" opacity="0.45"/>
+  </g>
+
+  <!-- Cardinal Precision Ticks -->
+  <g id="cardinal-ticks" stroke="url(#roseGoldGrad)" stroke-width="1" stroke-linecap="round" opacity="0.85">
+    <line x1="140" y1="8" x2="140" y2="20"/>
+    <line x1="140" y1="260" x2="140" y2="272"/>
+    <line x1="8" y1="140" x2="20" y2="140"/>
+    <line x1="260" y1="140" x2="272" y2="140"/>
+  </g>
+
+  <!-- Inner Double Bezel Frame -->
+  <g id="inner-bezel" fill="none">
+    <circle cx="140" cy="140" r="102" stroke="url(#roseGoldGrad)" stroke-width="1.15" opacity="0.9"/>
+    <circle cx="140" cy="140" r="94" stroke="url(#roseGoldHairline)" stroke-width="0.65" opacity="0.6"/>
+  </g>
+
+  <!-- Zenith Four-Point Star & Nadir Diamond -->
+  <g id="crest-ornaments" fill="url(#roseGoldGrad)">
+    <path d="M140 31 L142.2 37.8 L149 40 L142.2 42.2 L140 49 L137.8 42.2 L131 40 L137.8 37.8 Z"/>
+    <polygon points="140,235 143.5,240 140,245 136.5,240" opacity="0.85"/>
+  </g>
+
+  <!-- Fine Editorial Horizontal Accent -->
+  <line x1="68" y1="140" x2="108" y2="140" stroke="url(#roseGoldGrad)" stroke-width="0.7" opacity="0.45"/>
+  <line x1="172" y1="140" x2="212" y2="140" stroke="url(#roseGoldGrad)" stroke-width="0.7" opacity="0.45"/>
+
+  <!-- Monogram Typography -->
+  <g id="monogram-letters" text-anchor="middle" fill="url(#roseGoldGrad)">
+    <text x="103" y="160" font-family="'Cinzel', Georgia, serif" font-size="60" font-weight="400" letter-spacing="0.02em">S</text>
+    <text x="140" y="150" font-family="'Bodoni Moda', Georgia, serif" font-size="24" font-style="italic" opacity="0.82">&amp;</text>
+    <text x="178" y="160" font-family="'Cinzel', Georgia, serif" font-size="60" font-weight="400" letter-spacing="0.02em">A</text>
+  </g>
+
+  <!-- Engraved Year Stamp -->
+  <text x="140" y="206" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="10.5" letter-spacing="0.42em" fill="#DFC1A3" opacity="0.78">MMXXVII</text>
+</svg>
