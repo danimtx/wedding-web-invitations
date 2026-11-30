@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="mark-title">
+  <title id="mark-title">Monograma I y J</title>
+  <defs>
+    <style>
+      .ring { fill: none; stroke: #1B1B18; stroke-width: 1; stroke-opacity: 0.75; }
+      .leaf { fill: #5E6B27; fill-opacity: 0.22; stroke: #5E6B27; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+      .ink { fill: #1B1B18; }
+      .blush { fill: #C8736F; }
+    </style>
+  </defs>
+  <ellipse cx="40" cy="40" rx="34" ry="36" class="ring" />
+  <!-- Top miniature olive leaves -->
+  <path d="M 38 6 C 32 4, 28 8, 32 12 C 36 12, 39 9, 38 6 Z" class="leaf" />
+  <path d="M 42 6 C 48 4, 52 8, 48 12 C 44 12, 41 9, 42 6 Z" class="leaf" />
+  <!-- Monogram I & J -->
+  <text x="27" y="51" text-anchor="middle" font-family="'Bodoni Moda', Georgia, serif" font-size="28" font-weight="400" class="ink">I</text>
+  <text x="40" y="49" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="20" class="blush">&amp;</text>
+  <text x="53" y="51" text-anchor="middle" font-family="'Bodoni Moda', Georgia, serif" font-size="28" font-weight="400" class="ink">J</text>
+</svg>

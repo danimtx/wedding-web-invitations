@@ -1,31 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-labelledby="seal-title">
+  <title id="seal-title">Sello Botánico de Cera</title>
   <defs>
-    <linearGradient id="roseDivider" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#C48477" />
-      <stop offset="50%" stop-color="#E2A698" />
-      <stop offset="100%" stop-color="#A86154" />
-    </linearGradient>
+    <radialGradient id="sealBg" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#F7BCB8" />
+      <stop offset="55%" stop-color="#E79A95" />
+      <stop offset="100%" stop-color="#C8736F" />
+    </radialGradient>
   </defs>
-
-  <g stroke="url(#roseDivider)" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
-    <!-- Center Rose Blossom -->
-    <path d="M 150 25 C 142 22, 138 32, 145 38 C 150 42, 158 36, 155 28 C 153 24, 146 26, 148 32 C 149 34, 152 32, 150 30" stroke-width="1.2" fill="url(#roseDivider)" fill-opacity="0.2"/>
-    
-    <!-- Rose Calyx & Stem -->
-    <path d="M 150 40 L 150 50" stroke-width="1.2" />
-
-    <!-- Left Foliage Sprig -->
-    <path d="M 148 45 C 120 45, 90 40, 50 40" stroke-width="1" />
-    <path d="M 125 45 Q 115 32, 105 40 Q 115 48, 125 45 Z" fill="url(#roseDivider)" fill-opacity="0.3" stroke-width="0.8"/>
-    <path d="M 95 42 Q 85 30, 75 38 Q 85 46, 95 42 Z" fill="url(#roseDivider)" fill-opacity="0.3" stroke-width="0.8"/>
-    <circle cx="40" cy="40" r="2" fill="url(#roseDivider)" />
-    <circle cx="20" cy="40" r="1.2" fill="url(#roseDivider)" />
-
-    <!-- Right Foliage Sprig -->
-    <path d="M 152 45 C 180 45, 210 40, 250 40" stroke-width="1" />
-    <path d="M 175 45 Q 185 32, 195 40 Q 185 48, 175 45 Z" fill="url(#roseDivider)" fill-opacity="0.3" stroke-width="0.8"/>
-    <path d="M 205 42 Q 215 30, 225 38 Q 215 46, 205 42 Z" fill="url(#roseDivider)" fill-opacity="0.3" stroke-width="0.8"/>
-    <circle cx="260" cy="40" r="2" fill="url(#roseDivider)" />
-    <circle cx="280" cy="40" r="1.2" fill="url(#roseDivider)" />
-  </g>
+  <!-- Organic handmade wax seal silhouette -->
+  <path d="M 60 8 C 76 6, 94 14, 104 28 C 114 42, 114 64, 108 80 C 102 96, 86 109, 68 112 C 48 115, 28 108, 17 92 C 6 76, 6 54, 14 36 C 22 18, 42 10, 60 8 Z" fill="url(#sealBg)" />
+  <circle cx="60" cy="60" r="41" stroke="#FAF9F6" stroke-width="0.9" stroke-opacity="0.65" />
+  <circle cx="60" cy="60" r="37" stroke="#8C4946" stroke-width="0.6" stroke-opacity="0.4" />
+  <!-- Embossed Olive Twig -->
+  <path d="M 60 92 C 58 72, 59 50, 63 30" stroke="#FAF9F6" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.92" />
+  <path d="M 59 74 C 48 70, 44 61, 52 58 C 57 62, 60 68, 59 74 Z" fill="#FAF9F6" fill-opacity="0.24" stroke="#FAF9F6" stroke-width="0.95" />
+  <path d="M 60 66 C 71 62, 76 53, 68 50 C 63 54, 60 60, 60 66 Z" fill="#FAF9F6" fill-opacity="0.24" stroke="#FAF9F6" stroke-width="0.95" />
+  <path d="M 61 52 C 51 47, 48 39, 55 37 C 59 41, 61 46, 61 52 Z" fill="#FAF9F6" fill-opacity="0.24" stroke="#FAF9F6" stroke-width="0.95" />
+  <path d="M 62 44 C 71 40, 74 33, 68 31 C 64 34, 62 39, 62 44 Z" fill="#FAF9F6" fill-opacity="0.24" stroke="#FAF9F6" stroke-width="0.95" />
+  <circle cx="63" cy="27" r="2.2" fill="#FAF9F6" />
 </svg>

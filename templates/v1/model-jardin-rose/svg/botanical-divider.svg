@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 44" role="img" aria-hidden="true">
+  <defs>
+    <style>
+      .line { fill: none; stroke: #5E6B27; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: 0.65; }
+      .leaf { fill: #5E6B27; fill-opacity: 0.14; stroke: #5E6B27; stroke-width: 0.85; stroke-linejoin: round; }
+      .rose { fill: #F2A4A0; fill-opacity: 0.35; stroke: #C8736F; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <!-- Left Horizontal Stem -->
+  <path d="M 14 22 C 62 22, 114 22, 162 22" class="line" />
+  <path d="M 118 22 C 110 14, 98 13, 94 20 C 102 24, 112 24, 118 22 Z" class="leaf" />
+  <path d="M 136 22 C 130 29, 120 31, 114 25 C 122 21, 130 21, 136 22 Z" class="leaf" />
+  <path d="M 78 22 C 72 16, 64 16, 60 21 C 66 24, 73 24, 78 22 Z" class="leaf" />
+  <circle cx="28" cy="22" r="1.5" fill="#5E6B27" fill-opacity="0.55" />
+
+  <!-- Center Peony Blossom -->
+  <g transform="translate(180, 22)">
+    <path d="M 0 -11 C 7 -7, 9 2, 0 9 C -9 2, -7 -7, 0 -11 Z" class="rose" />
+    <path d="M -10 -2 C -7 -8, -1 -6, -1 2 C -7 4, -12 2, -10 -2 Z" class="rose" />
+    <path d="M 10 -2 C 7 -8, 1 -6, 1 2 C 7 4, 12 2, 10 -2 Z" class="rose" />
+    <circle cx="0" cy="-1" r="1.8" fill="#5E6B27" />
+  </g>
+
+  <!-- Right Horizontal Stem -->
+  <path d="M 198 22 C 246 22, 298 22, 346 22" class="line" />
+  <path d="M 242 22 C 250 14, 262 13, 266 20 C 258 24, 248 24, 242 22 Z" class="leaf" />
+  <path d="M 224 22 C 230 29, 240 31, 246 25 C 238 21, 230 21, 224 22 Z" class="leaf" />
+  <path d="M 282 22 C 288 16, 296 16, 300 21 C 294 24, 287 24, 282 22 Z" class="leaf" />
+  <circle cx="332" cy="22" r="1.5" fill="#5E6B27" fill-opacity="0.55" />
+</svg>

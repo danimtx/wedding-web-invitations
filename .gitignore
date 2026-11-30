@@ -17,3 +17,5 @@ skills-lock.json
 
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+.Playwright/
+.impeccable/
